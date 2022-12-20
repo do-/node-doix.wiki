@@ -54,7 +54,15 @@ The main purpose of this class is to assemble pieces of application code stored 
 ## getType (a)
 For a given non-null `a`, returns:
 * `'array'` if `Array.isArray (a)`
-* `'object'` if `typeof a === 'object'` ([`is-plain-obj`](https://github.com/sindresorhus/is-plain-obj#is-plain-obj) is not used here nor is [`is-plain-object`](https://github.com/jonschlinkert/is-plain-object))
-* `'scalar'` otherwise (e. g. for functions)
+* `'object'` if `typeof a === 'object'` (no advanced checker like [`is-plain-obj`](https://github.com/sindresorhus/is-plain-obj#is-plain-obj) nor [`is-plain-object`](https://github.com/jonschlinkert/is-plain-object) is in use here)
+* `'scalar'` otherwise (e. g. for function valued `a`)
+
 ## add (a, b, k)
+Does the main job here: calls `getType` for `a` and `b` and if the results are the same, merges `b` into `a`; otherwise, throws an error.
+
+When `a` or `b` is `null` or `undefined`, returns the other argument (which may be `null` or `undefined` too).
+
+The `k` parameter is a name of the outer objects properties whose values are `a` and `b`. It doesn't affect the result, but may appear in error messages. Descendant classes may use this argument for some special needs.
+
 ## merge (a, b)
+Top level method copying `b`'s content into `a` by calling `add` for each of `b`'s keys. Both `a` and `b` must be plain Objects here, but this is not checked.
