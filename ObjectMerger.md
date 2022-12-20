@@ -65,4 +65,4 @@ When `a` or `b` is `null` or `undefined`, returns the other argument (which may 
 The `k` parameter is a name of the outer objects properties whose values are `a` and `b`. It doesn't affect the result, but may appear in error messages. Descendant classes may use this argument for some special needs.
 
 ## merge (a, b)
-Top level method copying `b`'s content into `a` by calling `add` for each of `b`'s keys. Both `a` and `b` must be plain Objects here, but this is not checked.
+This top level method copies `b`'s content into `a` by calling `add` for each of `b`'s keys. Both `a` and `b` must be plain Objects.
