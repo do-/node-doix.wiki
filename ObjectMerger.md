@@ -52,5 +52,9 @@ The main purpose of this class is to assemble pieces of application code stored 
 # Constructor
 # Methods
 ## getType (a)
+For a given non-null `a`, returns:
+* `'array'` if `Array.isArray (a)`
+* `'object'` if `typeof a === 'object'` ([`is-plain-obj`](https://github.com/sindresorhus/is-plain-obj#is-plain-obj) is not used here nor is [`is-plain-object`](https://github.com/jonschlinkert/is-plain-object))
+* `'scalar'` otherwise (e. g. for functions)
 ## add (a, b, k)
 ## merge (a, b)
