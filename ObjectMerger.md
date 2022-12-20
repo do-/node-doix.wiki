@@ -47,3 +47,10 @@ om.merge (t1, t2) /* will be
 })
 */
 ```
+The main purpose of this class is to assemble pieces of application code stored in separate files subject to `require`.
+# Instance properties
+# Constructor
+# Methods
+## getType (a)
+## add (a, b, k)
+## merge (a, b)
