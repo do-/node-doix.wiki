@@ -55,9 +55,10 @@ this.sum = {
   array: (a, b) => a.concat (b),
   object: (a, b) => this.merge (a, b),			
   scalar: (a, b) => a // but complains unless a != b
+}
 ```
-
 # Constructor
+Takes no parameters, just fills in `this.sum`. Inheriting classes may add some options, extend the set of types etc.
 
 # Methods
 ## getType (a)
