@@ -49,7 +49,16 @@ om.merge (t1, t2) /* will be
 ```
 The main purpose of this class is to assemble pieces of application code stored in separate files subject to `require`.
 # Instance properties
+The only property is named `sum`: this is the object mapping type names (see `getType` below) to corresponding type specific adding functions. Simply put:
+```js
+this.sum = {
+  array: (a, b) => a.concat (b),
+  object: (a, b) => this.merge (a, b),			
+  scalar: (a, b) => a // but complains unless a != b
+```
+
 # Constructor
+
 # Methods
 ## getType (a)
 For a given non-null `a`, returns:
