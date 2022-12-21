@@ -1,6 +1,6 @@
 `DirPaths` is an iterator listing absolute paths of subdirectories under a given root and satisfying a given condition.
 
-Technically, it's a function returning an [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol) looking like a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) from caller's perspective.
+Technically, it's a function returning an [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol): just like a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator), from caller's perspective.
 
 ```js
 for (const path of DirPaths ({
@@ -26,4 +26,4 @@ This function is called for each subdirectory with two arguments:
 | `str` | `String` | The [`path.join`](https://nodejs.org/dist/latest/docs/api/path.html#pathjoinpaths) result for the directory, INcluding the root.
 | `arr` | `Array` | The same path represented by an array of local directory names, EXcluding the root.
 
-The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `str` value is [yield](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield)ed.
+The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `str` value is yielded.
