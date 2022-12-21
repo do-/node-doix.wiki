@@ -13,7 +13,7 @@ const myModuleMergingMap = new ModuleMergingMap (/*{
 }*/)
 ```
 
-The only parameter here is a bag of options from which only one is taken by default: `merger`, to copy to homonymous property.
+The only parameter here is a bag of options to copy to [properties](#instance-properties).
 
 # Methods
 ## set (key, value)
