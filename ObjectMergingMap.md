@@ -1,3 +1,0 @@
-`ObjectMergingMap` is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) with
-* [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) keys meaning `name`s and
-* [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) values meaning code modules presumed to come from [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) calls.
