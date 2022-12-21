@@ -11,9 +11,10 @@ It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referenc
 const myModuleMergingMap = new ModuleMergingMap (/*{
 // merger: new myObjectMerger (someOptions)
 }*/)
-
-The only parameter is a bag of options from which only one is taken by default: `merger`, to copy to homonymous property.
 ```
+
+The only parameter here is a bag of options from which only one is taken by default: `merger`, to copy to homonymous property.
+
 # Methods
 ## set (key, value)
 
