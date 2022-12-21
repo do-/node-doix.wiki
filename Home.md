@@ -1,2 +1,3 @@
-* [`ObjectMerger`](ObjectMerger)
+* [`DirPaths`](DirPaths)
 * [`ModuleMergingMap`](ModuleMergingMap)
+* [`ObjectMerger`](ObjectMerger)
