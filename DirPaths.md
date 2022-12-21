@@ -4,8 +4,8 @@
 for (const path of DirPaths ({
   root: ['/opt/myProject'], 
   filter: (str, arr) => 
-    /src/.test (str)     // contains 'src'
-    && arr.length === 3, // 3 levels deep from the root
+    /src/.test (str)            // contains 'src'
+    && arr.at (-2) === 'Model', // **/Model/*
 })) console.log ({path})
 ```
 
