@@ -3,7 +3,9 @@
 ```js
 for (const path of DirPaths ({
   root: ['/opt/myProject'], 
-  filter: (str) => /src/.test (p),
+  filter: (str, arr) => 
+    /src/.test (str)     // contains 'src'
+    && arr.length === 3, // 3 levels deep from the root
 })) console.log ({path})
 ```
 
