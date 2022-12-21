@@ -1,4 +1,6 @@
-`DirPaths` is a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) listing absolute paths of subdirectories under a given root and satisfying a given condition.
+`DirPaths` is an iterator listing absolute paths of subdirectories under a given root and satisfying a given condition.
+
+Technically, it's a function returning an [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol) looking like a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) from caller's perspective.
 
 ```js
 for (const path of DirPaths ({
