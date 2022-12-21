@@ -1,2 +1,2 @@
-*[`ObjectMerger`](ObjectMerger)
-*[`ObjectMergingMap`](ObjectMergingMap)
+* [`ObjectMerger`](ObjectMerger)
+* [`ObjectMergingMap`](ObjectMergingMap)
