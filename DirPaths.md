@@ -1,1 +1,23 @@
 `DirPaths` is a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) listing absolute paths of subdirectories under a given root and satisfying a given condition.
+
+```js
+for (const path of DirPaths ({root: '/opt/myProject', filter: (str) => /src/.test (p) }))
+
+  console.log ({path})
+
+```
+
+# Options
+| Name | Default value| Description
+| ------------- | ------------- |-- |
+| `root` | `undefined` | Must be set as a String or Array of Strings (all to be scanned)
+| `filter` | `(str, arr) => true` | See below
+
+## `filter`
+
+This function is called for each subdirectory with two arguments:
+
+| Name | Type | Description
+| ------------- | ------------- |-- |
+| `str` | `String` | The [`path.join`](https://nodejs.org/dist/latest/docs/api/path.html#pathjoinpaths) result for the directory, INcluding the root.
+| `arr` | `Array` | The same path represented by an array of local directory names, EXcluding the root.
