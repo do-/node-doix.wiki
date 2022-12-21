@@ -1,1 +1,0 @@
-`Directories` is a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) listing subdirectories under a given root and satisfying a given condition.
