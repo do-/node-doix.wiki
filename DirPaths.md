@@ -23,7 +23,7 @@ This function is called for each subdirectory with two arguments:
 
 | Name | Type | Description
 | ------------- | ------------- |-- |
-| `str` | `String` | The [`path.join`](https://nodejs.org/dist/latest/docs/api/path.html#pathjoinpaths) result for the directory, INcluding the root.
-| `arr` | `Array` | The same path represented by an array of local directory names, EXcluding the root.
+| `str` | `String` | The string representation of the path.
+| `arr` | `Array` | The same value, as an array
 
 The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `str` value is yielded.
