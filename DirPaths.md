@@ -12,7 +12,7 @@ for (const path of DirPaths ({
 # Options
 | Name | Default value| Description
 | ------------- | ------------- |-- |
-| `root` | `undefined` | Must be set as a String or Array of Strings (all to be scanned)
+| `root` | `undefined` | Must be set as a String or an Array of Strings (all to be scanned)
 | `filter` | `(str, arr) => true` | See below
 
 ## `filter`
