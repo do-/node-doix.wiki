@@ -47,7 +47,7 @@ om.merge (t1, t2) /* will be
 })
 */
 ```
-The main purpose of this class is to assemble pieces of application code stored in separate files subject to `require`.
+The main purpose of this class is to assemble pieces of application code stored in separate files subject to [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/).
 # Instance properties
 The only property is named `sum`: this is the object mapping type names (see `getType` below) to corresponding type specific adding functions. Simply put:
 ```js
