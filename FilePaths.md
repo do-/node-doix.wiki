@@ -11,7 +11,7 @@ for (const path of DirPaths ({
 | Name | Default value| Description
 | ------------- | ------------- |-- |
 | `dir` | `undefined` | Directories to scan. Must be set as a String (for a single path) or an Iterator (e. g. a [DirPaths](DirPaths) instance or a regular Array) of Strings.
-| `filter` | `s => path.extname (s) === '.js'` | See below
+| `filter` | `s=>path.extname(s)==='.js'` | See below
 
 ## `filter`
 
