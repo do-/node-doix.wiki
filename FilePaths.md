@@ -15,7 +15,7 @@ for (const path of DirPaths ({
 
 ## `filter`
 
-This function is called for each subdirectory with three arguments:
+A String constant or a function to be called for each subdirectory with three arguments:
 
 | Name | Type | Description
 | ------------- | ------------- |-- |
@@ -24,3 +24,5 @@ This function is called for each subdirectory with three arguments:
 | `filePath` | `String` | `directoryPath` + [`path.sep`](https://nodejs.org/dist/latest/docs/api/path.html#pathsep) + `fileName`
 
 The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `filePath` value is yielded.
+
+String `filter` acts like strict comparison of `fileName` with the provided constant.
