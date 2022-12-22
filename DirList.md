@@ -21,4 +21,4 @@ The value of this property is always an [iterable](https://developer.mozilla.org
 
 The boolean valued `live` option, `true` by default, means:
 * `true`: each time `paths` is accessed, a new [DirPaths](DirPaths) will be created with the same options;
-* `false`: [DirPaths](DirPaths) will be created and scanned once, the Array of its results will be stored as `paths`.
+* `false`: on the first access to `paths`, a [DirPaths](DirPaths) instance will be created, scanned and materialized as an Array.
