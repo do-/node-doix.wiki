@@ -19,6 +19,6 @@ The value of this property is always an [iterable](https://developer.mozilla.org
 # Options
 `root` and `filter` are exactly same as in [DirPaths](DirPaths).
 
-The boolean valued `live` option, true by default, means:
+The boolean valued `live` option, `true` by default, means:
 * `true`: each time `paths` is accessed, a new [DirPaths](DirPaths) will be created with the same options;
 * `false`: [DirPaths](DirPaths) will be created and scanned once, the Array of its results will be stored as `paths`.
