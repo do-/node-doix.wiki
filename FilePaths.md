@@ -1,4 +1,4 @@
-`FilePaths` is an iterator listing paths of files in a given list of directories and satisfying a given condition.
+`FilePaths` is a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) function listing paths of files in a given list of directories and satisfying a given condition.
 
 ```js
 for (const path of DirPaths ({
