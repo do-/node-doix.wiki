@@ -26,9 +26,8 @@ This function is called for each subdirectory with two arguments:
 | `str` | `String` | The string representation of the path.
 | `arr` | `Array` | The same value, as an array
 
-`arr` is never empty. Its 1st element is one of `root` values, verbatim, not split. All subsequent elements (if any) are local names of nested subdirectories.
+`arr` is never empty. Its 1st element is one of `root` values, verbatim, not split nor normalized anyhow. All subsequent elements (if any) are local names of nested subdirectories.
 
-`str` is `arr` joined with [`path.sep`](https://nodejs.org/dist/latest/docs/api/path.html#pathsep). 
+`str` is `arr` joined with [`path.sep`](https://nodejs.org/dist/latest/docs/api/path.html#pathsep). Whether it is absolute depends on the way the `root` was provided. Anyway, all `root` values must be visible to the application as paths of existing directories, or an Error will be thrown.
 
 The result returned by the `filter` is converted [to Boolean](https://262.ecma-international.org/5.1/#sec-9.2). When it's `true`, the `str` value is yielded.
-
