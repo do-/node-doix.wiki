@@ -1,4 +1,5 @@
 * [`DirPaths`](DirPaths)
+* [`DirList`](DirList)
 * [`FilePaths`](FilePaths)
 * [`ModuleMergingMap`](ModuleMergingMap)
 * [`ObjectMerger`](ObjectMerger)
