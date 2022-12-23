@@ -9,7 +9,8 @@ const myModuleMap = new ModuleMap ({
     root: ['/opt/myProject'], 
 //    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
 //    live: false,
-   },
+  },
+// ext: '.js',
 // merger: new myObjectMerger (someOptions)
 })
 ```
@@ -19,12 +20,18 @@ The only parameter here is a bag of options.
 | Name | Default value| Description
 | ------------- | ------------- |-- |
 | `dir` |  | a [DirList](DirList) options object
+| `ext` | `'.js'` | module files extension
 | `merger` | new [ObjectMerger](ObjectMerger) () | applied to new values for existing keys
 
 # Methods
-## set (key, value)
+## get (key, value)
+The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get) method is rewritten so:
 
+
+## set (key, value)
 The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so:
 * the `key` must be a [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String);
 * the `value` must be an [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object), not `null`, nor an [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array);
 * for an existing `key`, the new `value` is processed with `merger` instead of overwriting the old one.
+
+In this class, `set` is intended for internal use.
