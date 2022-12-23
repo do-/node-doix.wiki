@@ -14,7 +14,7 @@ const myModuleMap = new ModuleMap ({
 // merger: new myObjectMerger (someOptions)
 })
 ```
-The only parameter here is a bag of options.
+The only parameter here is a bag of options (see below). For the `dir` option, a [DirList](DirList) instance is created, other ones are stored as is in eponymous properties.
 
 ## Options
 | Name | Default value| Description
@@ -24,9 +24,15 @@ The only parameter here is a bag of options.
 | `merger` | new [ObjectMerger](ObjectMerger) () | applied to new values for existing keys
 
 # Methods
-## get (key, value)
+## get (key)
 The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get) method is rewritten so:
-
+* the `key` must be a [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String);
+* if `key` is not found:
+  * `dir` is scanned for files named `${key}${ext}`;
+  * each one is [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/)d;
+  * the `value` obtained is stored with `set (key, value)` (with merging, see below);
+  * if none if found, an Error is thrown;
+* finally, `super.get (key)` is returned.
 
 ## set (key, value)
 The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so:
