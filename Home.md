@@ -1,4 +1,3 @@
-* [`DirPaths`](DirPaths)
 * [`DirList`](DirList)
 * [`FilePaths`](FilePaths)
 * [`ModuleMap`](ModuleMap)
