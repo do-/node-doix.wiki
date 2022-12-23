@@ -1,6 +1,8 @@
 `DirList` is a reusable listing of subdirectories belonging to a given list of roots and satisfying a given condition. Basically, it is a container for [DirPaths](DirPaths) options.
 
 ```js
+const {DirList} = require ('doix')
+
 const myDir = new DirList ({
   root: ['/opt/myProject'], 
   filter: (str, arr) => 
