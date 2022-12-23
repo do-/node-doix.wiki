@@ -1,8 +1,13 @@
 `FilePaths` is a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) function listing paths of files in a given list of directories and satisfying a given condition.
 
 ```js
-for (const path of DirPaths ({
-  dir: ['/opt/myProject'], 
+const {DirPaths, FilePaths} = require ('doix')
+
+for (const path of FilePaths ({
+  dir: DirPaths ({
+    root: ['/opt/myProject']
+    filter: (s, a) => a.at (-2) === 'dw'
+  }, 
   filter: (fileName, directoryPath, filePath) => /^vw_/.test (fileName)
 })) console.log ({path})
 ```
