@@ -2,18 +2,26 @@
 
 It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) with all [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) keys and [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) values.
 
-# Instance properties
-| Name | Default value| Description
-| ------------- | ------------- |-- |
-| `merger` | new [ObjectMerger](ObjectMerger) () | applied to new values for existing keys
 # Constructor
 ```js
 const myModuleMergingMap = new ModuleMergingMap (/*{
+  dir: {
+    root: ['/opt/myProject'], 
+    filter: (str, arr) => 
+      /src/.test (str)            // contains 'src'
+      && arr.at (-2) === 'Model', // **/Model/*
+    live: false,
+   },
 // merger: new myObjectMerger (someOptions)
 }*/)
 ```
+The only parameter here is a bag of options.
 
-The only parameter here is a bag of options to copy to [properties](#instance-properties).
+## Options
+| Name | Default value| Description
+| ------------- | ------------- |-- |
+| `dir` |  | a [DirList](DirList) options object
+| `merger` | new [ObjectMerger](ObjectMerger) () | applied to new values for existing keys
 
 # Methods
 ## set (key, value)
