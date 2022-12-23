@@ -4,7 +4,7 @@ It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referenc
 
 # Constructor
 ```js
-const myModuleMergingMap = new ModuleMergingMap (/*{
+const myModuleMergingMap = new ModuleMergingMap ({
   dir: {
     root: ['/opt/myProject'], 
     filter: (str, arr) => 
@@ -13,7 +13,7 @@ const myModuleMergingMap = new ModuleMergingMap (/*{
     live: false,
    },
 // merger: new myObjectMerger (someOptions)
-}*/)
+})
 ```
 The only parameter here is a bag of options.
 
