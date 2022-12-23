@@ -1,6 +1,6 @@
 `ModuleMap` is a class representing a collection of [modules](https://nodejs.org/api/modules.html) initially loaded by [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) from directories under given roots with a given filter condition and then [merged](ObjectMerger) by name.
 
-Map keys are corresponding to modules' local file names but the extension, that must be common to all source files.
+Map keys correspond to modules' base file names but the extension, that must be common to all source files.
 
 It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) with all [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) keys and [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) values.
 
