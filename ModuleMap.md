@@ -7,10 +7,8 @@ It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referenc
 const myModuleMap = new ModuleMap ({
   dir: {
     root: ['/opt/myProject'], 
-    filter: (str, arr) => 
-      /src/.test (str)            // contains 'src'
-      && arr.at (-2) === 'Model', // **/Model/*
-    live: false,
+//    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
+//    live: false,
    },
 // merger: new myObjectMerger (someOptions)
 })
