@@ -3,6 +3,8 @@
 Technically, it's a function returning an [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol): just like a [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator), from caller's perspective.
 
 ```js
+const {DirPaths} = require ('doix')
+
 for (const path of DirPaths ({
   root: ['/opt/myProject'], 
   filter: (str, arr) => 
