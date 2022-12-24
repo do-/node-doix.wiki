@@ -21,3 +21,20 @@ The only parameter here is a bag of options (see below). For the `dir` option, a
 | `dir` |  | a [DirList](DirList) options object
 | `ext` | `'.js'` | module files extension
 | `watch` | `false` | whether to track file modification times
+
+# Instance properties
+
+The additional `mtimes` property contains a nested [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of the following structure:
+
+```
+name1 => Map {
+  path11 => mtime11,
+  path12 => mtime12,
+},
+name2 => Map {
+  path21 => mtime21,
+  ...
+},
+...
+```
+where `mtime`s are modification times corresponding to `path`s and `name`s are their [base name](https://nodejs.org/api/path.html#pathbasenamepath-suffix)s.
