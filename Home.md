@@ -1,4 +1,5 @@
 * [`DirList`](DirList)
 * [`FilePaths`](FilePaths)
+* [`ModuleLoader`](ModuleLoader)
 * [`ModuleMap`](ModuleMap)
 * [`ObjectMerger`](ObjectMerger)
