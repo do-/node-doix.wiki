@@ -79,7 +79,7 @@ This top level method copies `b`'s content into `a` by calling `add` for each of
 
 # Events
 ## `complete`
-This event is emitted after all `merge (a, b)` calls with the same `a` are executed and, so, some object is completely merged from its distinct parts. `ObjectMerger` doesn't emits this on its own, it's up to the caller (normally, [ModuleMap](ModuleMap)) to decide which call was the last in sequence.
+This event is emitted after all `merge (a, b)` calls with the same `a` are executed and, so, some object is completely merged from its distinct parts. `ObjectMerger` doesn't emits this on its own, it's up to the caller (normally, a [ModuleMap](ModuleMap)) to decide which call was the last in sequence.
 
 Handlers for this event are invoked with two arguments:
 | Name | Type | Description
