@@ -1,0 +1,1 @@
+`ModuleLoader` is wrapper around the standard [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) function, for a fixed set of directories under given roots with a given filter condition, optionally tracking modification times.
