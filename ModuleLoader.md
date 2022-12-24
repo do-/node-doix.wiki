@@ -38,3 +38,9 @@ name2 => Map {
 ...
 ```
 where `mtime`s are modification times corresponding to `path`s and `name`s are their [base name](https://nodejs.org/api/path.html#pathbasenamepath-suffix)s.
+
+# Methods
+
+## isModified (name)
+
+Returns `true` if `watch` if `true` and `dir` contains a file `${name}${ext}` missing from `mtimes` or with newer modification time; `false` otherwise.
