@@ -18,7 +18,7 @@ The only parameter here is a bag of options (see below). For the `dir` option, a
 ## Options
 | Name | Default value| Description
 | ------------- | ------------- |-- |
-| `dir` |  | a [DirList](DirList) options object
+| `dir` |  | a [DirList](DirList) options object.
 | `ext` | `'.js'` | module files extension
 | `watch` | `false` | whether to track file modification times
 
