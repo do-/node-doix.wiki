@@ -85,4 +85,4 @@ Handlers for this event are invoked with two arguments:
 | Name | Type | Description
 | ------------- | ------------- |-- |
 | `value` | Object | The result of the last `merge`|
-| `key` | String | The name to use for this object in containing `ModuleMap` |
+| `key` | String | The name to use for this object in the containing `ModuleMap` |
