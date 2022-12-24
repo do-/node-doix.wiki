@@ -42,19 +42,17 @@ where `mtime`s are modification times corresponding to `path`s and `name`s are t
 # Methods
 
 ## isModified (name)
-
 Returns `true` if `watch` is `true` and `dir` contains a file `${name}${ext}` missing from `mtimes` or with newer modification time.
 
 Otherwise, returns `false`.
 
 ## delete (name)
-
 Deletes `name` from `mtimes` and all related entries from [require.cache](https://nodejs.org/api/all.html#all_modules_requirecache).
 
 If `watch` is `false`, `mtimes` is never filled in, so `delete` is a no op.
 
-## require ([name])
+## require (name)
+Returns an iterator of [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) results for all file paths in `dir` with `${name}${ext}` base name.
 
-Returns an iterator of [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) results for all file paths in `dir`:
-* with `${name}${ext}` base name, if `name` is defined;
-* the entire `dir` otherwise.
+## requireAll ()
+Returns an iterator of `[name, module]` pairs where each `module` is a [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) result for a file path in `dir` endind with ext` and `name` is his base name without this extension.
