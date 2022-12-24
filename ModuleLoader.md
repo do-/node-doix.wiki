@@ -42,7 +42,7 @@ where `mtime`s are modification times corresponding to `path`s and `name`s are t
 # Methods
 
 ## isModified (name)
-Returns `true` if `watch` is `true` and `dir` contains a file `${name}${ext}` missing from `mtimes` or with newer modification time.
+Returns `true` if `watch` is `true` and `name` is missing from `mtimes` or `dir` contains a file `${name}${ext}` with newer modification time.
 
 Otherwise, returns `false`.
 
