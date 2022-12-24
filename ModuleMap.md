@@ -54,4 +54,4 @@ This method scans the entire `dir` for files named `*${ext}` and for each of the
 * calls [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/);
 * calculates the `key` as the [base name](https://nodejs.org/api/path.html#pathbasenamepath-suffix), without `ext`;
 * stores the obtained `value` with `set (key, value)` (with merging);
-* emits the `complete` event by the means of [ObjectMerger](ObjectMerger).
+* finally, emits the `complete` event by the means of [ObjectMerger](ObjectMerger) for each existing entry.
