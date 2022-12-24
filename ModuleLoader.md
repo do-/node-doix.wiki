@@ -52,3 +52,9 @@ Otherwise, returns `false`.
 Deletes `name` from `mtimes` and all related entries from [require.cache](https://nodejs.org/api/all.html#all_modules_requirecache).
 
 If `watch` is `false`, `mtimes` is never filled in, so `delete` is a no op.
+
+## require ([name])
+
+Returns an iterator of [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) results for all file paths in `dir`:
+* with `${name}${ext}` base name, if `name` is defined;
+* the entire `dir` otherwise.
