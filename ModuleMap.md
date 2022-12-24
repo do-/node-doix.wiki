@@ -38,7 +38,7 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
   * the `value` obtained is stored with `set (key, value)` (with merging, see below);
   * if none if found, an Error is thrown;
 * finally, 
-  * the `complete` event is emitted by the means of [ObjectMerger](ObjectMerger);
+  * the `complete` event is emitted by means of [ObjectMerger](ObjectMerger);
   *`super.get (key)` is returned.
 
 ## set (key, value)
@@ -54,4 +54,4 @@ This method scans the entire `dir` for files named `*${ext}` and for each of the
 * calls [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/);
 * calculates the `key` as the [base name](https://nodejs.org/api/path.html#pathbasenamepath-suffix), without `ext`;
 * stores the obtained `value` with `set (key, value)` (with merging);
-* finally, emits the `complete` event by the means of [ObjectMerger](ObjectMerger) for each existing entry.
+* finally, emits the `complete` event by means of [ObjectMerger](ObjectMerger) for each existing entry.
