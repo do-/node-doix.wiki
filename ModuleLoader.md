@@ -43,4 +43,12 @@ where `mtime`s are modification times corresponding to `path`s and `name`s are t
 
 ## isModified (name)
 
-Returns `true` if `watch` if `true` and `dir` contains a file `${name}${ext}` missing from `mtimes` or with newer modification time; `false` otherwise.
+Returns `true` if `watch` is `true` and `dir` contains a file `${name}${ext}` missing from `mtimes` or with newer modification time.
+
+Otherwise, returns `false`.
+
+## delete (name)
+
+Deletes `name` from `mtimes` and all related entries from [require.cache](https://nodejs.org/api/all.html#all_modules_requirecache).
+
+If `watch` is `false`, `mtimes` is never filled in, so `delete` is a no op.
