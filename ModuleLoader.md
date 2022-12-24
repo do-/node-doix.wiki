@@ -55,4 +55,4 @@ If `watch` is `false`, `mtimes` is never filled in, so `delete` is a no op.
 Returns an iterator of [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) results for all file paths in `dir` with `${name}${ext}` base name.
 
 ## requireAll ()
-Scans the entire `dir` for files ending with ext` and returns an iterator of `[name, module]` pairs where each `module` is a [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) result for the file path and `name` is his base name without this extension.
+Scans the entire `dir` for files ending with `ext` and returns an iterator of `[name, module]` pairs where each `module` is a [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) result for the file path and `name` is his base name without this extension.
