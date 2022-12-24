@@ -76,3 +76,13 @@ The `k` parameter is a name of the outer objects properties whose values are `a`
 
 ## merge (a, b)
 This top level method copies `b`'s content into `a` by calling `add` for each of `b`'s keys. Both `a` and `b` must be plain Objects.
+
+# Events
+## `complete`
+This event is emitted after all `merge (a, b)` calls with the same `a` are executed and, so, some object is completely merged from its distinct parts. `ObjectMerger` doesn't emits this on its own, it's up to the caller (normally, [ModuleMap](ModuleMap)) to decide which call was the last in sequence.
+
+Handlers for this event are invoked with two arguments:
+| Name | Type | Description
+| ------------- | ------------- |-- |
+| `value` | Object | The result of the last `merge`|
+| `key` | String | The name to use for this object in containing `ModuleMap` |
