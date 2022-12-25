@@ -1,7 +1,9 @@
-`CodeNamingPolicy` is a class which instance is used to select:
-* a module from a [ModuleMap](ModuleMap)
-* and, then, a method from that module
+`MethodSelector` is a class which instance is used to choose:
+* a module from a [ModuleMap](ModuleMap);
+* and, then, a method from that module.
 for a given object representing a business process instance.
+
+It represents the naming conventions mapping incoming request parameters to pieces of application code used to process it.
 
 # Methods
 ## `getModuleName (o)`
