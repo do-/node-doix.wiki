@@ -3,7 +3,11 @@
 * and, then, a method from that module.
 for a given object representing a business process instance.
 
-It represents the naming conventions mapping incoming request parameters to pieces of application code used to process it.
+It represents the naming conventions mapping properties of incoming request to pieces of application code used to process it.
+
+The default implementation maps some parameters directly to identifiers. The rules used here reproduce the inherited logic of some real applications.
+
+Descendants of this class used in new projects can completely override these rules, not only altering naming conventions, but also totally replacing names concatenation by some sort of annotation based lookup an so on.
 
 # Methods
 ## `getModuleName (o)`
