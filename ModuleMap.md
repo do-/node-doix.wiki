@@ -2,9 +2,11 @@
 * [loaded](ModuleLoader) from known filtered subtrees of the filesystem
 * and then recursively [merged](ObjectMerger) by name.
 
-Map keys correspond to modules' base file names but the extension, that must be common to all source files.
+It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) descendant with:
+*  [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) keys corresponding to modules' [base](https://nodejs.org/api/path.html#pathbasenamepath-suffix) file names
+* and [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) values representing preprocessed code modules.
 
-It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) with all [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) keys and [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) values.
+Overall, this class represents a registry of application code.
 
 # Constructor
 
