@@ -1,4 +1,6 @@
-`ModuleMap` is a class representing a collection of [modules](https://nodejs.org/api/modules.html) initially loaded by [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/) from directories under given roots with a given filter condition and then [merged](ObjectMerger) by name.
+`ModuleMap` is a class representing a collection of [modules](https://nodejs.org/api/modules.html):
+* [loaded](ModuleLoader) from a known areas of the filesystem
+* and then [merged](ObjectMerger) by name.
 
 Map keys correspond to modules' base file names but the extension, that must be common to all source files.
 
@@ -16,17 +18,13 @@ const myModuleMap = new ModuleMap ({
 //    live: false,
   },
 // ext: '.js',
+// watch: false,
 // merger: new myObjectMerger (someOptions)
 })
 ```
-The only parameter here is a bag of options (see below). For the `dir` option, a [DirList](DirList) instance is created, other ones are stored as is in eponymous properties.
-
-## Options
-| Name | Default value| Description
-| ------------- | ------------- |-- |
-| `dir` |  | a [DirList](DirList) options object
-| `ext` | `'.js'` | module files extension
-| `merger` | new [ObjectMerger](ObjectMerger) () | applied to new values for existing keys
+The only parameter here is a bag of options where:
+* `dir`, `ext`, and `watch` are passed to the [ModuleLoader](ModuleLoader) constructor, which result is stored as the `loader` property;
+* `merger`, a new [ObjectMerger](ObjectMerger) by default, is stored as is.
 
 # Methods
 ## get (key)
