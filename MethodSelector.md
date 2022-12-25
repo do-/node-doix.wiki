@@ -25,4 +25,4 @@ In the default implementation, returns `${prefix}_${o.rq.type}` where the `prefi
 * `get_${o.rq.part}_of` if `o.rq.part` is defined, or
 * `select` otherwise.
 
-Prior to this, if `o.rq.part` is not defined but `o.rq.id` is, `o.rq.part` is set to `'item'`, so `get_item_of_${o.rq.type}` is finally returned in this case.
+If `o.rq.part` is not defined but `o.rq.id` is, `o.rq.part` is counted (but not stored) as `'item'`, so `get_item_of_${o.rq.type}` is finally returned in this case.
