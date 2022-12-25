@@ -1,0 +1,20 @@
+`CodeNamingPolicy` is a class which instance is used to select:
+* a module from a [ModuleMap](ModuleMap)
+* and, then, a method from that module
+for a given object representing a business process instance.
+
+# Methods
+## `getModuleName (o)`
+Must return a String meaning a key in the corresponding [ModuleMap](ModuleMap), or `null`.
+
+In the default implementation, returns `o.rq.type`.
+
+## `getMethodName (o)`
+Must return the name of a method, registered in the corresponding [ModuleMap](ModuleMap) for the key named `getModuleName (o)`.
+
+In the default implementation, returns `${prefix}_${o.rq.type}` where the `prefix` is:
+* `do_${o.rq.action}` if `o.rq.action` is defined, or
+* `get_${o.rq.part}_of` if `o.rq.part` is defined, or
+* `select` otherwise.
+
+Prior to this, if `o.rq.part` is not defined but `o.rq.id` is, `o.rq.part` is set to `'item'`, so `get_item_of_${o.rq.type}` is finally returned in this case.
