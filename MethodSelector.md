@@ -9,6 +9,8 @@ The default implementation maps some parameters directly to identifiers. The rul
 
 Descendants of this class used in new projects can completely override these rules, not only altering naming conventions, but also totally replacing names concatenation by some sort of annotation based lookup an so on.
 
+`MethodSelector` only calculates names (as Strings), which may or may not be present in reality. Any related validation is out of scope here.
+
 # Methods
 ## `getModuleName (o)`
 Must return a String meaning a key in the corresponding [ModuleMap](ModuleMap), or `null`.
