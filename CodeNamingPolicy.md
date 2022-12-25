@@ -7,7 +7,7 @@ for a given object representing a business process instance.
 ## `getModuleName (o)`
 Must return a String meaning a key in the corresponding [ModuleMap](ModuleMap), or `null`.
 
-In the default implementation, returns `o.rq.type`.
+In the default implementation, returns `o.rq.type` if it is defined, otherwise `null`.
 
 ## `getMethodName (o)`
 Must return the name of a method, registered in the corresponding [ModuleMap](ModuleMap) for the key named `getModuleName (o)`.
