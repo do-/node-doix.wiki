@@ -1,6 +1,6 @@
 `ModuleMap` is a class representing a collection of [modules](https://nodejs.org/api/modules.html):
-* [loaded](ModuleLoader) from known areas of the filesystem
-* and then [merged](ObjectMerger) by name.
+* [loaded](ModuleLoader) from known filtered subtrees of the filesystem
+* and then recursively [merged](ObjectMerger) by name.
 
 Map keys correspond to modules' base file names but the extension, that must be common to all source files.
 
