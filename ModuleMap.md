@@ -33,14 +33,14 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
 * if `key` is not found or `loader.isModified (key)` returns `true`:
   * `loader.require (k)` is scanned through 
     * if none if found, it throws an Error;
-  * each `value` obtained is stored with `set (key, value)` (with merging, see below);
+  * each `value` obtained is stored by calling `set (key, value)` (with merging, see below);
 * finally, 
   * the `complete` event is emitted by means of [`merger`](ObjectMerger);
   * `super.get (key)` is returned.
 
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
-* stores the obtained `value` with `set (name, module)` (with merging, see below);
+* stores it by calling `set (name, module)` (with merging, see below);
 * finally, emits the `complete` event by means of [`merger`](ObjectMerger) for each existing entry.
 
 ## set (key, value)
