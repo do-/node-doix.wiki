@@ -30,26 +30,20 @@ The only parameter here is a bag of options where:
 ## get (key)
 The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get) method is rewritten so:
 * the `key` must be a [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String);
-* if `key` is not found:
-  * `dir` is scanned for files named `${key}${ext}`;
-  * each one is [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/)d;
-  * the `value` obtained is stored with `set (key, value)` (with merging, see below);
-  * if none if found, an Error is thrown;
+* if `key` is not found or `loader.isModified (key)` returns `true`:
+  * `loader.require (k)` is scanned through 
+    * if none if found, it throws an Error;
+  * each `value` obtained is stored with `set (key, value)` (with merging, see below);
 * finally, 
-  * the `complete` event is emitted by means of [ObjectMerger](ObjectMerger);
+  * the `complete` event is emitted by means of [`merger`](ObjectMerger);
   * `super.get (key)` is returned.
 
-## set (key, value)
-The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so:
-* the `key` must be a [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String);
-* the `value` must be an [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object), not `null`, nor an [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array);
-* for an existing `key`, the new `value` is processed with `merger` instead of overwriting the old one.
-
-In this class, `set` is intended for internal use.
-
 ## load ()
-This method scans the entire `dir` for files named `*${ext}` and for each of them:
-* calls [`require`](https://nodejs.org/en/knowledge/getting-started/what-is-require/);
-* calculates the `key` as the [base name](https://nodejs.org/api/path.html#pathbasenamepath-suffix), without `ext`;
-* stores the obtained `value` with `set (key, value)` (with merging);
-* finally, emits the `complete` event by means of [ObjectMerger](ObjectMerger) for each existing entry.
+This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
+* stores the obtained `value` with `set (name, module)` (with merging, see below);
+* finally, emits the `complete` event by means of [`merger`](ObjectMerger) for each existing entry.
+
+## set (key, value)
+The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so for an existing `key`, the new `value` is [`merged`](ObjectMerger) into the old one instead of overwriting it.
+
+In this class, `set` is called internally by `get` and `load` and not intended for direct use.
