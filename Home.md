@@ -3,3 +3,4 @@
   * [`ModuleLoader`](ModuleLoader)
     * [`DirList`](DirList)
     * [`FilePaths`](FilePaths)
+* [`CodeNamingPolicy`](CodeNamingPolicy)
