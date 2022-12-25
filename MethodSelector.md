@@ -7,9 +7,9 @@ It represents the naming conventions mapping properties of incoming request to p
 
 The default implementation maps some parameters directly to identifiers. The rules used here reproduce the inherited logic of some real applications.
 
-Descendants of this class used in new projects can completely override these rules, not only altering naming conventions, but also totally replacing names concatenation by some sort of annotation based lookup an so on.
+Descendants of this class used in new projects can completely override these rules, not only altering naming conventions, but also totally replacing direct concatenation by some sort of annotation based lookup an so on.
 
-`MethodSelector` only calculates names (as Strings), which may or may not be present in reality. Any related validation is out of scope here.
+But, in general, a `MethodSelector` only calculates names (as Strings), which may or may not be present in reality. Any related validation is out of scope here.
 
 # Methods
 ## `getModuleName (o)`
