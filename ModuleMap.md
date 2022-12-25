@@ -37,7 +37,7 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
   * if none if found, an Error is thrown;
 * finally, 
   * the `complete` event is emitted by means of [ObjectMerger](ObjectMerger);
-  *`super.get (key)` is returned.
+  * `super.get (key)` is returned.
 
 ## set (key, value)
 The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so:
