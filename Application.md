@@ -1,7 +1,7 @@
 `Application` is the top level class which instance, unique per node process, contains all the elements necessary to completely implement the server's business logic.
 
 # Constructor
-Though not necessary, the `Application` class is presumed to be inherited, so its constructor should be called as `super ()`:
+Though it is not necessary, the `Application` class is presumed to be inherited from, so its constructor should be called as `super ()`:
 
 ```js
 const {Application} = require ('doix')
