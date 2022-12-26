@@ -1,4 +1,4 @@
-* [`CodeRepository`](CodeRepository)
+* [`ApplicationLibrary`](ApplicationLibrary)
   * [`MethodSelector`](MethodSelector)
   * [`ModuleMap`](ModuleMap)
     * [`ObjectMerger`](ObjectMerger)
