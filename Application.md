@@ -1,0 +1,1 @@
+`Application` is the top level class which instance, unique per node process, contains all the elements necessary to completely implement the server's business logic.
