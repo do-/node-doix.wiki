@@ -11,7 +11,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | Name  | Description
 | ------| -- |
 | `app` | the [Application](Application) instance this job belongs to
-| `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization. Setting `rq` is the way of passing parameters to business methods (that see is as `this.rq`).
+| `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization. Setting `rq` is the way of passing parameters to the business method to be called in the context of this job.
 | `result` | the result returned by the business method and to be returned by `toComplete ()`. But `result` event handlers may rewrite it.
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`. But `error` event handlers may rewrite it. In particular, if `this.error` finally gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
