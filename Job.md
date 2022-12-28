@@ -12,6 +12,8 @@ Basically, these objects are mostly passive: other pieces of code get and set th
 | ------| -- |
 | `app` | an [Application](Application) instance this jobs belongs to
 | `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php)
+| `result` | the result returned by the business method and to be returned by `toComplete ()`. But `result` event handlers may rewrite it.
+
 
 # Methods
 
