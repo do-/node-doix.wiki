@@ -13,8 +13,8 @@ This class implements the basic workflow used in all `doix` based server applica
 | `app` | the [Application](Application) instance this job belongs to
 | `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization. Setting `rq` is the way of passing parameters to the business method to be called in the context of this job.
 | `module` | business method containing module: the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result.
-| `result` | the result returned by the business method and to be returned by `toComplete ()`. But `result` event handlers may rewrite it.
-| `error` | the error thrown by the business method and to be thrown by `toComplete ()`. But `error` event handlers may rewrite it. In particular, if `this.error` finally gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
+| `result` | the result returned by the business method and to be returned by `toComplete ()`
+| `error` | the error thrown by the business method and to be thrown by `toComplete ()`
 
 # Methods
 ## `toComplete ()`
@@ -25,6 +25,8 @@ This asynchronous method implements the job's lifecycle:
   * set the value returned to `result` and return it otherwise.
 
 At each step, `toComplete ()` emits the corresponding event. In node.js, listeners must be synchronous and cannot throw anything, but here, the can call `waitFor ()` to register any Promises — in that case, `toComplete ()` will wait for all of them to be settled before proceeding to the next stage.
+
+Each event handler receives the `Job` instance as the 1st parameter and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
 ## `waitFor (promise)`
 
