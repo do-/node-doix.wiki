@@ -16,7 +16,14 @@ This class implements the basic workflow used in all `doix` based server applica
 | `result` | the result returned by the business method and to be returned by `toComplete ()`. But `result` event handlers may rewrite it.
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`. But `error` event handlers may rewrite it. In particular, if `this.error` finally gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
-
 # Methods
+## `toComplete ()`
+This asynchronous method implements the job's lifecycle:
+* setting `module` from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result
+* [call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)ing its method named `getMethodName ()` (the business method) with the job itself visible as `this` and then
+  * if it throws something, set it to `error` and rethrow;
+  * set the value returned to `result` and return it otherwise.
+
+## `waitFor (promise)`
 
 # Events
