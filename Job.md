@@ -30,6 +30,11 @@ Each event handler receives the `Job` instance as the 1st parameter and can modi
 
 ## `waitFor (promise)`
 
-This synchronous method registers the given promise to be awaited for before proceeding to the next stage. It is to be called from event handlers.
+This synchronous method registers the given promise to be awaited for before `toComplete ()` to proceeding to the next stage. It is to be called from event handlers.
 
 # Events
+| Name  | When emitted | Purpose
+| ------| -- | -- |
+| `start` | Beginning of the lifecycle | Logging, adjusting `rq` content (e. g. fetching it from a stream)
+| `module` | The `module` is set, but the method is not yet chosen | Security checks, resource injection
+| `method` | The method name is known (passed as a parameter to the handler) | Security checks, resource injection
