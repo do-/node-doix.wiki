@@ -13,6 +13,7 @@ Basically, these objects are mostly passive: other pieces of code get and set th
 | `app` | an [Application](Application) instance this jobs belongs to
 | `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization.
 | `result` | the result returned by the business method and to be returned by `toComplete ()`. But `result` event handlers may rewrite it.
+| `error` | the error thrown by the business method and to be thrown by `toComplete ()`. But `error` event handlers may rewrite it. In particular, if `this.error` finally gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
 
 # Methods
