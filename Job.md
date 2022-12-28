@@ -32,6 +32,10 @@ Each event handler receives the `Job` instance as the 1st parameter and can modi
 
 This synchronous method registers the given promise to be awaited for before `toComplete ()` to proceeding to the next stage. It is to be called from event handlers.
 
+## `fail (error)`
+
+This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
+
 # Events
 | Name  | When emitted | Purpose
 | ------| -- | -- |
