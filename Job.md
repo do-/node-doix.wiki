@@ -30,4 +30,6 @@ Each event handler receives the `Job` instance as the 1st parameter and can modi
 
 ## `waitFor (promise)`
 
+This synchronous method registers the given promise to be awaited for before proceeding to the next stage. It is to be called from event handlers.
+
 # Events
