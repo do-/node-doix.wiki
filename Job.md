@@ -19,10 +19,12 @@ This class implements the basic workflow used in all `doix` based server applica
 # Methods
 ## `toComplete ()`
 This asynchronous method implements the job's lifecycle:
-* setting `module` from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result
-* [call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)ing its method named `getMethodName ()` (the business method) with the job itself visible as `this` and then
+* setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
+* [call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)ing its method named `getMethodName ()` (the business method) with the job itself visible as `this` and then:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
+
+At each step, `toComplete ()` emits the corresponding event. In node.js, listeners must be synchronous and cannot throw anything, but here, the can call `waitFor ()` to register any Promises — in that case, `toComplete ()` will wait for all of them to be settled before proceeding to the next stage.
 
 ## `waitFor (promise)`
 
