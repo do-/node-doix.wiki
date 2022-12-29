@@ -1,4 +1,4 @@
-`Application` is the top level class which instance, unique per node process, contains all the elements necessary to completely implement the server's business logic.
+`Application` is a class which (singleton) instance contain everything necessary to produce and execute unlimited number of similar [Job](Job)s sharing a common library of business methods.
 
 # Constructor
 Though it is not necessary, the `Application` class is presumed to be inherited from, so its constructor should be called as `super ()`:
