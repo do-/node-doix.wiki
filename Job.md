@@ -16,6 +16,11 @@ This class implements the basic workflow used in all `doix` based server applica
 | `result` | the result returned by the business method and to be returned by `toComplete ()`
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`
 
+# Constructor
+Only [Application](Application) call it directly.
+
+Everywhere else, `Job` instances are produced with `Application.createJob ()`.
+
 # Methods
 ## `toComplete ()`
 This asynchronous method implements the job's lifecycle:
