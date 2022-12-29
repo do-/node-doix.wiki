@@ -19,6 +19,6 @@ If `check` is missing, it defaults to `() => true`. Normally, each router must h
 
 Scans the list of previously `add`ed processors, in the order they were added.
 
-Skips all of them having the `check` method and not returning `true` for `check (message)` call.
+Skips all of them having the `check` method not returning `true` for `check (message)` call.
 
 For the first non-skipped processor, `process (message)` is called and `undefined` is returned.
