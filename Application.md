@@ -11,7 +11,8 @@ class MyApplication extends Application () {
   constructor (config) {
 
     super ({
-      modules: {
+
+      modules: { // all ModuleMap options
         dir: {
           root: ['/opt/myProject'], 
 //        filter: (str, arr) => arr.at (-1) === 'Content'
@@ -20,8 +21,7 @@ class MyApplication extends Application () {
 //      ext: '.js',
 //      watch: config.debug,
 //      merger: new myObjectMerger (someOptions)
-
-      }, // and other ModuleMap options
+      }, 
 
 //    methodSelector: myMethodSelector,
 
