@@ -2,6 +2,8 @@
 
 Think Apache HTTP Server's [`<VirtualHost>`](https://httpd.apache.org/docs/current/mod/core.html#virtualhost) with multiple [`<Location>`](https://httpd.apache.org/docs/current/mod/core.html#location)s. Or just a [`switch`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) statement.
 
+This is simple, standalone class not directly connected to [`Application`](Application)s nor [`Job`](Job)s nor other `doix` internals.
+
 # Methods
 ## `add ({process, check})`
 Registers a new child message processor. It must be an object with two synchronous methods:
