@@ -42,7 +42,7 @@ The only parameter here is a bag of options (see below).
 
 # Methods
 ## `createJob ()`
-This synchronous method returns a new [Job](Job) instance bound to this `Application`. The job is not launched automatically. The caller of this method is supposed to:
+This synchronous method returns a new [Job](Job) instance bound to this `Application`. The job is not launched automatically. The caller of this method is supposed to do the following with the result obtained:
 * set the `Job`'s properties (e. g. `rq`);
 * subscribe handlers to its events;
 * explicitly call `job.toComplete ()`;
