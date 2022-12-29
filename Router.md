@@ -4,7 +4,7 @@ Think Apache HTTP Server's [`<VirtualHost>`](https://httpd.apache.org/docs/curre
 
 # Methods
 ## `add ({process, check})`
-Registers a new child message processor. It must be an object with two methods:
+Registers a new child message processor. It must be an object with two synchronous methods:
 
 | Name | Required? | Description
 | ----------| -------- | - |
@@ -16,3 +16,9 @@ The argument object is not required to inherit from any common ancestor. It may 
 If `check` is missing, it defaults to `() => true`. Normally, each router must have such a catch-all processor registered the last (as `switch`'s `default` clause): at least, to report errors on non-processed messages.
 
 ## `process (message)`
+
+Scans the list of previously `add`ed processors, in the order they were added.
+
+Skips all of them having the `check` method and not returning `true` for `check (message)` call.
+
+For the first non-skipped processor, `process (message)` is called and `undefined` is returned.
