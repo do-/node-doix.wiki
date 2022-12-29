@@ -13,6 +13,6 @@ Registers a new child message processor. It must be an object with two methods:
 
 The argument object is not required to inherit from any common ancestor. It may be an ad hoc object with two lambda valued properties. On the other hand, any `Router` instance fits too: routers can be nested.
 
-If `check` is missing, it defaults to `() => true`. Normally, each router must have such a catch-all processor registered the last (as `switch`'s `default` clause).
+If `check` is missing, it defaults to `() => true`. Normally, each router must have such a catch-all processor registered the last (as `switch`'s `default` clause): at least, to report errors on non-processed messages.
 
 ## `process (message)`
