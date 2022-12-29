@@ -39,3 +39,7 @@ The only parameter here is a bag of options (see below).
 | ------------- | ------------- |-- |
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
+
+# Methods
+## `createJob ()`
+This synchronous method returns a new [Job](Job) instance bound to this `Application`.
