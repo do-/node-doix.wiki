@@ -47,4 +47,4 @@ Adds an event handler to an internal collection.
 
 ## `copyHandlersTo (job)`
 
-Sets event handlers from the internal collection to the given `job`. Handlers are set in the order they were added. Existing `job`'s handlers are left intact.
+Sets event handlers from the internal collection to the given `job`. Existing `job`'s handlers are left intact. New handlers are set in the order they were added to the `JobSource`. Existing `job`'s handlers are left intact.
