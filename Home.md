@@ -6,4 +6,5 @@
       * [`DirList`](DirList)
       * [`FilePaths`](FilePaths)
 * [`Job`](Job)
+* [`JobSource`](JobSource)
 * [`Router`](Router)
