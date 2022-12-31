@@ -1,4 +1,4 @@
-`JobSource` is an ancestor to classes designed for producing [`Job`](`Job`)s bound to a given [`Application`](`Application`) and having a common nature: e. g. bound to a specific network protocol.
+`JobSource` is an ancestor to classes designed for producing [`Job`](`Job`)s bound to a given [`Application`](`Application`) and having a common nature: e. g. a specific network protocol.
 
 Basically, this is a collection of event handers:
 * initially filled up from the `on` option;
