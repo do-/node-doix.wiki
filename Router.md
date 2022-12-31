@@ -2,7 +2,7 @@
 
 Think Apache HTTP Server's [`<VirtualHost>`](https://httpd.apache.org/docs/current/mod/core.html#virtualhost) with multiple [`<Location>`](https://httpd.apache.org/docs/current/mod/core.html#location)s. Or just a [`switch`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) statement.
 
-This is simple, standalone class not directly connected to [`Application`](Application)s nor [`Job`](Job)s nor other `doix` internals.
+This simple, standalone class is not directly connected to [`Application`](Application)s nor [`Job`](Job)s nor other `doix` internals. But it's designed mainly with [JobSource](JobSource)s as message processors in mind.
 
 # Methods
 ## `add ({process, test})`
