@@ -6,6 +6,8 @@ Basically, this is a collection of event handers:
 
 that can be set to a `job` all at once.
 
+`JobSource` have no method to actually produce [`Job`](`Job`)s. This is up to specific descendant implementations. It's presumed though that such methods should be named `process`, to be compatible with [Router](Router).
+
 # Constructor
 ```js
 const botchedJob = new JobSource (app, {
