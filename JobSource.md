@@ -33,4 +33,13 @@ const botchedJob = new JobSource (app, {
 
 # Methods
 ## `addHandler (event, handler)`
+Adds an event handler to an internal collection.
+### Parameters
+| Name      | Description
+| --------- | -- |
+| `event`   | a String, one of [`Job`](`Job`)'s event names.
+| `handler` | a `job => {...}` function to be set as handler
+
 ## `copyHandlersTo (job)`
+
+Sets event handlers from the internal collection to the given `job`. Handlers are set in the order they were added. Existing `job`'s handlers are left intact.
