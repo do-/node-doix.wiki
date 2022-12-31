@@ -6,7 +6,7 @@ Basically, this is a collection of event handers:
 
 that can be set to a `job` all at once.
 
-`JobSource` have no method to actually produce [`Job`](`Job`)s. This is up to specific descendant implementations. It's presumed though that such methods should be named `process`, to be compatible with [Router](Router).
+`JobSource` have no special method to actually produce [`Job`](`Job`)s. `this.app.createJob ()` must be used for this. The naming is up to descendant implementations, but normally, the `process ()` name is preferred, for compatibility with [Router](Router).
 
 # Constructor
 ```js
@@ -30,6 +30,11 @@ const botchedJob = new JobSource (app, {
 | Name | Description
 | ---- | -- |
 | `on` | a bag of event handlers
+
+# Properties
+| Name      | Description
+| --------- | -- |
+| `app`     | the [Application](Application) received as the constructor's first parameter.
 
 # Methods
 ## `addHandler (event, handler)`
