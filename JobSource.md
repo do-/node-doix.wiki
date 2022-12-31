@@ -5,9 +5,12 @@
 Basically, this is a collection of event handers:
 * initially filled up from the `on` option;
 * optionally extended with the `addHandler` method
+
 that can be set to a `job` all at once.
 
-`JobSource` have no special method to actually produce [`Job`](`Job`)s. `this.app.createJob ()` must be used for this. The naming is up to descendant implementations, but normally, the `process ()` name is preferred, for compatibility with [Router](Router).
+`JobSource` have no special method to actually produce [`Job`](`Job`)s. `this.app.createJob ()` must be used for this. The naming is up to descendant implementations, but normally, the `process ()` name is preferred, for compatibility with [Router](Router). The `process ()` method, if implemented, is presumed to call `job.toComplete ()`.
+
+Prior to calling `job.toComplete ()`, other than adding event handlers, `JobSource`s can set any `job`'s properties, manipulate its prototype and so on.
 
 # Constructor
 ```js
