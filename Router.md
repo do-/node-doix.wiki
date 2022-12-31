@@ -5,22 +5,22 @@ Think Apache HTTP Server's [`<VirtualHost>`](https://httpd.apache.org/docs/curre
 This is simple, standalone class not directly connected to [`Application`](Application)s nor [`Job`](Job)s nor other `doix` internals.
 
 # Methods
-## `add ({process, check})`
+## `add ({process, test})`
 Registers a new child message processor. It must be an object with two synchronous methods:
 
 | Name | Required? | Description
 | ----------| -------- | - |
-| `check`   | optional | to detect if the message is acceptable for this processor
+| `test`    | optional | to detect if the message is acceptable for this processor
 | `process` | required | to actually process the message
 
 The argument object is not required to inherit from any common ancestor. It may be an ad hoc object with two lambda valued properties. On the other hand, any `Router` instance fits too: routers can be nested.
 
-If `check` is missing, it defaults to `() => true`. Normally, each router must have such a catch-all processor registered the last (as `switch`'s `default` clause): at least, to report errors on non-processed messages.
+If `test` is missing, it defaults to `() => true`. Normally, each router must have such a catch-all processor registered the last (as `switch`'s `default` clause): at least, to report errors on non-processed messages.
 
 ## `process (message)`
 
 Scans the list of previously `add`ed processors, in the order they were added.
 
-Skips all of them having the `check` method not returning `true` for `check (message)` call.
+Skips all of them having the `test` method not returning `true` for `test (message)` call.
 
 For the first non-skipped processor, `process (message)` is called and `undefined` is returned.
