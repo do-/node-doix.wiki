@@ -45,7 +45,7 @@ The only parameter here is a bag of options (see below).
 ## Options
 | Name | Default value| Description
 | ------------- | ------------- |-- |
-| `globals` | `{app: this}` | an object of properties to be injected in each new job as is
+| `globals` | `{app: this}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | `{}` | an object of functions to calculate properties injected in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
