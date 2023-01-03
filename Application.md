@@ -12,6 +12,14 @@ class MyApplication extends Application () {
 
     super ({
 
+      globals: {
+        conf
+      },
+
+      generators: {
+        uuid: uuid.v4 ()
+      },
+
       modules: { // all ModuleMap options
         dir: {
           root: ['/opt/myProject'], 
@@ -37,6 +45,8 @@ The only parameter here is a bag of options (see below).
 ## Options
 | Name | Default value| Description
 | ------------- | ------------- |-- |
+| `globals` | `{app: this}` | an object of properties to be injected in each new job as is
+| `generators` | `{}` | an object of functions to calculate properties injected in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
 
