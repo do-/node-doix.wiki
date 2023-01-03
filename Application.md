@@ -8,7 +8,7 @@ const {Application} = require ('doix')
 
 class MyApplication extends Application () {
 
-  constructor (config) {
+  constructor (conf) {
 
     super ({
 
@@ -17,7 +17,7 @@ class MyApplication extends Application () {
       },
 
       generators: {
-        uuid: uuid.v4 ()
+        uuid: uuid.v4 () // just an example, no dependency
       },
 
       modules: { // all ModuleMap options
