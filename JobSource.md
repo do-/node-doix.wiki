@@ -33,6 +33,8 @@ const botchedJob = new JobSource (app, {
 ### Options
 | Name | Description
 | ---- | -- |
+| `globals` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
+| `generators` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `on` | a bag of event handlers
 
 # Properties
@@ -52,3 +54,5 @@ Adds an event handler to an internal collection.
 ## `copyHandlersTo (job)`
 
 Sets event handlers from the internal collection to the given `job`. Existing `job`'s handlers are left intact. New handlers are set in the order they were added to the `JobSource`.
+
+Injects all `golbals` and properties calculated by `generators`.
