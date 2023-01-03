@@ -41,6 +41,8 @@ const botchedJob = new JobSource (app, {
 | Name      | Description
 | --------- | -- |
 | `app`     | the [Application](Application) received as the constructor's first parameter.
+| `globals` | the `Map` generated from the `globals` constructor option (empty `Map` for missing option)
+| `generators` | the `Map` generated from the `generators` constructor option (empty `Map` for missing option)
 
 # Methods
 ## `addHandler (event, handler)`
