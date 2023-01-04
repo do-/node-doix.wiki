@@ -14,4 +14,4 @@ Takes a single parameter: the `emitter` to subscribe to.
 
 | Name  | Description
 | ------| -- |
-| `now` | `Date.now ()` for the moment of creation, for profiling.
+| `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation, for profiling.
