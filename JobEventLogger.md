@@ -22,4 +22,13 @@ The only parameter is the [`Job`](Job) to be observed. Presumed to be used in [`
 
 # Methods
 ## `startMessage ()`
-Always returns `{level: 'info', message: `prefix`+'>'}`. At the `start`, parameters may be totally unknown (e. g. to be fetched from an HTTP POST body), but it still worth to record the initial timestamp.
+Always returns `{level: 'info', message: prefix + '>'}`. At the `start`, parameters may be totally unknown (e. g. to be fetched from an HTTP POST body), but it still worth to record the initial timestamp.
+
+## `methodMessage ()`
+Returns `{level: 'info', message: prefix + '${method} ${rq}'}`. Here, the method and all parameters are known, but the execution didn't yet start.
+
+## `errorMessage ()`
+Returns `{level: 'error', message: prefix + error}`. For real Errors, the stack trace is linearized to fit in one text file line (to grep on later).
+
+## `finishMessage ()`
+Returns `{level: 'info', message: prefix + '${duration} ms'}`. 
