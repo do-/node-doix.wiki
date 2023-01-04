@@ -10,7 +10,9 @@ This class implements the basic workflow used in all `doix` based server applica
 
 | Name  | Description
 | ------| -- |
-| `app` | the [Application](Application) instance this job belongs to
+| `app` | the [Application](Application) instance this job belongs to;
+| `parent` | absent by default, by convention this property should be set to `this` by a job creating another job;
+| `uuid` | the unique identifier of this job to use in logs etc. By default, is generated with [crypto.randomUUID](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions), but this can be overridden by setting `uuid` in  `generators` object;
 | `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization. Setting `rq` is the way of passing parameters to the business method to be called in the context of this job.
 | `module` | business method containing module: the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result.
 | `result` | the result returned by the business method and to be returned by `toComplete ()`
