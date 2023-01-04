@@ -19,7 +19,7 @@ Takes a single parameter: the `emitter` to subscribe to.
 
 # Methods
 ## `message (message, level = 'info')`
-Helper method that:
+A helper method that:
 * defaults `level` (mandatory in [winston](https://github.com/winstonjs/winston)) to `'info'`;
 * prepends `this.prefix` to the `message` text;
 * returns the `{message, level}` info object.
