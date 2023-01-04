@@ -13,4 +13,9 @@ It has no parameters and, normally, is not to be called, as `ConsoleLogger.DEFAU
 # Methods 
 ## `log ({message, level})`
 
-Prints the given log object using the system [console](https://nodejs.org/docs/latest/api/console.html). The format is fixed: only the current timestamp (ISO format with machine's time zone shift as `±HH:MM`), `level` ('info' by default) and `message` are printed.
+Prints the given log object using the system [console](https://nodejs.org/docs/latest/api/console.html). The format is fixed: only 
+* the current timestamp (ISO format with machine's time zone shift as `±HH:MM`), 
+* `level` ('info' by default) and 
+* `message` 
+
+are printed out.
