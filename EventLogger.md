@@ -1,4 +1,4 @@
-`EventLogger` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) (such as [Job](Job)) by transforming events emitted into [winston](https://github.com/winstonjs/winston) style log information and feeding it to own emitters' `.logger`s.
+`EventLogger` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) (such as [Job](Job)) by transforming their events into [winston](https://github.com/winstonjs/winston) style log information and feeding it to emitters' own `.logger`s.
 
 For this, each `EventLogger` descendant must implement several methods corresponding to event types: `startMessage` for `'start'` event, `finishMessage` for `'finish'` event, etc. `${event}Message` for all supported event types.
 
