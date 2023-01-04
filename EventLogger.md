@@ -15,3 +15,11 @@ Takes a single parameter: the `emitter` to subscribe to.
 | Name  | Description
 | ------| -- |
 | `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation
+| `prefix` | if non-empty, this string (supposed to be the observed emitter's unique id) is prepended to all log messages (see below)
+
+# Methods
+## `message (message, level = 'info')`
+Helper method that:
+* defaults `level` (mandatory in [winston](https://github.com/winstonjs/winston)) to `'info'`;
+* prepends `this.prefix` to the `message` text;
+* returns the `{message, level}` info object.
