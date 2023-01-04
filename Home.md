@@ -8,6 +8,7 @@
         * [`FilePaths`](FilePaths)
   * [`Job`](Job)
   * [`JobSource`](JobSource)
-* Additional
+  * [`EventLogger`](EventLogger)
+* Miscellaneous
   * [`Router`](Router)
   * [`ConsoleLogger`](ConsoleLogger)
