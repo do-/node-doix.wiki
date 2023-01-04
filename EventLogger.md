@@ -1,4 +1,4 @@
-`EventLogger` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) (such as [Job](Job)) by transforming their events into [winston](https://github.com/winstonjs/winston) style log information and feeding it to emitters' own `.logger`s.
+`EventLogger` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) (such as [Job](Job)) by transforming their events into [winston](https://github.com/winstonjs/winston) style log information and feeding it to specified `.logger`s.
 
 For this, each `EventLogger` descendant must implement several methods corresponding to event types: `startMessage` for `'start'` event, `finishMessage` for `'finish'` event, etc. `${event}Message` for all supported event types.
 
@@ -15,6 +15,7 @@ Takes a single parameter: the `emitter` to subscribe to.
 | Name  | Description
 | ------| -- |
 | `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation
+| `logger` | a [winston](https://github.com/winstonjs/winston)) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
 | `prefix` | if non-empty, this string (supposed to be the observed emitter's unique id) is prepended to all log messages (see below)
 
 # Methods
