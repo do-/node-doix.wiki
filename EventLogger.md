@@ -1,0 +1,1 @@
+`EventLogger` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) (such as [Job](Job)) by transforming events emitted into [winston](https://github.com/winstonjs/winston) style log information and feeding it to own emitters' `.logger`s.
