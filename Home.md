@@ -10,4 +10,4 @@
   * [`JobSource`](JobSource)
 * Additional
   * [`Router`](Router)
-  * [`ConsoleLogger`](`ConsoleLogger`)
+  * [`ConsoleLogger`](ConsoleLogger)
