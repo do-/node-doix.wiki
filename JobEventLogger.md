@@ -11,3 +11,11 @@ The only parameter is the [`Job`](Job) to be observed. Presumed to be used in [`
   },
 //...}
 ```
+# Properties
+
+| Name  | Description
+| ------| -- |
+| `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation (inherited)
+| `job` | the observed `job`
+| `logger` | the observed `job.logger`
+| `prefix` | `job.uuid`, or a path like `${ancestor uuid}/.../${parent uuid}/${this uuid}` for a non empty `job.parent`
