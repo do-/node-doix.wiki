@@ -9,6 +9,7 @@
   * [`Job`](Job)
   * [`JobSource`](JobSource)
   * [`EventLogger`](EventLogger)
+    * [`JobEventLogger`](JobEventLogger)
 * Miscellaneous
   * [`Router`](Router)
   * [`ConsoleLogger`](ConsoleLogger)
