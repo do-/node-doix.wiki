@@ -16,6 +16,10 @@ The only parameter is the [`Job`](Job) to be observed. Presumed to be used in [`
 | Name  | Description
 | ------| -- |
 | `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation (inherited)
-| `job` | the observed `job`
-| `logger` | the observed `job.logger`
+| `job` | the observed [`Job`](Job) instance
+| `logger` | the observed `job.logger` (copied by constructor)
 | `prefix` | `job.uuid`, or a path like `${ancestor uuid}/.../${parent uuid}/${this uuid}` for a non empty `job.parent`
+
+# Methods
+## `startMessage ()`
+Always returns `{level: 'info', message: `prefix`+'>'}`. At the `start`, parameters may be totally unknown (e. g. to be fetched from an HTTP POST body), but it still worth to record the initial timestamp.
