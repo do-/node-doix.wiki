@@ -15,7 +15,7 @@ Takes a single parameter: the `emitter` to subscribe to.
 | Name  | Description
 | ------| -- |
 | `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation
-| `logger` | a [winston](https://github.com/winstonjs/winston)) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
+| `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
 | `prefix` | if non-empty, this string (supposed to be the observed emitter's unique id) is prepended to all log messages (see below)
 
 # Methods
