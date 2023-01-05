@@ -8,10 +8,12 @@ Note that, a single `Router` instance may simultaneously host `JobSource`s bound
 
 # Properties
 | Name  | Description
+| ----------| -------- | 
 | `uuid` | the unique identifier of this router to use in logs etc. Generated with [crypto.randomUUID]
 
 # Events
 | Name  | Description
+| ----------| -------- | 
 | `error` | emitted when a processor throws an error or, being an event emitter itself, emits an `error` event that it doesn't handle
 
 # Methods
