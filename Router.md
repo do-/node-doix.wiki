@@ -29,6 +29,9 @@ The argument object is not required to inherit from any common ancestor. It may 
 
 If `test` is missing, it defaults to `() => true`. Normally, each router must have such a catch-all processor registered the last (as `switch`'s `default` clause): at least, to report errors on non-processed messages.
 
+## `listen ()`
+Doesn't actually start any listening process but checks all child processors: if `error` handler is not set, adds one to broadcast the error by emitting own `error` event.
+
 ## `process (message)`
 
 Scans the list of previously `add`ed processors, in the order they were added.
