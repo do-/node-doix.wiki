@@ -9,7 +9,7 @@ Note that, a single `Router` instance may simultaneously host `JobSource`s bound
 # Properties
 | Name  | Description
 | ----------| -------- | 
-| `uuid` | the unique identifier of this router to use in logs etc. Generated with [crypto.randomUUID]
+| `uuid` | the unique identifier of this router to use in logs etc. Generated with [crypto.randomUUID](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions)
 
 # Events
 | Name  | Description
