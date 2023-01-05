@@ -32,6 +32,8 @@ If `test` is missing, it defaults to `() => true`. Normally, each router must ha
 ## `listen ()`
 Doesn't actually start any listening process but checks all child processors: if `error` handler is not set, adds one to broadcast the error by emitting own `error` event.
 
+This method should be called from `super` in any derived router class.
+
 ## `process (message)`
 
 Scans the list of previously `add`ed processors, in the order they were added.
