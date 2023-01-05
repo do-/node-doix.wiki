@@ -6,6 +6,8 @@ This simple, standalone class is not directly connected to [`Application`](Appli
 
 Note that, a single `Router` instance may simultaneously host `JobSource`s bound to different `Application`s. Think again `<VirtualHost>` with nested `<Location>`s having totally different [handlers](https://httpd.apache.org/docs/current/mod/core.html#sethandler) set.
 
+`Router` intercepts both uncaught errors and unhandled `error` events from child processors and publishes it as its own `error` events. It's the caller responsibility to set up an `error` handler for `Router`: otherwise, the entire node process may be shut down.
+
 # Properties
 | Name  | Description
 | ----------| -------- | 
