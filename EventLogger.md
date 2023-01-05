@@ -19,6 +19,11 @@ Takes a single parameter: the `emitter` to subscribe to.
 | `prefix` | if non-empty, this string (supposed to be the observed emitter's unique id) is prepended to all log messages (see below)
 
 # Methods
+## `errorToString (error)`
+Returns the Error's [stack](https://nodejs.org/dist/latest/docs/api/errors.html#errorstack) with normalized whitespace, to fit in one line of a text file.
+
+If `error` is not an Error instance, just converts it `toString ()`.
+
 ## `message (message, level = 'info')`
 A helper method that:
 * defaults `level` (mandatory in [winston](https://github.com/winstonjs/winston)) to `'info'`;
