@@ -10,6 +10,21 @@ As a result, the business method called by the `Job` can operate on resources se
 
 ...is absent here. This is a totally abstract class.
 
+# Properties
+
 | Name  | Description
 | ------| -- |
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
+
+# Events
+
+| Name  | Description
+| ------| -- |
+| `error` | This error is thrown if the `release ()` call is terminated abnormally. The payload here is the error caught.
+
+# Methods
+## `acquire ()`
+This asynchronous method (not implemented in the abstract ancestor) must return a new instance of raw object (such as native driver's database connection) to be used as the single parameter for creating a `new wrapper (raw)` -- that eventually will be injected in a `Job` instance.
+
+## `toSet (job, name)`
+This asynchronous method 
