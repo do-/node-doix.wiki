@@ -12,4 +12,4 @@ As a result, the business method called by the `Job` can operate on resources se
 
 | Name  | Description
 | ------| -- |
-| `wrapper` | This property must be set by each descendant constructor to the wrapper Class which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
+| `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
