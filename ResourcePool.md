@@ -30,3 +30,8 @@ This asynchronous method (not implemented in the abstract ancestor) must return 
 This asynchronous method:
 * sets `job [name]` to the wrapped acquired resource;
 * schedules `job [name].release ()` to the `job`'s `finish`.
+
+## `setProxy (job, name)`
+This synchronous method: sets `job [name]` to a wrapper object having all asynchronous methods like it was a `wrapper` instance. Each of these methods:
+* first, calls `await toSet (job, name)` thus acquiring a real resource;
+* then, forwards the `arguments` received to its eponymous method.
