@@ -27,4 +27,6 @@ As a result, the business method called by the `Job` can operate on resources se
 This asynchronous method (not implemented in the abstract ancestor) must return a new instance of raw object (such as native driver's database connection) to be used as the single parameter for creating a `new wrapper (raw)` -- that eventually will be injected in a `Job` instance.
 
 ## `toSet (job, name)`
-This asynchronous method 
+This asynchronous method:
+* sets `job [name]` to the wrapped acquired resource;
+* schedules `job [name].release ()` to the `job`'s `finish`.
