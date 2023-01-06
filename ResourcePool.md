@@ -1,0 +1,1 @@
+`ResourcePool` is an abstract parent for classes implementing database connection pools and similar limited size containers for scarce resources sequentially used by several [Job](Job)s.
