@@ -20,6 +20,10 @@ class MyApplication extends Application () {
         uuid: uuid.v4 () // just an example, no dependency
       },
 
+      pools: {
+        db: new DbPoolPg (conf.db)
+      },
+
       modules: { // all ModuleMap options
         dir: {
           root: ['/opt/myProject'], 
@@ -47,6 +51,7 @@ The only parameter here is a bag of options (see below).
 | ------------- | ------------- |-- |
 | `globals` | `{app: this}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | `{}` | an object of functions to calculate properties injected in each new job
+| `pools` |  | an object of [ResourcePool](ResourcePool)s to inject proxie to necessary shared resources in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
 
