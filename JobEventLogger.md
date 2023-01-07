@@ -26,9 +26,3 @@ Always returns `{level: 'info', message: prefix + '>'}`. At the `start`, paramet
 
 ## `methodMessage ()`
 Returns `{level: 'info', message: prefix + '${method} ${rq}'}`. Here, the method and all parameters are known, but the execution didn't yet start.
-
-## `errorMessage ()`
-Returns `{level: 'error', message: prefix + error}`. For real Errors, the stack trace is linearized to fit in one text file line (to grep on later).
-
-## `finishMessage ()`
-Returns `{level: 'info', message: prefix + '${duration} ms'}`. 
