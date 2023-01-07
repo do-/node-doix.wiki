@@ -54,6 +54,7 @@ The only parameter here is a bag of options (see below).
 | `pools` | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
+|`eventLoggerClass`| [JobEventLogger](https://github.com/do-/node-doix/wiki/JobEventLogger) | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new `Job` instance|
 
 # Methods
 ## `createJob ()`
