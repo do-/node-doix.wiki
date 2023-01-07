@@ -28,7 +28,10 @@ This asynchronous method (not implemented in the abstract ancestor) must return 
 
 ## `toSet (job, name)`
 This asynchronous method:
+* calls `acquire ()`;
+* wraps it with `wrapper` class thus producing the resource instance;
 * sets `job [name]` to the wrapped acquired resource;
+* sets the resource's `.job` field to the containing job;
 * schedules `job [name].release ()` to the `job`'s `finish`.
 
 ## `setProxy (job, name)`
