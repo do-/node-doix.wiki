@@ -27,3 +27,9 @@ A helper method that:
 * defaults `level` (mandatory in [winston](https://github.com/winstonjs/winston)) to `'info'`;
 * prepends `this.prefix` to the `message` text;
 * returns the `{message, level}` info object.
+
+## `errorMessage ()`
+Returns `{level: 'error', message: prefix + error}`. For real Errors, the stack trace is linearized to fit in one text file line (to grep on later).
+
+## `finishMessage ()`
+Returns `{level: 'info', message: prefix + '${duration} ms'}`.
