@@ -32,6 +32,7 @@ This asynchronous method:
 * wraps it with `wrapper` class thus producing the resource instance;
 * sets `job [name]` to the wrapped acquired resource;
 * sets the resource's `.job` field to the containing job;
+* unless the resource's `.logger` field is set, copies `job.logger` there;
 * schedules `job [name].release ()` to the `job`'s `finish`.
 
 ## `setProxy (job, name)`
