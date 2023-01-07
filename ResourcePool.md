@@ -15,6 +15,7 @@ As a result, the business method called by the `Job` can operate on resources se
 | Name  | Description
 | ------| -- |
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
+|`eventLoggerClass`|An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class (not instance) to create for each resource given out|
 
 # Events
 
@@ -33,6 +34,7 @@ This asynchronous method:
 * sets `job [name]` to the wrapped acquired resource;
 * sets the resource's `.job` field to the containing job;
 * unless the resource's `.logger` field is set, copies `job.logger` there;
+* if the `eventLoggerClass` is set, creates an instance of this class for the resource;
 * schedules `job [name].release ()` to the `job`'s `finish`.
 
 ## `setProxy (job, name)`
