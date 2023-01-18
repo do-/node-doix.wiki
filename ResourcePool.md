@@ -43,3 +43,6 @@ This asynchronous method:
 This synchronous method: sets `job [name]` to a wrapper object having all asynchronous methods like it was a `wrapper` instance. Each of these methods:
 * first, calls `await toSet (job, name)` thus acquiring a real resource;
 * then, forwards the `arguments` received to its eponymous method.
+
+## `inject (o)`
+This synchronous method, used internally by `toSet` and `setProxy`, copies `this.globals` into the given `o` and set its 'pool' property to `this`.
