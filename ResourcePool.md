@@ -17,7 +17,7 @@ As a result, the business method called by the `Job` can operate on resources se
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object instance to inject by default in resource given out
 |`eventLoggerClass`|An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class (not instance) to create for each resource given out|
-| `globals` | `{app: this}` | an object of properties to be injected in each new job as is. For function valued properties, this works like using mixins.
+| `globals` | an object of properties to be injected in each resource as is. For function valued properties, this works like using mixins.
 
 # Events
 
