@@ -1,0 +1,1 @@
+`PasswordShaker` is a standalone class implementing some routine tasks related to one-way password encryption.
