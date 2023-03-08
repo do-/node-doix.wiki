@@ -37,6 +37,13 @@ do_create_sessions:
 ```
 
 # Constructor 
+The only parameter is the bag of options (see below).
 ## Options
+| Name  | Default | Description
+| ----------| --| -------- | 
+| `path` | | The absolute path to the [pepper](https://en.wikipedia.org/wiki/Pepper_(cryptography)) file
+| `algorithm` | 'sha256' | the argument for [createHash](https://nodejs.org/docs/latest/api/crypto.html#cryptocreatehashalgorithm-options)
+| `encoding` | 'hex' | how binary data is represented in strings
+
 # Computed property
 # Methods
