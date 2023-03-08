@@ -57,3 +57,6 @@ Computes the hash of the concatenation of `pepper`, `salt` and `raw` according t
 
 ## `test (hash, raw, salt)`
 Compares `hash` to the result of `cook (raw, salt)` using [crypto.timingSafeEqual](https://nodejs.org/docs/latest/api/crypto.html#crypto_crypto_timingsafeequal_a_b).
+
+## sprinkle (amount)
+Generates `amount` random bytes and returns them as a string using the `encoding`.
