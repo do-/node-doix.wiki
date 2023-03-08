@@ -12,7 +12,11 @@ module.exports = class extends Application {
       logger,
       globals: {
         conf,
-        pwd: new PasswordShaker ({path: conf.auth.pepper_file}),
+        pwd: new PasswordShaker ({
+          path:       conf.auth.pepper_file,
+//        algorithm: 'sha256',
+//        encoding:  'hex',
+        }),
 //...
 
 // users.js (setting password):
@@ -31,3 +35,8 @@ do_create_sessions:
     	const u = await db.getObject ('SELECT * FROM users WHERE login = ?', [login])
         if (!this.pwd.test (u.password, password, u.salt)) throw //...
 ```
+
+# Constructor 
+## Options
+# Computed property
+# Methods
