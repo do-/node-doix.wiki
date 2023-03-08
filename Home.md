@@ -1,3 +1,14 @@
+`doix` is node.js based framework for building middleware applications. The base, dependency free module contains only general, mostly abstract classes. Their bindings to specific external protocols and external libraries are implemented in multiple sibling projects:
+
+* [doix-http](https://github.com/do-/node-doix-http) — for building Web applications
+  * [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) — HTTP cookie based sessions using [Redis](https://redis.io/) cache
+  * [doix-w2ui](https://github.com/do-/node-doix-w2ui) — [w2ui](https://w2ui.com/) AJAX request parser 
+* [doix-db](https://github.com/do-/node-doix-db) — the common part for database drivers
+  * [doix-db-postgresql](https://github.com/do-/node-doix-db-postgresql) — [PostgreSQL](https://www.postgresql.org/) adapter
+* [node-doix-legacy](https://github.com/do-/node-doix-legacy) — a compatibility layer for some existing projects
+
+In this package:
+
 * Base
   * [`Application`](Application)
     * [`MethodSelector`](MethodSelector)
