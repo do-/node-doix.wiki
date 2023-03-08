@@ -52,5 +52,8 @@ The getter of this property reads the file at `path` (without any caching) and r
 It may be overridden in descendants to provide other sources for `pepper` values.
 
 # Methods
-# `cook (raw, salt)`
+## `cook (raw, salt)`
 Computes the hash of the concatenation of `pepper`, `salt` and `raw` according to `algorithm` and returns it as a string using the `encoding`.
+
+## `test (hash, raw, salt)`
+Compares `hash` to the result of `cook (raw, salt)` using [crypto.timingSafeEqual](https://nodejs.org/docs/latest/api/crypto.html#crypto_crypto_timingsafeequal_a_b).
