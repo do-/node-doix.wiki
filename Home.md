@@ -25,3 +25,4 @@ In this package:
 * Miscellaneous
   * [`Router`](Router)
   * [`ConsoleLogger`](ConsoleLogger)
+  * [`PasswordShaker`](PasswordShaker) 
