@@ -12,10 +12,19 @@ module.exports = class extends Application {
       logger,
       globals: {
         conf,
-        pwd: new PasswordShaker ({path: conf.auth.salt_file}),
+        pwd: new PasswordShaker ({path: conf.auth.pepper_file}),
 //...
 
-// sessions.js:
+// users.js (setting password):
+do_set_password_users:
+    async function () {
+    	const {db, rq: {id, password}, pwd} = this
+        const salt = pwd.sprinkle (32), 
+        const password = pwd.cook (p1, salt)
+        return db.update ('users', {id, salt, password})
+    }
+
+// sessions.js (checking password):
 do_create_sessions: 
     async function () {
     	const {app, db, rq: {data: {login, password}}} = this
