@@ -1,4 +1,4 @@
-`doix` is node.js based framework for building middleware applications. The base, dependency free module contains only general, mostly abstract classes. Their bindings to specific external protocols and external libraries are implemented in multiple sibling projects:
+`doix` is a node.js based framework for building middleware applications. The core module is totally dependency free, so it contains only general purpose, mostly abstract classes. Their bindings to specific protocols and external libraries are implemented in multiple sibling projects:
 
 * [doix-http](https://github.com/do-/node-doix-http) — for building Web applications
   * [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) — HTTP cookie based sessions using [Redis](https://redis.io/) cache
