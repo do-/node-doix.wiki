@@ -46,4 +46,11 @@ The only parameter is the bag of options (see below).
 | `encoding` | 'hex' | how binary data is represented in strings
 
 # Computed property
+## `pepper`
+The getter of this property reads the file at `path` (without any caching) and returns its content as a `Buffer` instance.
+
+It may be overridden in descendants to provide other sources for `pepper` values.
+
 # Methods
+# `cook (raw, salt)`
+Computes the hash of the concatenation of `pepper`, `salt` and `raw` according to `algorithm` and returns it as a string using the `encoding`.
