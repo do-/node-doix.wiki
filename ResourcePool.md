@@ -41,9 +41,9 @@ This asynchronous method:
 * schedules `job [name].release ()` to the `job`'s `finish`.
 
 ## `setProxy (job, name)`
-This synchronous method sets `job [name]` to a wrapper object having properties set with `inject (o)` plus all asynchronous methods like it was a `wrapper` instance. Each of these methods:
+This synchronous method sets `job [name]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has all properties set with `inject (o)` plus all asynchronous methods with names found in `wrapper`'s class. Each of these methods:
 * first, calls `await toSet (job, name)` thus acquiring a real resource;
-* then, forwards the `arguments` received to its eponymous method.
+* then, forwards the `arguments` received to its eponymous method real implementation.
 
 ## `inject (o)`
 This synchronous method, used internally by `toSet` and `setProxy`, sets its 'o.pool' property to `this` and copies from `this` to `o` all properties which names are listed in `this.shared` and are yet absent from `o`.
