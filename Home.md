@@ -4,7 +4,8 @@
   * [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) — HTTP cookie based sessions using [Redis](https://redis.io/) cache
   * [doix-w2ui](https://github.com/do-/node-doix-w2ui) — [w2ui](https://w2ui.com/) AJAX request parser 
 * [doix-db](https://github.com/do-/node-doix-db) — the common part for database drivers
-  * [doix-db-postgresql](https://github.com/do-/node-doix-db-postgresql) — [PostgreSQL](https://www.postgresql.org/) adapter
+  * [doix-db-postgresql](https://github.com/do-/node-doix-db-postgresql) — [PostgreSQL DBMS](https://www.postgresql.org/) adapter
+  * [doix-db-clickhouse](https://github.com/do-/node-doix-db-clickhouse) — [ClickHouse DBMS](https://clickhouse.com/) adapter
 * [node-doix-legacy](https://github.com/do-/node-doix-legacy) — a compatibility layer for some existing projects
 
 In this package:
