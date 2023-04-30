@@ -36,6 +36,11 @@ At each step, `toComplete ()` emits the corresponding event. In node.js, listene
 
 Each event handler receives the `Job` instance as the 1st parameter and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
+## `clone (rq = {})`
+This synchronous method duplicates the job by:
+* calling the [createJob ()](Application#createjob-);
+* 
+
 ## `waitFor (promise)`
 
 This synchronous method registers the given promise to be awaited for before `toComplete ()` to proceeding to the next stage. It is to be called from event handlers.
