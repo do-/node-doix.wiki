@@ -38,8 +38,14 @@ Each event handler receives the `Job` instance as the 1st parameter and can modi
 
 ## `clone (rq = {})`
 This synchronous method duplicates the job by:
-* calling the [createJob ()](Application#createjob-);
-* 
+* creating the new instance by calling the containing [Application](Application)'s [createJob ()](Application#createjob-);
+* setting its `parent` property;
+* copying the job's `rq` value into the new one;
+* overriding portions of it with the `rq` argument content by calling [Object.assign()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign).
+
+Note: the `rq` property is copied not by reference, but by value, using [JSON.stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) / [JSON.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), so
+* modifying new job's `rq` nested objects can't affect the caller job;
+* `rq` value must be a plain object without circular references: otherwise, a data loss or a fatal error can occur.
 
 ## `waitFor (promise)`
 
