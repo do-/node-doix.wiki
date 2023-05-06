@@ -20,9 +20,9 @@ This class implements the basic workflow used in all `doix` based server applica
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](ConsoleLogger) by default (unless set in `globals` nor `generators`).
 
 # Constructor
-Only [Application](Application) call it directly.
+Only [Application](Application) is supposed to call it directly.
 
-Everywhere else, `Job` instances are produced with `Application.createJob ()`.
+Elsewhere, `Job` instances sould be produced with `Application.createJob ()`.
 
 # Methods
 ## `toComplete ()`
