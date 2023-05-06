@@ -58,9 +58,9 @@ The only parameter here is a bag of options (see below).
 |`eventLoggerClass`| [`JobEventLogger`](https://github.com/do-/node-doix/wiki/JobEventLogger) | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new `Job` instance|
 
 # Methods
-## `createJob ()`
+## `createJob (rq = {})`
 This synchronous method returns a new [Job](Job) instance bound to this `Application`. The job is not launched automatically. The caller of this method is supposed to do the following with the result obtained:
-* set the `Job`'s properties (e. g. `rq`);
+* set/adjust the `Job`'s properties;
 * subscribe handlers to its events;
 * explicitly call `job.toComplete ()`;
 * optionnally, `await` its result or set then/catch/finally (not necessary with both `end` and `error` handlers properly set).
