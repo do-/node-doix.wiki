@@ -34,7 +34,7 @@ This asynchronous method implements the job's lifecycle:
 
 At each step, `toComplete ()` emits the corresponding event. In node.js, listeners must be synchronous and cannot throw anything, but here, the can call `waitFor ()` to register any Promises — in that case, `toComplete ()` will wait for all of them to be settled before proceeding to the next stage.
 
-Each event handler receives the `Job` instance as the 1st parameter and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
+Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
 ## `clone (rq = {})`
 This synchronous method duplicates the job by:
