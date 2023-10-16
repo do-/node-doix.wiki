@@ -2,7 +2,7 @@
 
 For this, each `EventLogger` descendant must implement several methods corresponding to event types: `startMessage` for `'start'` event, `finishMessage` for `'finish'` event, etc. `${event}Message` for all supported event types.
 
-Each such method receives same parameters as come with the event, starting from the 2nd one, and must return a `{level, message}` object to be fed to `.logger`.
+Each such method receives the event's payload and must return a `{level, message}` object to be fed to `.logger`.
 
 # Constructor
 
