@@ -41,7 +41,12 @@ This asynchronous method:
 * schedules `job [name].release ()` to the `job`'s `finish`.
 
 ## `setProxy (job, resourceName)`
-This synchronous method sets `job [resourceName]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has all properties set with `inject (o)` plus all asynchronous methods with names found in `wrapper`'s class. Each of these methods:
+This synchronous method sets `job [resourceName]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has:
+* the `job` back reference;
+* all properties set with `inject (o)`; 
+* all asynchronous methods with names found in `wrapper`'s class. 
+
+Each of these methods:
 * first, checks if `job [resourceName]` is (still) pointing to this same proxy object;
 * if it is, calls `await toSet (job, resourceName)` thus acquiring a real resource;
 * finally, forwards the `arguments` received to its eponymous method real implementation.
