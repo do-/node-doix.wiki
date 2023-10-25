@@ -28,7 +28,7 @@ A helper method that:
 * prepends `this.prefix` to the `message` text;
 * returns the `{message, level}` info object.
 
-## `errorMessage ()`
+## `errorMessage (error)`
 Returns `{level: 'error', message: prefix + error}`. For real Errors, the stack trace is linearized to fit in one text file line (to grep on later).
 
 ## `finishMessage ()`
