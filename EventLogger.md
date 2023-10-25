@@ -29,7 +29,7 @@ A helper method that:
 * returns the `{message, level}` info object.
 
 ## `errorMessage (error)`
-Returns `{level: 'error', message: prefix + error}`. For real Errors, the stack trace is linearized to fit in one text file line (to grep on later).
+Returns `{level: 'error', message: prefix + error}`. For actual [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) instances, the stack trace is linearized to fit in one text file line (to grep on later).
 
 ## `finishMessage ()`
 Returns `{level: 'info', message: prefix + '${duration} ms'}`.
