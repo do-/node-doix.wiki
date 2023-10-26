@@ -55,7 +55,7 @@ The only parameter here is a bag of options (see below).
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
 | `logger` | [`ConsoleLogger.DEFAULT`](https://github.com/do-/node-doix/wiki/ConsoleLogger) | A [winston](https://github.com/winstonjs/winston) like Logger object instance to inject by default in each `Job` created
-|`eventLoggerClass`| [`JobEventLogger`](https://github.com/do-/node-doix/wiki/JobEventLogger) | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new `Job` instance|
+|`trackerClass`| [`JobLifeCycleTracker`](https://github.com/do-/node-doix/wiki/JobLifeCycleTracker) | An [LifeCycleTracker](https://github.com/do-/node-doix/wiki/LifeCycleTracker) descendant class to create for each new `Job` instance|
 
 # Methods
 ## `createJob (rq = {})`
