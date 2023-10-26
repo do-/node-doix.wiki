@@ -1,16 +1,8 @@
 `JobEventLogger` is an [`EventLogger`](EventLogger) descendant for tracking and logging [`Job`](Job)'s lifecycle.
 
 # Constructor
-The only parameter is the [`Job`](Job) to be observed. Presumed to be used in [`Application`](Application)'s `generators` list:
+Not to be called explicitly. [Application](https://github.com/do-/node-doix/wiki/Application) creates instances of this class if it's set as the 'trackerClass' option.
 
-```js
-//new Application ({...
-  generators: {			
-    eventLogger: job => new JobEventLogger (job),
-    //...
-  },
-//...}
-```
 # Properties
 
 | Name  | Description
