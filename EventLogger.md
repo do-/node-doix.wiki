@@ -6,7 +6,7 @@ For this, each `EventLogger` descendant must implement several methods correspon
 
 etc. `${event}Message` for all supported event types.
 
-Each such method receives the event's payload and must return a `{level, message}` object to be fed to `.logger`.
+Each such method receives the event's payload and must return either a `message` string or a complete `{level, message}` object to be fed to `.logger`.
 
 # Descendants
 | Name  | Observed event emitter
