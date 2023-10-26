@@ -26,3 +26,6 @@ Always returns `{level: 'info', message: prefix + '>'}`. At the `start`, paramet
 
 ## `methodMessage ()`
 Returns `{level: 'info', message: prefix + '${method} ${rq}'}`. Here, the method and all parameters are known, but the execution didn't yet start.
+
+## `finishMessage ()`
+Returns `{level: 'info', message: prefix + '${duration} ms'}`.
