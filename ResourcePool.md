@@ -16,7 +16,6 @@ As a result, the business method called by the `Job` can operate on resources se
 | ------| -- |
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object instance to inject by default in resource given out
-|`eventLoggerClass`|An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class (not instance) to create for each resource given out|
 | `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins.
 
 # Events
@@ -36,7 +35,6 @@ This asynchronous method:
 * sets `job [name]` to the wrapped acquired resource;
 * sets the resource's `.job` field to the containing job;
 * if the resource has no `.logger` copies `this.logger` or, unless it's defined, `job.logger` there;
-* if the `eventLoggerClass` is set, creates an instance of this class for the resource;
 * sets other properties with `inject (o)`;
 * schedules `job [name].release ()` to the `job`'s `finish`.
 
