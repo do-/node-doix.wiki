@@ -1,12 +1,15 @@
 `LifeCycleTracker` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) by transforming their events into [winston](https://github.com/winstonjs/winston) style log information and feeding it to specified `.logger`s.
 
-For this, each `LifeCycleTracker` descendant must implement several methods corresponding to event types: 
+To do this, `LifeCycleTracker` implements the following methods: 
 * `startMessage` for `'start'` event, 
+* `errorMessage` for `'error'` event, 
 * `finishMessage` for `'finish'` event, 
 
-etc. `${event}Message` for all supported event types.
+plus its descendants implement additional `${event}Message` methods for each other supported `event`.
 
 Each such method receives the event's payload and must return either a `message` string or a complete `{level, message}` object to be fed to its `.logger`.
+
+It's presumed that each of `'start'` and `'finish'` events are emitted exactly once in a lifetime of the observable object.
 
 # Descendants
 | Name  | Observed event emitter
