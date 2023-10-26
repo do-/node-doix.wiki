@@ -1,4 +1,4 @@
-`JobEventLogger` is a [`LifeCycleTracker`](LifeCycleTracker) descendant for tracking and logging [`Job`](Job)'s lifecycle.
+`JobLifeCycleTracker` is a [`LifeCycleTracker`](LifeCycleTracker) descendant for tracking and logging [`Job`](Job)'s lifecycle.
 
 # Constructor
 Not to be called explicitly. [Application](https://github.com/do-/node-doix/wiki/Application) creates instances of this class if it's set as the 'trackerClass' option.
