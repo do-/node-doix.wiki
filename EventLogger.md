@@ -6,7 +6,7 @@ For this, each `EventLogger` descendant must implement several methods correspon
 
 etc. `${event}Message` for all supported event types.
 
-Each such method receives the event's payload and must return either a `message` string or a complete `{level, message}` object to be fed to `.logger`.
+Each such method receives the event's payload and must return either a `message` string or a complete `{level, message}` object to be fed to its `.logger`.
 
 # Descendants
 | Name  | Observed event emitter
@@ -27,19 +27,11 @@ Takes a single parameter: the `emitter` to subscribe to.
 | `prefix` | if non-empty, this string (supposed to be the observed emitter's unique id) is prepended to all log messages (see below)
 
 # Methods
-## `errorToString (error)`
+
+## `errorMessage (error)`
 Returns the Error's [stack](https://nodejs.org/dist/latest/docs/api/errors.html#errorstack) with normalized whitespace, to fit in one line of a text file.
 
 If `error` is not an Error instance, just converts it `toString ()`.
-
-## `message (message, level = 'info')`
-A helper method that:
-* defaults `level` (mandatory in [winston](https://github.com/winstonjs/winston)) to `'info'`;
-* prepends `this.prefix` to the `message` text;
-* returns the `{message, level}` info object.
-
-## `errorMessage (error)`
-Returns `{level: 'error', message: prefix + error}`. For actual [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) instances, the stack trace is linearized to fit in one text file line (to be looked up with [grep](https://www.gnu.org/software/grep/manual/grep.html) or similar tools).
 
 ## `finishMessage ()`
 Returns `{level: 'info', message: prefix + '${duration} ms'}`.
