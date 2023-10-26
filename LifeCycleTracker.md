@@ -22,7 +22,7 @@ Takes a single parameter: the `emitter` to subscribe to.
 
 | Name  | Description
 | ------| -- |
-| `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation
+| `start` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of the `'start'` event
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
 
 # Methods
@@ -32,6 +32,12 @@ Returns the log level name based on the event name. In the default implementatio
 
 ## `getPrefix (payload)`
 If non-empty, the returned string (supposed to be the logged context's unique id) is prepended to the log message. An empty string in the default implementation.
+
+## `startMessage ()`
+Sets `this.start` to [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) and returns `'>'`. 
+
+## `finishMessage ()`
+Returns `'< ${Date.now () - this.start} ms'`.
 
 ## `errorMessage (error)`
 Returns the Error's [stack](https://nodejs.org/dist/latest/docs/api/errors.html#errorstack) with normalized whitespace, to fit in one line of a text file.
