@@ -20,8 +20,8 @@ In this package:
         * [`FilePaths`](FilePaths)
   * [`Job`](Job)
   * [`JobSource`](JobSource)
-  * [`EventLogger`](EventLogger)
-    * [`JobEventLogger`](JobEventLogger)
+  * [`LifeCycleTracker`](LifeCycleTracker)
+    * [`JobLifeCycleTracker`](JobLifeCycleTracker)
   * [`ResourcePool`](ResourcePool)
 * Miscellaneous
   * [`Router`](Router)
