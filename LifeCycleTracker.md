@@ -1,6 +1,6 @@
-`EventLogger` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) by transforming their events into [winston](https://github.com/winstonjs/winston) style log information and feeding it to specified `.logger`s.
+`LifeCycleTracker` is an abstract parent for classes tracking lifecycles of [event emitters](https://nodejs.org/docs/latest/api/events.html) by transforming their events into [winston](https://github.com/winstonjs/winston) style log information and feeding it to specified `.logger`s.
 
-For this, each `EventLogger` descendant must implement several methods corresponding to event types: 
+For this, each `LifeCycleTracker` descendant must implement several methods corresponding to event types: 
 * `startMessage` for `'start'` event, 
 * `finishMessage` for `'finish'` event, 
 
@@ -11,7 +11,7 @@ Each such method receives the event's payload and must return either a `message`
 # Descendants
 | Name  | Observed event emitter
 | ------| -- |
-| [JobEventLogger](https://github.com/do-/node-doix/wiki/JobEventLogger) | [Job](https://github.com/do-/node-doix/wiki/Job)
+| [JobLifeCycleTracker](https://github.com/do-/node-doix/wiki/JobLifeCycleTracker) | [Job](https://github.com/do-/node-doix/wiki/Job)
 | [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient)
 
 # Constructor
