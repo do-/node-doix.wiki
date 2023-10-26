@@ -18,8 +18,11 @@ It's presumed that each of `'start'` and `'finish'` events are emitted exactly o
 | [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient)
 
 # Constructor
-
-Takes a single parameter: the `emitter` to subscribe to.
+## Parameters
+| Name  | Description
+| ------| -- |
+| `emitter` | The [event emitter](https://nodejs.org/docs/latest/api/events.html) to observe
+| `logger` | A [winston](https://github.com/winstonjs/winston) logger instance, [ConsoleLogger](ConsoleLogger) or a compatible object
 
 # Properties
 
