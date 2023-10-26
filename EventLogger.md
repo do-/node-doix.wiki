@@ -11,7 +11,7 @@ Each such method receives the event's payload and must return a `{level, message
 # Descendants
 | Name  | Observed event emitter
 | ------| -- |
-| [JobEventLogger](https://github.com/do-/node-doix/wiki/JobEventLogger) | [https://github.com/do-/node-doix/wiki/Job](https://github.com/do-/node-doix/wiki/Job)
+| [JobEventLogger](https://github.com/do-/node-doix/wiki/JobEventLogger) | [Job](https://github.com/do-/node-doix/wiki/Job)
 | [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient)
 
 # Constructor
