@@ -22,6 +22,7 @@ Takes a single parameter: the `emitter` to subscribe to.
 
 | Name  | Description
 | ------| -- |
+| `prefix` | If set, this string is prepended to every message text. It's presumed to be some identifier of the logging context.
 | `start` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of the `'start'` event
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
 
@@ -29,9 +30,6 @@ Takes a single parameter: the `emitter` to subscribe to.
 
 ## `getLevel (event)`
 Returns the log level name based on the event name. In the default implementation, returns `'error'` for `'error'`, `'info'` otherwise.
-
-## `getPrefix (payload)`
-If non-empty, the returned string (supposed to be the logged context's unique id) is prepended to the log message. An empty string in the default implementation.
 
 ## `startMessage ()`
 Sets `this.start` to [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) and returns `'>'`. 
