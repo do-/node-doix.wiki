@@ -32,6 +32,3 @@ Takes a single parameter: the `emitter` to subscribe to.
 Returns the Error's [stack](https://nodejs.org/dist/latest/docs/api/errors.html#errorstack) with normalized whitespace, to fit in one line of a text file.
 
 If `error` is not an Error instance, just converts it `toString ()`.
-
-## `finishMessage ()`
-Returns `{level: 'info', message: prefix + '${duration} ms'}`.
