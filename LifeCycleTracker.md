@@ -30,7 +30,6 @@ It's presumed that each of `'start'` and `'finish'` events are emitted exactly o
 | ------| -- |
 | `prefix` | If set, this string is prepended to every message text. It's presumed to be some identifier of the logging context.
 | `start` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of the `'start'` event
-| `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
 
 # Methods
 
