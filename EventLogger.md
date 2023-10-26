@@ -24,11 +24,14 @@ Takes a single parameter: the `emitter` to subscribe to.
 | ------| -- |
 | `now` | [`Date.now ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) for the moment of creation
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger instance (local [ConsoleLogger](ConsoleLogger) will do)
-| `prefix` | 
+
 # Methods
 
 ## `getPrefix (payload)`
-If non-empty, the returned string (supposed to be the logged context's unique id) is prepended to the log message
+If non-empty, the returned string (supposed to be the logged context's unique id) is prepended to the log message. An empty string in the default implementation.
+
+## `getLevel (event)`
+Returns the log level name based on the event name. In the default implementation, returns `'error'` for `'error'`, `'info'` otherwise.
 
 ## `errorMessage (error)`
 Returns the Error's [stack](https://nodejs.org/dist/latest/docs/api/errors.html#errorstack) with normalized whitespace, to fit in one line of a text file.
