@@ -17,7 +17,8 @@ This class implements the basic workflow used in all `doix` based server applica
 | `module` | business method containing module: the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result
 | `result` | the result returned by the business method and to be returned by `toComplete ()`
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`
-| `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](ConsoleLogger) by default (unless set in `globals` nor `generators`).
+| `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](ConsoleLogger) by default (unless set in `globals` nor `generators`)
+| `tracker` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
 
 # Constructor
 Only [Application](Application) instances are supposed to call it directly.
