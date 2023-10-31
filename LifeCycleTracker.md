@@ -15,7 +15,7 @@ It's presumed that each of `'start'` and `'finish'` events are emitted exactly o
 | Name  | Observed event emitter
 | ------| -- |
 | [JobLifeCycleTracker](https://github.com/do-/node-doix/wiki/JobLifeCycleTracker) | [Job](https://github.com/do-/node-doix/wiki/Job)
-| [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient)
+| [DbCallTracker](https://github.com/do-/node-doix-db/wiki/DbCallTracker) | [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)
 
 # Constructor
 ## Parameters
