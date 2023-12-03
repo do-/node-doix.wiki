@@ -16,6 +16,7 @@ It's presumed that each of `'start'` and `'finish'` events are emitted exactly o
 | ------| -- |
 | [JobLifeCycleTracker](https://github.com/do-/node-doix/wiki/JobLifeCycleTracker) | [Job](https://github.com/do-/node-doix/wiki/Job)
 | [DbCallTracker](https://github.com/do-/node-doix-db/wiki/DbCallTracker) | [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)
+| [HttpRouterLifeCycleTracker](https://github.com/do-/node-doix-http/wiki/HttpRouterLifeCycleTracker) | [HttpRouter](https://github.com/do-/node-doix-http/wiki/HttpRouter) |
 
 # Constructor
 ## Parameters
