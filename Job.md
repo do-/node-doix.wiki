@@ -58,6 +58,10 @@ This synchronous method registers the given promise to be awaited for before `to
 
 This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
 
+## `resources (clazz)`
+
+This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) method iterates over all job's resources provided by pools of a given `clazz`.
+
 # Events
 | Name  | When emitted | Purpose
 | ------| -- | -- |
