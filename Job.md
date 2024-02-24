@@ -7,6 +7,13 @@ This class implements the basic workflow used in all `doix` based server applica
 `Job` instances are mostly passive objects: other pieces of code get and set their properties, subscribe to events and so on. Only two methods are exposed to be called from elsewhere.
 
 # Properties
+## Private
+| Name  | Description
+| ------| -- |
+| `Symbol('TODO')` | An Array of Promises to be awaited for during `toComplete ()`
+| `Symbol('TRACKER')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
+
+## Public
 
 | Name  | Description
 | ------| -- |
@@ -18,7 +25,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | `result` | the result returned by the business method and to be returned by `toComplete ()`
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](ConsoleLogger) by default (unless set in `globals` nor `generators`)
-| `tracker` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
+| `tracker` | lazy getter for `Symbol('TRACKER')`
 
 # Constructor
 Only [Application](Application) instances are supposed to call it directly.
@@ -26,8 +33,12 @@ Only [Application](Application) instances are supposed to call it directly.
 Elsewhere, `Job` instances sould be produced by calling Application.createJob ()`.
 
 # Methods
+## `assertTracking ()`
+This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
+
 ## `toComplete ()`
 This asynchronous method implements the job's lifecycle:
+* invokes `assertTracking ()`;
 * setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
 * [call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)ing its method named `getMethodName ()` (the business method) with the job itself visible as `this` and then:
   * if it throws something, set it to `error` and rethrow;
