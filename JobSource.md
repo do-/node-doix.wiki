@@ -18,8 +18,8 @@ const botchedJob = new JobSource (app, {
 	on: {
 		start: j => j.fail (Error ('OK')),
 		error: [
-			j => {/* hander code 1 */},
-			j => {/* hander code 2 */},
+			j => {/* handler code 1 */},
+			j => {/* handler code 2 */},
 		]
 	},
 })
