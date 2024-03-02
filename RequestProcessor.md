@@ -1,0 +1,1 @@
+`RequestProcessor` is a trivial [JobSource](https://github.com/do-/node-doix/wiki/JobSource) which `process` method produces and launches [Job](https://github.com/do-/node-doix/wiki/Job) instances from plain `rq` objects.
