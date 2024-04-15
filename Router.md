@@ -20,7 +20,7 @@ Note that, a single `Router` instance may simultaneously host `JobSource`s bound
 
 # Methods
 ## `add ({process, test})`
-Registers a new child message processor. It must be an object with two synchronous methods:
+Registers a new child message processor and sets its `router` back reference. It must be an object with two synchronous methods:
 
 | Name | Required? | Description
 | ----------| -------- | - |
