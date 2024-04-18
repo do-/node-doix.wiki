@@ -59,3 +59,7 @@ Adds an event handler to an internal collection.
 Sets event handlers from the internal collection to the given `job`. Existing `job`'s handlers are left intact. New handlers are set in the order they were added to the `JobSource`.
 
 Injects all `golbals` and properties calculated by `generators`.
+
+## `setRouter (router)`
+
+Sets `this.router` to the argument value. Called by [router.add](https://github.com/do-/node-doix/wiki/Router#add-process-test). May be overridden for some additional setup.
