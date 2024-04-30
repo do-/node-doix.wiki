@@ -22,7 +22,7 @@ As a result, the business method called by the `Job` can operate on resources se
 
 | Name | Payload | When emitted
 | ------| -- | -- |
-| `acquire` | The new resource instance | At the end of `toSet`. Normally, the handler should call `waitFor` with Promises to complete before the first use (like setting context parameters for a database connection)
+| `acquire` | The new resource instance | At the end of `toSet`. Normally, handlers should call `waitFor` with Promises to complete before the first use (like setting context parameters for a database connection)
 | `error` | The error caught | If the `release ()` call is terminated abnormally.
 
 # Methods
