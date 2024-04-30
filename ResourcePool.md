@@ -22,7 +22,7 @@ As a result, the business method called by the `Job` can operate on resources se
 
 | Name | Payload | When emitted
 | ------| -- | -- |
-| `acquire` | The new resource instance | At the end of `toSet`
+| `acquire` | The new resource instance | At the end of `toSet`. Normally, the handler should call `waitFor` with Promises to complete before the first use (like setting context parameters for a database connection)
 | `error` | The error caught | If the `release ()` call is terminated abnormally.
 
 # Methods
@@ -37,7 +37,7 @@ This asynchronous method:
 * sets the resource's `.job` field to the containing job;
 * if the resource has no `.logger` copies `this.logger` or, unless it's defined, `job.logger` there;
 * sets other properties with `inject (o)`;
-* sets the private TODO field to `[]`, injects the `waitFor` method (as in Job);
+* sets the private TODO field to `[]`, injects the `waitFor` method (as [in Job](https://github.com/do-/node-doix/wiki/Job#tocomplete-));
 * schedules `job [name].release ()` to the `job`'s `finish`;
 * awaits for all TODO tasks to finish;
 
