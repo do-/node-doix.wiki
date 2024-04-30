@@ -37,7 +37,9 @@ This asynchronous method:
 * sets the resource's `.job` field to the containing job;
 * if the resource has no `.logger` copies `this.logger` or, unless it's defined, `job.logger` there;
 * sets other properties with `inject (o)`;
-* schedules `job [name].release ()` to the `job`'s `finish`.
+* sets the private TODO field to `[]`, injects the `waitFor` method (as in Job);
+* schedules `job [name].release ()` to the `job`'s `finish`;
+* awaits for all TODO tasks to finish;
 
 ## `setProxy (job, resourceName)`
 This synchronous method sets `job [resourceName]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has:
