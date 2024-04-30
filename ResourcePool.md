@@ -20,9 +20,10 @@ As a result, the business method called by the `Job` can operate on resources se
 
 # Events
 
-| Name  | Description
-| ------| -- |
-| `error` | This error is thrown if the `release ()` call is terminated abnormally. The payload here is the error caught.
+| Name | Payload | When emitted
+| ------| -- | -- |
+| `acquire` | The new resource instance | At the end of `toSet`
+| `error` | The error caught | If the `release ()` call is terminated abnormally.
 
 # Methods
 ## `acquire ()`
