@@ -37,7 +37,6 @@ const bottleneck = new Bottleneck (app)
 | `app` | the [Application](Application) instance this object belongs to
 
 # Methods
-
 ## `isBusy ()`
 Public getter for the `Symbol('BUSY')` property.
 
@@ -46,6 +45,9 @@ Public getter for the `Symbol('FAIL_COUNT')` property.
 
 ## `getTimeout ()`
 This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`. In the default implementation, always returns `0`.
+
+## `isBusy ()`
+Public getter for the `Symbol('BUSY')` property.
 
 ## `isLocked ()`
 Must return the Boolean meaning the _locked_ status of the bottleneck, e. g. based on `failCount`. In the default implementation, always returns `false`.
