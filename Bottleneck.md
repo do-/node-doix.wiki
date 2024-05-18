@@ -5,7 +5,7 @@ At any moment the `Bottleneck` instance is:
 * either _locked_ or not.
 
 And
-* when _free_ ant not _locked_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
+* when both _free_ ant not _locked_ (which state is called _available_), it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
 * otherwise, it prevents new jobs from being created.
 
 On creating a new job, the bottleneck gets _busy_ and stays so until a computed timeout after the job's `'finished'` event. 
