@@ -24,15 +24,16 @@ const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
 | `app`     | an [Application](Application) instance
 | `options`     | bag of options, see below
 ### Options
-| Name      | Description
-| --------- | -- |
-| `lag`     | Array of numbers meaning delays by fail count, in milliseconds. Infinity means locking.
+| Name      | Default| Description
+| --------- | -- |-- |
+| `lag`     | `[0]` | Array of numbers meaning delays by fail count, in milliseconds. Infinity means locking.
 
 # Properties
 ## Private
 | Name  | Description
 | ------| -- |
 | `Symbol('BUSY')` | The Boolean flag describing the current bottleneck's _busy_ state 
+| `Symbol('LAG')` | Copy of the `lag` option
 | `Symbol('FAIL_COUNT')` | The number of jobs failed in succession
 
 ## Public
