@@ -29,18 +29,12 @@ const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
 | `lag`     | `[0]` | Array of numbers meaning delays by fail count, in milliseconds. Infinity means locking.
 
 # Properties
-## Private
-| Name  | Description
-| ------| -- |
-| `Symbol('BUSY')` | The Boolean flag describing the current bottleneck's _busy_ state 
-| `Symbol('LAG')` | Copy of the `lag` option
-| `Symbol('FAIL_COUNT')` | The number of jobs failed in succession
-
-## Public
-
 | Name  | Description 
 | ------| -- |
 | `app` | the [Application](Application) instance this object belongs to
+| `busy` | The Boolean flag describing the current bottleneck's _busy_ state 
+| `lag` | Copy of the `lag` option
+| `fails` | The number of jobs failed in succession
 
 # Methods
 ## `getFailCount ()`
@@ -53,22 +47,19 @@ For the `Infinity` as result, the bottleneck immediately gets free, but locked.
 
 Returns the `lag` element corresponding to `getFailCount ()`, or the last element in case of the overflow.
 
-## `isBusy ()`
-Public getter for the `Symbol('BUSY')` property.
-
 ## `isLocked ()`
 Returns the Boolean meaning the _locked_ status of the bottleneck.
 
-In the base implementation, it's whether `lag [failCount]` is `Infinity`.
+In the base implementation, it's whether `lag [fails]` is `Infinity`.
 
 ## `isAvailable ()`
-Returns a Boolean alculated as not `isBusy ()` and not `isLocked ()`.
+Returns a Boolean alculated as not `busy` nor `isLocked ()`.
 
 ## `checkState ()`
 If `isAvailable ()`, emits `'available'`.
 
 ## `reset ()`
-In the base implementation, sets `Symbol('FAIL_COUNT')` to `0` and calls `checkState ()`. In derived classes, may reset additional some fields.
+Sets `fails` to `0` and calls `checkState ()`.
 
 ## `tryCreateJob (rq = {})`
 Unless `isAvailable ()`, returns `null`. Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#createjob-rq--) and returns its result.
