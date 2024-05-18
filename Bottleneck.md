@@ -16,12 +16,17 @@ Whether the bottleneck is _locked_ or not is determined based on its internal st
 
 # Constructor
 ```js
-const bottleneck = new Bottleneck (app)
+const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
 ```
 ## Parameters
 | Name      | Description
 | --------- | -- |
 | `app`     | an [Application](Application) instance
+| `options`     | bag of options, see below
+### Options
+| Name      | Description
+| --------- | -- |
+| `lag`     | Array of numbers meaning delays by fail count, in milliseconds. Infinity means locking.
 
 # Properties
 ## Private
