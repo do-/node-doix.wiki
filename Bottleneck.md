@@ -49,12 +49,17 @@ Public getter for the `Symbol('BUSY')` property.
 ## `isLocked ()`
 Must return the Boolean meaning the _locked_ status of the bottleneck, e. g. based on `failCount`. In the default implementation, always returns `false`.
 
-## `resetFailCount ()`
-Sets `Symbol('FAIL_COUNT')` to `0`.
+## `isAvailable ()`
+Returns a Boolean alculated as not `isBusy ()` and not `isLocked ()`.
+
+## `checkState ()`
+If `isAvailable ()`, emits `'available'`.
+
+## `reset ()`
+In the base implementation, sets `Symbol('FAIL_COUNT')` to `0`.
 
 ## `tryCreateJob (rq = {})`
-This synchronous method returns 
-a new [Job](Job) instance bound to this `Application`.
+Unless `isAvailable ()`, returns `null`. Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#createjob-rq--) and returns its result.
 
 # Events
 | Name  | When emitted 
