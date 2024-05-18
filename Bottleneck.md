@@ -35,7 +35,7 @@ const bottleneck = new Bottleneck (app)
 | Name  | Description 
 | ------| -- |
 | `app` | the [Application](Application) instance this object belongs to
-| `busy` | Public read only access to `Symbol('FAIL_COUNT')`
+| `busy` | Public read only access to `Symbol('BUSY')`
 | `failCount` | Public read only access to `Symbol('FAIL_COUNT')`
 
 # Methods
