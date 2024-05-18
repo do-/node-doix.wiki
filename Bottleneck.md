@@ -3,7 +3,7 @@
 At any moment the `Bottleneck` instance is:
 * either _free_ or _busy_;
 * either _locked_ or not.
-
+and
 * when _free_ ant not _locked_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
 * otherwise, it prevents new jobs from being created.
 
