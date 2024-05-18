@@ -4,7 +4,7 @@ At any moment the `Bottleneck` instance is either _free_ or _busy_:
 * when _free_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
 * when _busy_, it prevents new jobs from being created.
 
-On creating a new job, the bottleneck gets _busy_ and stays so until a configured timeout after the job's `'finished'` event. Depending on the job's outcome, the `failCount` field:
+On creating a new job, the bottleneck gets _busy_ and stays so until a computed timeout after the job's `'finished'` event. Depending on the job's outcome, the `failCount` field:
 * is set to `0` for a success (the `'end'` event);
 * is incremented for a fail (the `'error'` event).
 
@@ -31,6 +31,9 @@ const bottleneck = new Bottleneck (app)
 | `failCount` | the number of jobs failed successively
 
 # Methods
+## `getTimeout ()`
+This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`. In the default implementation, always returns `0`.
+
 ## `tryCreateJob (rq = {})`
 This synchronous method returns 
 a new [Job](Job) instance bound to this `Application`.
