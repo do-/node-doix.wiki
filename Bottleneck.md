@@ -50,11 +50,12 @@ In the base implementation, it's whether `getTimeout ()` is `Infinity`.
 ## `isAvailable ()`
 Returns a Boolean calculated as not `busy` nor `isLocked ()`.
 
-## `checkState ()`
+## `notifyOnState ()`
 If `isAvailable ()`, emits `'available'`.
+Otherwise, if `isLocked ()`, emits `'locked'`.
 
 ## `reset ()`
-Sets `fails` to `0` and calls `checkState ()`.
+Sets `fails` to `0` and calls `notifyOnState ()`.
 
 ## `tryCreateJob (rq = {})`
 Unless `isAvailable ()`, returns `null`. 
@@ -68,10 +69,10 @@ The following handlers are assigned to the job's events:
 
 ## `onJobFinished (job)`
 `getTimeout ()` is called and 
-* if it returns `Infinity`, the `locked` event is emitted;
+* if it returns `Infinity`, `notifyOnState ​()` is called;
 * оtherwise, the following is scheduled with the corresponding delay:
   * reset the `busy` flag to `false`;
-  * call `checkState ()`.
+  * call `notifyOnState ()`.
 
 # Events
 | Name  | When emitted 
