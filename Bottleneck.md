@@ -37,9 +37,6 @@ const bottleneck = new Bottleneck (app)
 | `app` | the [Application](Application) instance this object belongs to
 
 # Methods
-## `isBusy ()`
-Public getter for the `Symbol('BUSY')` property.
-
 ## `getFailCount ()`
 Public getter for the `Symbol('FAIL_COUNT')` property.
 
