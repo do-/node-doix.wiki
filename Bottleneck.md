@@ -17,9 +17,9 @@ const bottleneck = new Bottleneck (app, {
 | `app`     | an [Application](Application) instance.
 | `options` | a bag of options (see below)
 ### Options
-| Name | Description
-| ---- | -- |
-| `delay` | Number of milliseconds to wait after a job finishes to free the bottleneck
+| Name | Default | Description
+| ---- | -- | -- |
+| `delay` |0| Number of milliseconds to wait after a job finishes to free the bottleneck
 
 # Methods
 ## `tryCreateJob (rq = {})`
