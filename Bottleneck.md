@@ -7,19 +7,12 @@ At any moment the `Bottleneck` instance is either _free_ or _busy_:
 On creating a new job, the bottleneck gets _busy_ and stays so until a configured timeout after the job's `'finished'` event.
 # Constructor
 ```js
-const bottleneck = new Bottleneck (app, {
-  delay: 10,
-})
+const bottleneck = new Bottleneck (app)
 ```
 ## Parameters
 | Name      | Description
 | --------- | -- |
-| `app`     | an [Application](Application) instance.
-| `options` | a bag of options (see below)
-### Options
-| Name | Default | Description
-| ---- | -- | -- |
-| `delay` |0| Number of milliseconds to wait after a job finishes to free the bottleneck
+| `app`     | an [Application](Application) instance
 
 # Properties
 ## Private
@@ -32,9 +25,9 @@ const bottleneck = new Bottleneck (app, {
 | Name  | Description
 | ------| -- |
 | `app` | the [Application](Application) instance this job belongs to
-| `delay` | the configured delay
+| `failCount` | the number of jobs failed successively
 
 # Methods
 ## `tryCreateJob (rq = {})`
 This synchronous method returns 
-a new [Job](Job) instance bound to this `Application`. 
+a new [Job](Job) instance bound to this `Application`.
