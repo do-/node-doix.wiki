@@ -10,7 +10,7 @@ And
 
 On creating a new job, the bottleneck gets _busy_ and stays so until a computed timeout after the job's `'finished'` event. 
 
-This timeout depends on how many jobs were failed after the last successful one.
+This timeout depends on how many jobs were failed after the last successful one. Having failed too much, the bottleneck can get _locked_ until the explicit reset operation.
 
 # Constructor
 ```js
