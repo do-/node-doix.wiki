@@ -1,12 +1,17 @@
 `Bottleneck` is a class representing a queue of capacity 1 which handler creates [Job](https://github.com/do-/node-doix/wiki/Job)s.
 
-At any moment the `Bottleneck` instance is either _free_ or _busy_:
-* when _free_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
-* when _busy_, it prevents new jobs from being created.
+At any moment the `Bottleneck` instance is:
+* either _free_ or _busy_;
+* either _locked_ or not.
+
+* when _free_ ant not _locked_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
+* otherwise, it prevents new jobs from being created.
 
 On creating a new job, the bottleneck gets _busy_ and stays so until a computed timeout after the job's `'finished'` event. Depending on the job's outcome, the `failCount` field:
 * is set to `0` for a success (the `'end'` event);
 * is incremented for a fail (the `'error'` event).
+
+Whether the bottleneck is _locked_ or not is determined based on its internal state: normally, the `failCount`, but maybe other properties too.
 
 # Constructor
 ```js
