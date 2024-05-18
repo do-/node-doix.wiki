@@ -56,7 +56,7 @@ Returns a Boolean alculated as not `isBusy ()` and not `isLocked ()`.
 If `isAvailable ()`, emits `'available'`.
 
 ## `reset ()`
-In the base implementation, sets `Symbol('FAIL_COUNT')` to `0`.
+In the base implementation, sets `Symbol('FAIL_COUNT')` to `0` and calls `checkState ()`. In derived classes, may reset additional some fields.
 
 ## `tryCreateJob (rq = {})`
 Unless `isAvailable ()`, returns `null`. Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#createjob-rq--) and returns its result.
