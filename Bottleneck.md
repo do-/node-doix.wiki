@@ -1,7 +1,7 @@
 `Bottleneck` is class representing a queue of capacity 1 which handler lets creating [Job](https://github.com/do-/node-doix/wiki/Job)s.
 
 At any moment the `Bottleneck` instance is either _free_ or _busy_:
-* when _free_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job)s by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
+* when _free_, it lets create a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of the corresponding [Application](https://github.com/do-/node-doix/wiki/Application);
 * when _busy_, it prevents new jobs from being created.
 
 On creating a new job, the bottleneck gets _busy_ and stays so until a configured timeout after the job's `'finished'` event.
