@@ -21,6 +21,18 @@ const bottleneck = new Bottleneck (app, {
 | ---- | -- | -- |
 | `delay` |0| Number of milliseconds to wait after a job finishes to free the bottleneck
 
+# Properties
+## Private
+| Name  | Description
+| ------| -- |
+| `Symbol('BUSY')` | The Boolean flag describing the current bottleneck's state 
+
+## Public
+
+| Name  | Description
+| ------| -- |
+| `app` | the [Application](Application) instance this job belongs to
+
 # Methods
 ## `tryCreateJob (rq = {})`
 This synchronous method returns 
