@@ -81,5 +81,6 @@ This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referen
 | `method` | The method name is known (passed as a parameter to the handler) | Security checks, resource injection
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
-| `finish` | Guaranteed to be emitted the last | Cleaning up, logging
+| `finish` | Guaranteed to be emitted after all `end` / `error` handlers are done working | Cleaning up, logging
+| `finished` | After asynchronous `finish` handlers | Scheduling chained jobs. Only synchronous functions allowed
 
