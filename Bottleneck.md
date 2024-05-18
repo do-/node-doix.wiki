@@ -38,16 +38,16 @@ const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
 
 # Methods
 ## `getTimeout ()`
-This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`.
-
-For the `Infinity` as result, the bottleneck immediately gets free, but locked.
+This synchronous method returns:
+* the finite number of milliseconds to free the bottleneck after the job has `'finished'`
+* or `Infinity` if the bottleneck has to get free, but locked immediately.
 
 Returns the `lag` element corresponding to `getFailCount ()`, or the last element in case of the overflow.
 
 ## `isLocked ()`
 Returns the Boolean meaning the _locked_ status of the bottleneck.
 
-In the base implementation, it's whether `lag [fails]` is `Infinity`.
+In the base implementation, it's whether `getTimeout ()` is `Infinity`.
 
 ## `isAvailable ()`
 Returns a Boolean alculated as not `busy` nor `isLocked ()`.
