@@ -64,7 +64,9 @@ Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#c
 The following handlers are assigned to the job's events:
 * on `end`, the `fails` count is set to `0`;
 * on `error`, the `fails` count is incremented;
-* on `finished`, `getTimeout ()` is called
+* on `finished`, `getTimeout ()` is called and if it's finite, the following is scheduled with the corresponding delay:
+  * reset the `busy` flag to `false`;
+  * call `checkState ()`.
 
 # Events
 | Name  | When emitted 
