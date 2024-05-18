@@ -51,3 +51,8 @@ This synchronous method returns the number of milliseconds to free the bottlenec
 ## `tryCreateJob (rq = {})`
 This synchronous method returns 
 a new [Job](Job) instance bound to this `Application`.
+
+# Events
+| Name  | When emitted 
+| ------| -- | 
+| `available` | When the bottleneck gets _free_ and not locked
