@@ -27,15 +27,16 @@ const bottleneck = new Bottleneck (app)
 ## Private
 | Name  | Description
 | ------| -- |
-| `Symbol('BUSY')` | The Boolean flag describing the current bottleneck's state 
-| `Symbol('FAILS')` | The number of jobs failed in succession
+| `Symbol('BUSY')` | The Boolean flag describing the current bottleneck's _busy_ state 
+| `Symbol('FAIL_COUNT')` | The number of jobs failed in succession
 
 ## Public
 
-| Name  | Description
+| Name  | Description 
 | ------| -- |
 | `app` | the [Application](Application) instance this object belongs to
-| `failCount` | the number of jobs failed successively (read only)
+| `busy` | Public read only access to `Symbol('FAIL_COUNT')`
+| `failCount` | Public read only access to `Symbol('FAIL_COUNT')`
 
 # Methods
 ## `isLocked ()`
