@@ -32,6 +32,7 @@ const bottleneck = new Bottleneck (app, {
 | Name  | Description
 | ------| -- |
 | `app` | the [Application](Application) instance this job belongs to
+| `delay` | the configured delay
 
 # Methods
 ## `tryCreateJob (rq = {})`
