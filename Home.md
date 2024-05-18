@@ -27,6 +27,7 @@ In this package:
   * [`Job`](Job)
   * [`JobSource`](JobSource)
     * [`RequestProcessor`](RequestProcessor)
+    * [`Bottleneck`](Bottleneck)
   * [`LifeCycleTracker`](LifeCycleTracker)
     * [`JobLifeCycleTracker`](JobLifeCycleTracker)
   * [`ResourcePool`](ResourcePool)
