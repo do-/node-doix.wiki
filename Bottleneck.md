@@ -24,7 +24,7 @@ const bottleneck = new Bottleneck (app)
 
 | Name  | Description
 | ------| -- |
-| `app` | the [Application](Application) instance this job belongs to
+| `app` | the [Application](Application) instance this object belongs to
 | `failCount` | the number of jobs failed successively
 
 # Methods
