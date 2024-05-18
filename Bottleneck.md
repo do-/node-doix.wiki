@@ -50,7 +50,7 @@ Returns the Boolean meaning the _locked_ status of the bottleneck.
 In the base implementation, it's whether `getTimeout ()` is `Infinity`.
 
 ## `isAvailable ()`
-Returns a Boolean alculated as not `busy` nor `isLocked ()`.
+Returns a Boolean calculated as not `busy` nor `isLocked ()`.
 
 ## `checkState ()`
 If `isAvailable ()`, emits `'available'`.
@@ -59,7 +59,14 @@ If `isAvailable ()`, emits `'available'`.
 Sets `fails` to `0` and calls `checkState ()`.
 
 ## `tryCreateJob (rq = {})`
-Unless `isAvailable ()`, returns `null`. Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#createjob-rq--) and returns its result.
+Unless `isAvailable ()`, returns `null`. 
+
+Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#createjob-rq--) and returns its result.
+
+The following handlers are assigned to the job's events:
+* on `end`, the `fails` count is set to `0`;
+* on `error`, the `fails` count is incremented;
+* on `finished`, `getTimeout ()` is called
 
 # Events
 | Name  | When emitted 
