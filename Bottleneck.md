@@ -12,8 +12,6 @@ On creating a new job, the bottleneck gets _busy_ and stays so until a computed 
 * is set to `0` for a success (the `'end'` event);
 * is incremented for a fail (the `'error'` event).
 
-Whether the bottleneck is _locked_ or not is determined based on its internal state: normally, the `failCount`, but maybe other properties too.
-
 # Constructor
 ```js
 const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
