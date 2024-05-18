@@ -57,7 +57,9 @@ Returns the `lag` element corresponding to `getFailCount ()`, or the last elemen
 Public getter for the `Symbol('BUSY')` property.
 
 ## `isLocked ()`
-Must return the Boolean meaning the _locked_ status of the bottleneck, e. g. based on `failCount`. In the default implementation, always returns `false`.
+Returns the Boolean meaning the _locked_ status of the bottleneck.
+
+In the base implementation, it's whether `lag [failCount]` is `Infinity`.
 
 ## `isAvailable ()`
 Returns a Boolean alculated as not `isBusy ()` and not `isLocked ()`.
