@@ -47,7 +47,7 @@ const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
 Public getter for the `Symbol('FAIL_COUNT')` property.
 
 ## `getTimeout ()`
-This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`. In the default implementation, always returns `0`.
+This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`. In the default implementation, always returns the `lag` element corresponding to `getFailCount ()`, or the last element in case of the overflow.
 
 ## `isBusy ()`
 Public getter for the `Symbol('BUSY')` property.
