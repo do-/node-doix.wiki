@@ -35,18 +35,23 @@ const bottleneck = new Bottleneck (app)
 | Name  | Description 
 | ------| -- |
 | `app` | the [Application](Application) instance this object belongs to
-| `busy` | Public getter for `Symbol('BUSY')`
-| `failCount` | Public getter for `Symbol('FAIL_COUNT')`
 
 # Methods
+
+## `isBusy ()`
+Public getter for the `Symbol('BUSY')` property.
+
+## `getFailCount ()`
+Public getter for the `Symbol('FAIL_COUNT')` property.
+
+## `getTimeout ()`
+This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`. In the default implementation, always returns `0`.
+
 ## `isLocked ()`
 Must return the Boolean meaning the _locked_ status of the bottleneck, e. g. based on `failCount`. In the default implementation, always returns `false`.
 
 ## `reset ()`
 Sets `Symbol('FAIL_COUNT')` to `0` unless the bottleneck is _busy_. Otherwise, raises an error.
-
-## `getTimeout ()`
-This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`. In the default implementation, always returns `0`.
 
 ## `tryCreateJob (rq = {})`
 This synchronous method returns 
