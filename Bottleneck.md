@@ -37,9 +37,6 @@ const bottleneck = new Bottleneck (app, {lag: [0, 100, 1000, Infinity]})
 | `fails` | The number of jobs failed in succession
 
 # Methods
-## `getFailCount ()`
-Public getter for the `Symbol('FAIL_COUNT')` property.
-
 ## `getTimeout ()`
 This synchronous method returns the number of milliseconds to free the bottleneck after the job has `'finished'`.
 
