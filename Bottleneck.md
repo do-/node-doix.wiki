@@ -64,7 +64,12 @@ Otherwise, calls [createJob](https://github.com/do-/node-doix/wiki/Application#c
 The following handlers are assigned to the job's events:
 * on `end`, the `fails` count is set to `0`;
 * on `error`, the `fails` count is incremented;
-* on `finished`, `getTimeout ()` is called and if it's finite, the following is scheduled with the corresponding delay:
+* on `finished`, `this.onJobFinished (job)` is called.
+
+## `onJobFinished (job)`
+`getTimeout ()` is called and 
+* if it returns `Infinity`, the `locked` event is emitted;
+* оtherwise, the following is scheduled with the corresponding delay:
   * reset the `busy` flag to `false`;
   * call `checkState ()`.
 
@@ -72,3 +77,4 @@ The following handlers are assigned to the job's events:
 | Name  | When emitted 
 | ------| -- | 
 | `available` | When the bottleneck gets _free_ and not locked
+| `locked` | When the bottleneck gets locked
