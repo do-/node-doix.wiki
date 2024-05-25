@@ -10,9 +10,9 @@ This class implements the basic workflow used in all `doix` based server applica
 ## Private
 | Name  | Description
 | ------| -- |
-| `Symbol('TODO')` | An Array of Promises to be awaited for during `toComplete ()`
-| `Symbol('TRACKER')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
-| `_ts` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
+| `Symbol('todo')` | An Array of Promises to be awaited for during `toComplete ()`
+| `Symbol('tracker')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
+| `Symbol ('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
 
 ## Public
 
@@ -39,7 +39,7 @@ This synchronous method checks for `Symbol('TRACKER')` and, unless set, initiali
 
 ## `toBroadcast (event, payload)`
 This asynchronous method implements a single step of the job's lifecycle: 
-* writes the current timestamp into `this._ts [event]`;
+* writes the current timestamp into `this [Symbol ('timestamps')] [event]`;
 * initializes the TODO list;
 * emits the `event` (which handlers should either be synchronous or call `waitFor (promise)`);
 * awaits for all promises from the TODO list.
