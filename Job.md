@@ -38,6 +38,11 @@ Elsewhere, `Job` instances sould be produced by calling Application.createJob ()
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
+## `setMinDuration (ms)`
+This synchronous method sets the `Symbol('minDuration')` pivate property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds from the job creation, even if the result is obtained and all resources are freed.
+
+This may be helpful to limit the throughput.
+
 ## `toBroadcast (event, payload)`
 This asynchronous method implements a single step of the job's lifecycle: 
 * writes the current timestamp into `this [Symbol ('timestamps')] [event]`;
