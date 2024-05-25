@@ -12,7 +12,8 @@ This class implements the basic workflow used in all `doix` based server applica
 | ------| -- |
 | `Symbol('todo')` | An Array of Promises to be awaited for during `toComplete ()`
 | `Symbol('tracker')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
-| `Symbol ('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
+| `Symbol('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
+| `Symbol('minDuration')`| The minimum time between the constructor call and the `finished` event, `0` by default
 
 ## Public
 
@@ -90,5 +91,5 @@ This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referen
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
 | `finish` | Guaranteed to be emitted after all `end` / `error` handlers are done working | Cleaning up, logging
-| `finished` | After asynchronous `finish` handlers | Scheduling chained jobs. Only synchronous functions allowed
+| `finished` | After asynchronous `finish` handlers, but not earlier than `Symbol('minDuration')` ms from job creation| Scheduling chained jobs. Only synchronous functions allowed
 
