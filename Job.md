@@ -52,7 +52,7 @@ This asynchronous method implements the job's lifecycle:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
 
-At each step, `toComplete ()` calls `toBroadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage.
+At each step but the last one, `toComplete ()` calls `toBroadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `finished` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
 
 Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
