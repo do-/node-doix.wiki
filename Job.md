@@ -13,7 +13,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | `Symbol('todo')` | An Array of Promises to be awaited for during `toComplete ()`
 | `Symbol('tracker')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
 | `Symbol('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
-| `Symbol('minDuration')`| The minimum time between the constructor call and the `finished` event, `0` by default
+| `Symbol('minLatency')`| The minimum time between the constructor call and the `finished` event, `0` by default
 
 ## Public
 
@@ -38,8 +38,8 @@ Elsewhere, `Job` instances sould be produced by calling Application.createJob ()
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
-## `setMinDuration (ms)`
-This synchronous method sets the `Symbol('minDuration')` pivate property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds from the job creation, even if the result is obtained and all resources are freed.
+## `setMinLatency (ms)`
+This synchronous method sets the `Symbol('minLatency')` pivate property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds from the job creation, even if the result is obtained and all resources are freed.
 
 This may be helpful to limit the throughput.
 
@@ -96,5 +96,5 @@ This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referen
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
 | `finish` | Guaranteed to be emitted after all `end` / `error` handlers are done working | Cleaning up, logging
-| `finished` | After asynchronous `finish` handlers, but not earlier than `Symbol('minDuration')` ms from job creation| Scheduling chained jobs. Only synchronous functions allowed
+| `finished` | After asynchronous `finish` handlers, but not earlier than `Symbol('minLatency')` ms from job creation| Scheduling chained jobs. Only synchronous functions allowed
 
