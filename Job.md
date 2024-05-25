@@ -12,6 +12,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | ------| -- |
 | `Symbol('TODO')` | An Array of Promises to be awaited for during `toComplete ()`
 | `Symbol('TRACKER')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
+| `_ts` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
 
 ## Public
 
