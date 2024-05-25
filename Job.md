@@ -37,6 +37,13 @@ Elsewhere, `Job` instances sould be produced by calling Application.createJob ()
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
+## `toBroadcast (event, payload)`
+This asynchronous method implements a single step of the job's lifecycle: 
+* writes the current timestamp into `this._ts [event]`;
+* initializes the TODO list;
+* emits the `event` (which handlers should either be synchronous or call `waitFor (promise)`);
+* awaits for all promises from the TODO list.
+
 ## `toComplete ()`
 This asynchronous method implements the job's lifecycle:
 * invokes `assertTracking ()`;
@@ -45,7 +52,7 @@ This asynchronous method implements the job's lifecycle:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
 
-At each step, `toComplete ()` emits the corresponding event. In node.js, listeners must be synchronous and cannot throw anything, but here, the can call `waitFor ()` to register any Promises — in that case, `toComplete ()` will wait for all of them to be settled before proceeding to the next stage.
+At each step, `toComplete ()` calls `toBroadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage.
 
 Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
 
