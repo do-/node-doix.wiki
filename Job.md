@@ -65,7 +65,7 @@ This asynchronous method implements a single step of the job's lifecycle:
 This asynchronous method implements the job's lifecycle:
 * invokes `assertTracking ()`;
 * setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
-* [call](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call)ing its method named `getMethodName ()` (the business method) with the job itself visible as `this` and then:
+* invoking `callMethod` with the the business method (got by `getMethodName ()`) and then:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
 
