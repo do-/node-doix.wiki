@@ -36,17 +36,57 @@ Only [Application](Application) instances are supposed to call it directly.
 Elsewhere, `Job` instances sould be produced by calling Application.createJob ()`.
 
 # Methods
+## Application level
+### `clone (rq = {})`
+This synchronous method duplicates the job by:
+* creating the new instance by calling the containing [Application](Application)'s [createJob ()](Application#createjob-);
+* setting its `parent` property;
+* copying the job's `rq` value into the new one;
+* overriding portions of it with the `rq` argument content by calling [Object.assign()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign).
+
+The new Job instance is not launched automatically upon creation: it's up to the caller to use its `toComplete ()` method whether immediately or, maybe, after some modifications like setting event listeners etc.
+
+Note: the `rq` property is copied not by reference, but by value, using [JSON.stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) / [JSON.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), so
+* modifying new job's `rq` nested objects can't affect the caller job;
+* `rq` value must be a plain object without circular references: otherwise, a data loss or a fatal error can occur.
+
+### `fail (error)`
+
+This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
+
+### `toComplete ()`
+This asynchronous method implements the job's lifecycle:
+* invokes `assertTracking ()`;
+* setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
+* invoking `callMethod` with the the business method (got by `getMethodName ()`) and then:
+  * if it throws something, set it to `error` and rethrow;
+  * set the value returned to `result` and return it otherwise.
+
+At each step but the last one, `toComplete ()` calls `toBroadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `finished` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
+
+Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
+
+### `resources (clazz)`
+
+This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) method iterates over all job's resources provided by pools of a given `clazz`.
+
+### `waitFor (promise)`
+
+This synchronous method registers the given promise to be awaited for before `toComplete ()` to proceeding to the next stage. It is to be called from event handlers.
+
+## Internal
+
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
 ## `callMethod (func)`
 This asynchronous method invokes `func` as a method of this job and, normally, returns its result or rethrows the error. If `[Symbol('maxLatency')]` is finite and the time is out, throws an `expirationError ()` instead.
 
-## `getTimeLeft (period)`
-This synchronous method returns `period` minus the number of milliseconds elapsed from the job creation.
-
 ## `expirationError ()`
 This synchronous method returns (not throws) an Error with the message "Timeout expired".
+
+## `getTimeLeft (period)`
+This synchronous method returns `period` minus the number of milliseconds elapsed from the job creation.
 
 ## `setMaxLatency (ms)`
 This synchronous method sets the `Symbol('maxLatency')` private property to the non-negative integer `ms`. If set to a finite number, the `end` event cannot occur later than `ms` milliseconds since the job creation. Incase of such a delay, the `expirationError` result is thrown.
@@ -60,43 +100,6 @@ This asynchronous method implements a single step of the job's lifecycle:
 * initializes the TODO list;
 * emits the `event` (which handlers should either be synchronous or call `waitFor (promise)`);
 * awaits for all promises from the TODO list.
-
-## `toComplete ()`
-This asynchronous method implements the job's lifecycle:
-* invokes `assertTracking ()`;
-* setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
-* invoking `callMethod` with the the business method (got by `getMethodName ()`) and then:
-  * if it throws something, set it to `error` and rethrow;
-  * set the value returned to `result` and return it otherwise.
-
-At each step but the last one, `toComplete ()` calls `toBroadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `finished` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
-
-Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `toComplete ()` returns `undefined` instead of throwing anything.
-
-## `clone (rq = {})`
-This synchronous method duplicates the job by:
-* creating the new instance by calling the containing [Application](Application)'s [createJob ()](Application#createjob-);
-* setting its `parent` property;
-* copying the job's `rq` value into the new one;
-* overriding portions of it with the `rq` argument content by calling [Object.assign()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign).
-
-The new Job instance is not launched automatically upon creation: it's up to the caller to use its `toComplete ()` method whether immediately or, maybe, after some modifications like setting event listeners etc.
-
-Note: the `rq` property is copied not by reference, but by value, using [JSON.stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) / [JSON.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), so
-* modifying new job's `rq` nested objects can't affect the caller job;
-* `rq` value must be a plain object without circular references: otherwise, a data loss or a fatal error can occur.
-
-## `waitFor (promise)`
-
-This synchronous method registers the given promise to be awaited for before `toComplete ()` to proceeding to the next stage. It is to be called from event handlers.
-
-## `fail (error)`
-
-This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
-
-## `resources (clazz)`
-
-This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) method iterates over all job's resources provided by pools of a given `clazz`.
 
 # Events
 | Name  | When emitted | Purpose
