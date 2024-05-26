@@ -76,25 +76,25 @@ This synchronous method registers the given promise to be awaited for before `to
 
 ## Internal
 
-## `assertTracking ()`
+### `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
-## `callMethod (func)`
+### `callMethod (func)`
 This asynchronous method invokes `func` as a method of this job and, normally, returns its result or rethrows the error. If `[Symbol('maxLatency')]` is finite and the time is out, throws an `expirationError ()` instead.
 
-## `expirationError ()`
+### `expirationError ()`
 This synchronous method returns (not throws) an Error with the message "Timeout expired".
 
-## `getTimeLeft (period)`
+### `getTimeLeft (period)`
 This synchronous method returns `period` minus the number of milliseconds elapsed from the job creation.
 
-## `setMaxLatency (ms)`
+### `setMaxLatency (ms)`
 This synchronous method sets the `Symbol('maxLatency')` private property to the non-negative integer `ms`. If set to a finite number, the `end` event cannot occur later than `ms` milliseconds since the job creation. Incase of such a delay, the `expirationError` result is thrown.
  
-## `setMinLatency (ms)`
+### `setMinLatency (ms)`
 This synchronous method sets the `Symbol('minLatency')` private property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds since the job creation, even if the result is obtained and all resources are freed.
 
-## `toBroadcast (event, payload)`
+### `toBroadcast (event, payload)`
 This asynchronous method implements a single step of the job's lifecycle: 
 * writes the current timestamp into `this [Symbol ('timestamps')] [event]`;
 * initializes the TODO list;
