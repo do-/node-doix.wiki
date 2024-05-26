@@ -13,6 +13,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | `Symbol('todo')` | An Array of Promises to be awaited for during `toComplete ()`
 | `Symbol('tracker')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
 | `Symbol('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
+| `Symbol('maxLatency')`| The maximum time between the constructor call and the `end` or `error` event, `Infinity` by default
 | `Symbol('minLatency')`| The minimum time between the constructor call and the `finished` event, `0` by default
 
 ## Public
@@ -38,10 +39,14 @@ Elsewhere, `Job` instances sould be produced by calling Application.createJob ()
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
-## `setMinLatency (ms)`
-This synchronous method sets the `Symbol('minLatency')` pivate property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds from the job creation, even if the result is obtained and all resources are freed.
+## `expirationError ()`
+This synchronous method returns (not throws) an Error with the message "Timeout expired".
 
-This may be helpful to limit the throughput.
+## `setMaxLatency (ms)`
+This synchronous method sets the `Symbol('maxLatency')` pivate property to the non-negative integer `ms`. If set to a finite number, the `end` event cannot occur later than `ms` milliseconds since the job creation. Incase of such a delay, the `expirationError` result is thrown.
+ 
+## `setMinLatency (ms)`
+This synchronous method sets the `Symbol('minLatency')` private property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds since the job creation, even if the result is obtained and all resources are freed.
 
 ## `toBroadcast (event, payload)`
 This asynchronous method implements a single step of the job's lifecycle: 
