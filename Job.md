@@ -39,6 +39,9 @@ Elsewhere, `Job` instances sould be produced by calling Application.createJob ()
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
+## `callMethod (func)`
+This asynchronous method invokes `func` as a method of this job and, normally, returns its result or rethrows the error. If `[Symbol('maxLatency')]` is finite and the time is out, throws an `expirationError ()` instead.
+
 ## `getTimeLeft (period)`
 This synchronous method returns `period` minus the number of milliseconds elapsed from the job creation.
 
@@ -46,7 +49,7 @@ This synchronous method returns `period` minus the number of milliseconds elapse
 This synchronous method returns (not throws) an Error with the message "Timeout expired".
 
 ## `setMaxLatency (ms)`
-This synchronous method sets the `Symbol('maxLatency')` pivate property to the non-negative integer `ms`. If set to a finite number, the `end` event cannot occur later than `ms` milliseconds since the job creation. Incase of such a delay, the `expirationError` result is thrown.
+This synchronous method sets the `Symbol('maxLatency')` private property to the non-negative integer `ms`. If set to a finite number, the `end` event cannot occur later than `ms` milliseconds since the job creation. Incase of such a delay, the `expirationError` result is thrown.
  
 ## `setMinLatency (ms)`
 This synchronous method sets the `Symbol('minLatency')` private property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds since the job creation, even if the result is obtained and all resources are freed.
