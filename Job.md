@@ -39,6 +39,9 @@ Elsewhere, `Job` instances sould be produced by calling Application.createJob ()
 ## `assertTracking ()`
 This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
 
+## `getTimeLeft (period)`
+This synchronous method returns `period` minus the number of milliseconds elapsed from the job creation.
+
 ## `expirationError ()`
 This synchronous method returns (not throws) an Error with the message "Timeout expired".
 
