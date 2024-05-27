@@ -34,7 +34,9 @@ This asynchronous method:
 * calls `acquire ()`;
 * wraps it with `wrapper` class thus producing the resource instance;
 * sets `job [name]` to the wrapped acquired resource;
-* sets the resource's `.job` field to the containing job;
+* sets the resource's fields:
+  * `.job` to the containing job;
+  * `.name` to `name`;
 * if the resource has no `.logger` copies `this.logger` or, unless it's defined, `job.logger` there;
 * sets other properties with `inject (o)`;
 * sets the private TODO field to `[]`, injects the `waitFor` method (as [in Job](https://github.com/do-/node-doix/wiki/Job#tocomplete-));
