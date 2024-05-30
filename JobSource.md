@@ -54,11 +54,8 @@ Adds an event handler to an internal collection.
 | `event`   | a String, one of [`Job`](`Job`)'s event names.
 | `handler` | a `job => {...}` function to be set as handler
 
-## `copyHandlersTo (job)`
-
-Sets event handlers from the internal collection to the given `job`. Existing `job`'s handlers are left intact. New handlers are set in the order they were added to the `JobSource`.
-
-Injects all `golbals` and properties calculated by `generators`.
+## `createJob (rq = {})`
+Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applys all the local options and returns it as a result.
 
 ## `setRouter (router)`
 
