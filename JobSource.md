@@ -44,6 +44,7 @@ const botchedJob = new JobSource (app, {
 | `globals` | the `Map` generated from the `globals` constructor option (empty `Map` for missing option)
 | `generators` | the `Map` generated from the `generators` constructor option (empty `Map` for missing option)
 | `router`     | the [Router](Router) instance this JobSource is attached to.
+| `pending`    | the `Set` of [`Job`](`Job`)s created, but not yet `finished`.
 
 # Methods
 ## `addHandler (event, handler)`
