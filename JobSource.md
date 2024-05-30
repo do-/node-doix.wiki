@@ -36,6 +36,7 @@ const botchedJob = new JobSource (app, {
 | `globals` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `on` | a bag of event handlers
+| `maxLatency` | the maximum time between since the job creation to the `end` or `error` event (if limited at all)
 
 # Properties
 | Name      | Description
