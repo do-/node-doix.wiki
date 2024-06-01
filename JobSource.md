@@ -21,18 +21,21 @@ super (app, options)
 | `globals` | Object | `{}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | Object | `{}` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `on` | Object | `{}` | a bag of event handlers
-| `rq` | Object | `{}` | request parameters, common tho all jobs produced
+| `rq` | Object | `{}` | request parameters, common to all jobs produced
 | `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
 | `minLatency`| Number | 0 | The minimum time between the constructor call and the `finished` event
 
 # Properties
-| Name      | Description
-| --------- | -- |
-| `app`     | the [Application](Application) received as the constructor's first parameter.
-| `globals` | the `Map` generated from the `globals` constructor option (empty `Map` for missing option)
-| `generators` | the `Map` generated from the `generators` constructor option (empty `Map` for missing option)
-| `router`     | the [Router](Router) instance this JobSource is attached to.
-| `pending`    | the `Set` of [`Job`](`Job`)s created, but not yet `finished`.
+| Name      | Type | Description
+| --------- | -- | -- |
+| `app`     | [Application](Application) | the constructor's first parameter.
+| `globals` | `Map` | generated from the `globals` constructor option 
+| `generators` | `Map` | generated from the `generators` constructor option 
+| `router`     | [Router](Router) | set by `setRouter`
+| `rq` | Object | copy of the `rq` constructor option
+| `maxLatency` | Number | Infinity | copy of the `maxLatency` constructor option
+| `minLatency`| Number | 0 | copy of the `minLatency` constructor option
+| `pending`    | `Set` | [`Job`](`Job`)s created so far, but not yet `finished`.
 
 # Methods
 ## `addHandler (event, handler)`
