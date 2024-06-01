@@ -21,9 +21,9 @@ super (app, options)
 | `globals` | Object | `{}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | Object | `{}` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `on` | Object | `{}` | a bag of event handlers
-| `maxLatency` | Number | | the maximum time between since the job creation to the `end` or `error` event (if limited at all)
-| `minLatency`| Number | | The minimum time between the constructor call and the `finished` event, (if limited at all)
-
+| `rq` | Object | `{}` | request parameters, common tho all jobs produced
+| `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
+| `minLatency`| Number | 0 | The minimum time between the constructor call and the `finished` event
 
 # Properties
 | Name      | Description
@@ -45,6 +45,8 @@ Adds an event handler to an internal collection.
 
 ## `createJob (rq = {})`
 Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applys all the local options and returns it as a result.
+
+`this.rq` content is prepended to the `rq` value.
 
 ## `setRouter (router)`
 
