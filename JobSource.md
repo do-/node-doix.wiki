@@ -1,4 +1,4 @@
-`JobSource` is an ancestor to classes designed for producing [`Job`](`Job`)s:
+`JobSource` is an ancestor to factories producing [`Job`](`Job`)s:
 * bound to a given [`Application`](`Application`) and 
 * all having some common nature (e. g. SOAP HTTP requests coming to a given endpoint).
 
