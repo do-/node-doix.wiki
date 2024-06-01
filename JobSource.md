@@ -29,7 +29,7 @@ const botchedJob = new JobSource (app, {
 | `generators` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `on` | a bag of event handlers
 | `maxLatency` | the maximum time between since the job creation to the `end` or `error` event (if limited at all)
-| `minLatency`| The minimum time between the constructor call and the `finished` event, `0` by default
+| `minLatency`| The minimum time between the constructor call and the `finished` event, (if limited at all)
 
 
 # Properties
