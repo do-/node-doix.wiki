@@ -1,20 +1,13 @@
-`JobSource` is an ancestor to factories producing [`Job`](`Job`)s:
-* bound to a given [`Application`](`Application`) and 
-* all having some common nature (e. g. SOAP HTTP requests coming to a given endpoint).
+`JobSource` is an ancestor to factories producing [Job](`Job`)s bound to a given [Application](`Application`) and all having some common nature, for instance:
+* [WebService](https://github.com/do-/node-doix-http/wiki/WebService)
+* [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg)
 
 Basically, this is a collection of event handers and other options that are set to a `job` at the moment of creation.
 
 # Constructor
+This class is considered abstract parent, so the constructor should be only called through `super`:
 ```js
-const botchedJob = new JobSource (app, {
-	on: {
-		start: j => j.fail (Error ('OK')),
-		error: [
-			j => {/* handler code 1 */},
-			j => {/* handler code 2 */},
-		]
-	},
-})
+super (app, options)
 ```
 ## Parameters
 | Name      | Description
