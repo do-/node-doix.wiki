@@ -29,13 +29,13 @@ super (app, options)
 | Name      | Type | Description
 | --------- | -- | -- |
 | `app`     | [Application](Application) | the constructor's first parameter.
-| `globals` | `Map` | generated from the `globals` constructor option 
-| `generators` | `Map` | generated from the `generators` constructor option 
-| `router`     | [Router](Router) | set by `setRouter`
-| `rq` | Object | copy of the `rq` constructor option
 | `maxLatency` | Number | Infinity | copy of the `maxLatency` constructor option
 | `minLatency`| Number | 0 | copy of the `minLatency` constructor option
+| `generators` | `Map` | generated from the `generators` constructor option 
+| `globals` | `Map` | generated from the `globals` constructor option 
 | `pending`    | `Set` | [`Job`](`Job`)s created so far, but not yet `finished`.
+| `router`     | [Router](Router) | set by `setRouter`
+| `rq` | Object | copy of the `rq` constructor option
 
 # Methods
 ## `addHandler (event, handler)`
