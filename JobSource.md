@@ -30,7 +30,7 @@ super (app, options)
 | Name      | Type | Description
 | --------- | -- | -- |
 | `app`     | [Application](Application) | the constructor's first parameter.
-| `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to create at once
+| `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
 | `maxLatency` | Number | copy of the `maxLatency` constructor option
 | `minLatency`| Number | copy of the `minLatency` constructor option
 | `maxPending`| Number | copy of the `maxPending` constructor option
