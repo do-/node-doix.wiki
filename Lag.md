@@ -1,1 +1,9 @@
 `Lag` is a companion class to [JobSource](https://github.com/do-/node-doix/wiki/JobSource) for setting an extra delay before creating a new [Job](https://github.com/do-/node-doix/wiki/Job).
+
+# Constructor
+```js
+const lag = new Lag ([0, 10, 100, Infinity])
+```
+Normally, it's to be called by the [JobSource](https://github.com/do-/node-doix/wiki/JobSource) constructor.
+
+The only parameter corresponds to the `values` property.
