@@ -50,7 +50,7 @@ Adds an event handler to an internal collection.
 | `handler` | a `job => {...}` function to be set as handler
 
 ## `createJob (rq = {})`
-If `maxPending` is exhausted by `pending.size`, throws an error.
+If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowError`.
 
 Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applys all the local options and returns it as a result.
 
@@ -59,3 +59,8 @@ Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the
 ## `setRouter (router)`
 
 Sets `this.router` to the argument value. Called by [router.add](https://github.com/do-/node-doix/wiki/Router#add-process-test). May be overridden for some additional setup.
+
+# Static members
+| Name      | Description
+| --------- | -- |
+| `JobSource.OverflowError` | the class of error thrown when `maxPending` is exhausted
