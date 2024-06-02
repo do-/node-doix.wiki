@@ -13,3 +13,4 @@ The only parameter corresponds to the `values` property.
 | ---- | ---- | ------- | -----------
 | `level` | `Number` | `0` | The current lag level
 | `values` | `[Number]` | `[0]` | Possible lag values
+| `value` | `Number` |  | Calculated as `values [level]`
