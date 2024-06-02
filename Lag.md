@@ -1,0 +1,1 @@
+`Lag` is a companion class to [JobSource](https://github.com/do-/node-doix/wiki/JobSource) for setting an extra delay before creating a new [Job](https://github.com/do-/node-doix/wiki/Job).
