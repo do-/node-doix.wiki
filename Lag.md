@@ -7,3 +7,8 @@ const lag = new Lag ([0, 10, 100, Infinity])
 Normally, it's to be called by the [JobSource](https://github.com/do-/node-doix/wiki/JobSource) constructor.
 
 The only parameter corresponds to the `values` property.
+
+# Properties
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| `values` | `[Number]` | `[0]` | Possible lag values
