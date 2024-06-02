@@ -11,4 +11,5 @@ The only parameter corresponds to the `values` property.
 # Properties
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
+| `level` | `Number` | `0` | The current lag level
 | `values` | `[Number]` | `[0]` | Possible lag values
