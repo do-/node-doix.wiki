@@ -26,7 +26,6 @@ In this package:
         * [`FilePaths`](FilePaths)
   * [`Job`](Job)
   * [`JobSource`](JobSource)
-    * [`RequestProcessor`](RequestProcessor)
   * [`LifeCycleTracker`](LifeCycleTracker)
     * [`JobLifeCycleTracker`](JobLifeCycleTracker)
   * [`ResourcePool`](ResourcePool)
