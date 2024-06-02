@@ -24,6 +24,7 @@ super (app, options)
 | `rq` | Object | `{}` | request parameters, common to all jobs produced
 | `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
 | `minLatency`| Number | 0 | The minimum time between the constructor call and the `finished` event
+| `maxPending` | Number | Infinity | the maximum number of jobs pending in parallel
 
 # Properties
 | Name      | Type | Description
@@ -31,6 +32,7 @@ super (app, options)
 | `app`     | [Application](Application) | the constructor's first parameter.
 | `maxLatency` | Number | Infinity | copy of the `maxLatency` constructor option
 | `minLatency`| Number | 0 | copy of the `minLatency` constructor option
+| `maxPending`| Number | Infinity  | copy of the `maxPending` constructor option
 | `generators` | `Map` | generated from the `generators` constructor option 
 | `globals` | `Map` | generated from the `globals` constructor option 
 | `pending`    | `Set` | [`Job`](`Job`)s created so far, but not yet `finished`.
@@ -47,7 +49,9 @@ Adds an event handler to an internal collection.
 | `handler` | a `job => {...}` function to be set as handler
 
 ## `createJob (rq = {})`
-Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applys all the local options and returns it as a result.
+If `maxPending` is exhausted by `pending.size`, throws an error.
+
+Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applys all the local options and returns it as a result.
 
 `this.rq` content is prepended to the `rq` value.
 
