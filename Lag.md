@@ -20,7 +20,7 @@ The only parameter corresponds to the `values` property.`
 This method is registered with the `jobSource`'s `job-error` event. In the base implementation, increases `level` by `1` unless it causes `values` oferflow, otherwise does nothing.
 
 ## `onSuccess ()`
-This method is registered with the `jobSource`'s `job-end` event. In the base implementation, resets `level` to `0`.
+This method is registered with the `jobSource`'s `job-end` and `reset` events. In the base implementation, resets `level` to `0`.
 
 ## `valueOf ()`
 Overriding [Object.prototype.valueOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf), returns `values [level]`.
