@@ -64,3 +64,12 @@ Sets `this.router` to the argument value. Called by [router.add](https://github.
 | Name      | Description
 | --------- | -- |
 | `JobSource.OverflowError` | the class of error thrown when `maxPending` is exhausted
+
+# Events
+| Name  | When emitted | Payload
+| ------| -- | -- |
+| `job-start` | When a new job emits `start` | The job
+| `job-end` | When a job emits `end` | The job
+| `job-error` | When a job emits `error` | The job
+| `job-finish` | When a job emits `finish` | The job
+| `job-finished` | When a job emits `finished` | The job
