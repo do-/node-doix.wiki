@@ -22,7 +22,7 @@ super (app, options)
 | `generators` | Object | `{}` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `on` | Object | `{}` | a bag of event handlers
 | `rq` | Object | `{}` | request parameters, common to all jobs produced
-| `lag`| Number | 0 | The minimum time between the constructor call and the `finished` event
+| `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
 | `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
 | `maxPending` | Number | Infinity | the maximum number of jobs pending in parallel
 
@@ -31,7 +31,7 @@ super (app, options)
 | --------- | -- | -- |
 | `app`     | [Application](Application) | the constructor's first parameter.
 | `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
-| `lag`| Number | copy of the `lag` constructor option
+| `lag`| Number or [Lag](Lag) | copy of the `lag` constructor option
 | `maxLatency` | Number | copy of the `maxLatency` constructor option
 | `maxPending`| Number | copy of the `maxPending` constructor option
 | `generators` | `Map` | generated from the `generators` constructor option 
@@ -63,6 +63,7 @@ Sets `this.router` to the argument value. Called by [router.add](https://github.
 # Static members
 | Name      | Description
 | --------- | -- |
+| `JobSource.LockedError` | the class of error thrown when `lag` is infinite
 | `JobSource.OverflowError` | the class of error thrown when `maxPending` is exhausted
 
 # Events
