@@ -15,4 +15,7 @@ The only parameter corresponds to the `values` property.`
 | ---- | ---- | ------- | -----------
 | `level` | `Number` | `0` | The current lag level
 | `values` | `[Number]` | `[0]` | Possible lag values
-| `value` | `Number` |  | Calculated as `values [level]`
+
+# Methods
+## `valueOf ()`
+Overriding [Object.prototype.valueOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf), returns `values [level]`.
