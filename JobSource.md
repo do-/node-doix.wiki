@@ -57,6 +57,9 @@ Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the
 
 `this.rq` content is prepended to the `rq` value.
 
+## `reset ()`
+Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instance.
+
 ## `setRouter (router)`
 
 Sets `this.router` to the argument value. Called by [router.add](https://github.com/do-/node-doix/wiki/Router#add-process-test). May be overridden for some additional setup.
@@ -75,3 +78,4 @@ Sets `this.router` to the argument value. Called by [router.add](https://github.
 | `job-error` | When a job emits `error` | The job
 | `job-finish` | When a job emits `finish` | The job
 | `job-finished` | When a job emits `finished` | The job
+| `reset` | When `reset ()` is called | 
