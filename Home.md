@@ -26,11 +26,12 @@ In this package:
         * [`FilePaths`](FilePaths)
   * [`Job`](Job)
   * [`JobSource`](JobSource)
-    * [`Lag`](Lag)
+    * [`Queue`](Queue)
   * [`LifeCycleTracker`](LifeCycleTracker)
     * [`JobLifeCycleTracker`](JobLifeCycleTracker)
   * [`ResourcePool`](ResourcePool)
 * Miscellaneous
   * [`Router`](Router)
+  * [`Lag`](Lag)
   * [`ConsoleLogger`](ConsoleLogger)
   * [`PasswordShaker`](PasswordShaker) 
