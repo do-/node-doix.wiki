@@ -6,11 +6,7 @@ For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it 
 
 # Methods
 ## `check ()`
-Calls [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--). 
-
-In case of a `JobSource.OverflowError`, exits silently.
-
-Otherwise, launches [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-).
+Calls [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--). In case of a `JobSource.OverflowError`, exits silently. Otherwise, launches [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-) via [setImmediate ()](https://nodejs.org/api/timers.html#setimmediatecallback-args).
 
 ## `onJobStart ()`
 This asynchronous method, scheduled to `start` for every [Job](Job) created, tries to fetch the `rq` object with `peek ()` and,
