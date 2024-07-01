@@ -2,7 +2,7 @@
 
 The `Queue`'s basic functionality (implemented as the `check ()` method) is to produce a [Job](Job) that `peek ()`s its parameters on `start`, handles them and schedules the next check upon its completion. This loop breaks when yet another `peek ()` returns `null`. After that, if the queue storage is refilled, an external call to `check ()` is required to resume the process.
 
-For a `Queue`, `maxPending` is 1 by default and is recommended in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource), `Queue` never throws `OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops.
+For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource), `Queue` never throws `OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops.
 
 # Methods
 ## `check ()`
