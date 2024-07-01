@@ -1,1 +1,1 @@
-`Queue` is an abstract [JobSource](JobSource) descendant aware of an existence of a data source for raw request parameter objects.
+`Queue` is an abstract [JobSource](JobSource) descendant representing a [Job](Job) factory bound to some data source represented by the `peek` method.
