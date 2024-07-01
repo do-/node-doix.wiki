@@ -1,0 +1,1 @@
+`Queue` is an abstract [JobSource](JobSource) descendant aware of an existence of a data source for raw request parameter objects.
