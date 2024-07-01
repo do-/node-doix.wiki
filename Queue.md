@@ -7,4 +7,4 @@ The `Queue`'s basic functionality (implemented as the `check ()` method) is to p
 
 # Methods
 ## `check ()`
-If `maxPending` is exhausted by `pending.size` (normally, if the previous job is in progress), does nothing.
+If `maxPending` is exhausted by `pending.size` (normally, if the previous job is in progress) or the `lag` is infinite (so the queue is blocked due to prior errors), does nothing. Otherwise, calls [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) and launches [toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-).
