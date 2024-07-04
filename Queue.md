@@ -18,7 +18,11 @@ This asynchronous method, scheduled to `start` for every [Job](Job) created, tri
 ## `onJobFinished ()`
 Calls `this.check ()`
 
-## `peek ()`
-This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be used as the `rq` property for the next [Job](Job) created. The same Object must be returned by `peek ()` repeatedly unless properly handled or temporarily locked: it's up to the [Job](Job) to get it out of `peek ()`'s visibility.
+## `peek (job)`
+This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be merged into `job.rq`. 
+
+The same Object must be returned by `peek ()` repeatedly unless properly handled or temporarily locked: it's up to the `job` to somehow move it out of `peek ()`'s visibility.
+
+The `job` parameter is available to the `peek` method to provide it with the `job`'s context: mostly, resources, such as database connections. `peek ()` should not alter the `job`'s state. The `rq` property is updated by `onJobStart`.
 
 In the base implementation, returns `null`.
