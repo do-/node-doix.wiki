@@ -2,11 +2,11 @@
 
 The `Queue`'s basic functionality (implemented as the `check ()` method) is to produce a [Job](Job) that `peek ()`s its parameters on `start`, handles them and schedules the next check upon its completion. This loop breaks when yet another `peek ()` returns `null`. After that, if the queue storage is refilled, an external call to `check ()` is required to resume the process.
 
-For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource), `Queue` never throws `OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops.
+For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource)'s `createJob`, `Queue`'s `check` never throws `JobSource.OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops. In case of `JobSource.LockedError`, it will be rethrown though.
 
 # Methods
 ## `check ()`
-This synchronous method tries to [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) with default parameters and [immediately](https://nodejs.org/api/timers.html#setimmediatecallback-args) launch [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-). In case of a `JobSource.OverflowError`, exits silently. The return value is always `undefined`.
+This synchronous method tries to [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) with default parameters and [immediately](https://nodejs.org/api/timers.html#setimmediatecallback-args) launch [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-). When  `JobSource.OverflowError` is caught, exits silently. The return value is always `undefined`.
 
 ## `onJobStart ()`
 This asynchronous method, scheduled to `start` for every [Job](Job) created, tries to fetch the `rq` object with `peek ()` and,
@@ -17,6 +17,6 @@ This asynchronous method, scheduled to `start` for every [Job](Job) created, tri
 Calls `this.check ()`
 
 ## `peek ()`
-This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be used as the `rq` property for the next [Job](Job) created. The same Object can be returned by `peek ()` multiple times: it's up to the successful [Job](Job) to delete it from the underlying storage.
+This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be used as the `rq` property for the next [Job](Job) created. The same Object must be returned by `peek ()` repeatedly unless properly handled: it's up to the [Job](Job) to get it out of `peek ()`'s visibility.
 
 In the base implementation, returns `null`.
