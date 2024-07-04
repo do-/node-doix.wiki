@@ -13,7 +13,7 @@ This asynchronous method, scheduled to `start` for every [Job](Job) created, tri
 * is it's `null`, breaks the execution by setting `job.rq = null`;
 * otherwise, merges its content into `job.rq` and schedules `onJobFinished ()` to the `finished` event.
 
-## `onJobFinished (job)`
+## `onJobFinished ()`
 Calls `this.check ()`
 
 ## `peek ()`
