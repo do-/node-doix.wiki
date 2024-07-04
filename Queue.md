@@ -8,12 +8,12 @@ For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it 
 ## `check ()`
 This synchronous method tries to [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) with default parameters and [immediately](https://nodejs.org/api/timers.html#setimmediatecallback-args) launch [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-). When  `JobSource.OverflowError` is caught, exits silently. The return value is always `undefined`.
 
-## `onJobStart ()`
+## `onJobStart (job)`
 This asynchronous method, scheduled to `start` for every [Job](Job) created, tries to fetch the `rq` object with `peek ()` and,
 * is it's `null`, breaks the execution by setting `job.rq = null`;
 * otherwise, merges its content into `job.rq` and schedules `onJobFinished ()` to the `finished` event.
 
-## `onJobFinished ()`
+## `onJobFinished (job)`
 Calls `this.check ()`
 
 ## `peek ()`
