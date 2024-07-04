@@ -1,6 +1,6 @@
 `Queue` is an abstract [JobSource](JobSource) descendant representing a [Job](Job) factory bound to a request data source represented by the asynchronous `peek ()` method.
 
-The basic idea behind `Queue` is decoupling [Job](Job) creation from the flow of incoming signals: they cannot have any payload, request parameters are fetched from a known data store; if it's empty or some work is in progress, new signals are just ignored.
+The basic idea behind `Queue` is decoupling [Job](Job) creation from the flow of incoming signals: they cannot have any payload, request parameters are fetched from a known data store; if it's empty or some work is in progress, new signals are silently ignored, but with each job completed, a new request is scheduled.
 
 The `Queue`'s basic functionality (implemented as the `check ()` method) is to produce a [Job](Job) that `peek ()`s its parameters on `start`, handles them and schedules the next check upon its completion. This loop breaks when yet another `peek ()` returns `null`. After that, if the queue storage is refilled, an external call to `check ()` is required to resume the process.
 
