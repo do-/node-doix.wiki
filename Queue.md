@@ -17,6 +17,6 @@ This asynchronous method, scheduled to `start` for every [Job](Job) created, tri
 Calls `this.check ()`
 
 ## `peek ()`
-This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be used as the `rq` property for the next [Job](Job) created. The same Object must be returned by `peek ()` repeatedly unless properly handled: it's up to the [Job](Job) to get it out of `peek ()`'s visibility.
+This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be used as the `rq` property for the next [Job](Job) created. The same Object must be returned by `peek ()` repeatedly unless properly handled or temporarily locked: it's up to the [Job](Job) to get it out of `peek ()`'s visibility.
 
 In the base implementation, returns `null`.
