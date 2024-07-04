@@ -1,5 +1,7 @@
 `Queue` is an abstract [JobSource](JobSource) descendant representing a [Job](Job) factory bound to a request data source represented by the asynchronous `peek ()` method.
 
+The basic idea behind `Queue` is decoupling [Job](Job) creation from incoming request flow: incoming signals cannot have any payload, request parameters are fetched from a data store; if it's empty or some work is in progress, new signals are just ignored.
+
 The `Queue`'s basic functionality (implemented as the `check ()` method) is to produce a [Job](Job) that `peek ()`s its parameters on `start`, handles them and schedules the next check upon its completion. This loop breaks when yet another `peek ()` returns `null`. After that, if the queue storage is refilled, an external call to `check ()` is required to resume the process.
 
 For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource)'s `createJob`, `Queue`'s `check` never throws `JobSource.OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops. In case of `JobSource.LockedError`, it will be rethrown though.
