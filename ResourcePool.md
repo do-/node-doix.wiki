@@ -15,6 +15,7 @@ As a result, the business method called by the `Job` can operate on resources se
 | Name  | Description
 | ------| -- |
 | `app` | the [Application](Application) instance this resource belongs to
+| `name` | the name with which this resource is registered in `app.pools`
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object instance to inject by default in resource given out
 | `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins.
