@@ -38,7 +38,6 @@ super (app, options)
 | `generators` | `Map` | generated from the `generators` constructor option 
 | `globals` | `Map` | generated from the `globals` constructor option 
 | `pending`    | `Set` | [`Job`](`Job`)s created so far, but not yet `finished`.
-| `router`     | [Router](Router) | set by `setRouter`
 | `rq` | Object | copy of the `rq` constructor option
 
 # Methods
@@ -60,10 +59,6 @@ Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the
 
 ## `reset ()`
 Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instance.
-
-## `setRouter (router)`
-
-Sets `this.router` to the argument value. Called by [router.add](https://github.com/do-/node-doix/wiki/Router#add-process-test). May be overridden for some additional setup.
 
 # Static members
 | Name      | Description
