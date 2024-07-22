@@ -1,7 +1,7 @@
 `JobSource` is an ancestor to factories producing [Job](`Job`)s bound to a given [Application](`Application`) and all having some common nature, for instance:
 * [Queue](Queue)
 * [WebService](https://github.com/do-/node-doix-http/wiki/WebService)
-* [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg)
+* [DbServicePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbServicePg)
 
 Basically, this is a collection of event handers and other options that are set to a `job` at the moment of creation.
 
