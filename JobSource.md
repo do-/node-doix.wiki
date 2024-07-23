@@ -53,7 +53,7 @@ Adds an event handler to an internal collection.
 If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowError`.
 If the numeric value of `lag` is infinite (which normally means that the [Lag](Lag) instance observed the maximum consecutive errors allowed), throws a `JobSource.LockedError`.
 
-Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applies all the local options and returns it as a result.
+Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applies all the local options, sets the `.src` back reference and returns it as a result.
 
 `this.rq` content is prepended to the `rq` value.
 
