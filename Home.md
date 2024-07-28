@@ -22,8 +22,6 @@ In this package:
     * [`ModuleMap`](ModuleMap)
       * [`ObjectMerger`](ObjectMerger)
       * [`ModuleLoader`](ModuleLoader)
-        * [`DirList`](DirList)
-        * [`FilePaths`](FilePaths)
   * [`Job`](Job)
   * [`JobSource`](JobSource)
     * [`Queue`](Queue)
