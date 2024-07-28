@@ -12,7 +12,6 @@ The core module is pretty dependency free, so it contains only general purpose, 
 * [doix-db](https://github.com/do-/node-doix-db) — the common part for database drivers
   * [doix-db-postgresql](https://github.com/do-/node-doix-db-postgresql) — [PostgreSQL DBMS](https://www.postgresql.org/) adapter
   * [doix-db-clickhouse](https://github.com/do-/node-doix-db-clickhouse) — [ClickHouse DBMS](https://clickhouse.com/) adapter
-* [node-doix-legacy](https://github.com/do-/node-doix-legacy) — a compatibility layer for some existing projects
 
 In this package:
 
