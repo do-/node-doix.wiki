@@ -34,4 +34,3 @@ In this package:
   * [`Router`](Router)
   * [`Lag`](Lag)
   * [`ConsoleLogger`](ConsoleLogger)
-  * [`PasswordShaker`](PasswordShaker) 
