@@ -18,16 +18,13 @@ In this package:
 * Base
   * [`Application`](Application)
     * [`MethodSelector`](MethodSelector)
-    * [`ModuleMap`](ModuleMap)
-      * [`ObjectMerger`](ObjectMerger)
-      * [`ModuleLoader`](ModuleLoader)
   * [`Job`](Job)
   * [`JobSource`](JobSource)
     * [`Queue`](Queue)
+    * [`Lag`](Lag)
   * [`LifeCycleTracker`](LifeCycleTracker)
     * [`JobLifeCycleTracker`](JobLifeCycleTracker)
   * [`ResourcePool`](ResourcePool)
 * Miscellaneous
   * [`Router`](Router)
-  * [`Lag`](Lag)
   * [`ConsoleLogger`](ConsoleLogger)
