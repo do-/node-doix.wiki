@@ -6,6 +6,11 @@ The `Queue`'s basic functionality (implemented as the `check ()` method) is to p
 
 For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource)'s `createJob`, `Queue`'s `check` never throws `JobSource.OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops. In case of `JobSource.LockedError`, it will be rethrown though.
 
+# Options
+| Name | Type | Default | Description
+| ---- | -- | -- | -- |
+| `cron` | String | `undefined` | A [`cron`](https://en.wikipedia.org/wiki/Cron) like pattern, argument to create a [croner](https://www.npmjs.com/package/croner) instance
+
 # Methods
 ## `check ()`
 This synchronous method tries to [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) with default parameters and [immediately](https://nodejs.org/api/timers.html#setimmediatecallback-args) launch [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-). When  `JobSource.OverflowError` is caught, exits silently. The return value is always `undefined`.
