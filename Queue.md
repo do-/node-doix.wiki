@@ -4,6 +4,8 @@ The basic idea behind `Queue` is decoupling [Job](Job) creation from the flow of
 
 The `Queue`'s basic functionality (implemented as the `check ()` method) is to produce a [Job](Job) that `peek ()`s its parameters on `start`, handles them and schedules the next check upon its completion. This loop breaks when yet another `peek ()` returns `null`. After that, if the queue storage is refilled, an external call to `check ()` is required to resume the process.
 
+If the `cron` option is set, the [`croner`](https://www.npmjs.com/package/croner) module is used to call `check ()` periodically. Otherwise, some other means must be used to decide when to invoke `check ()`: for instance, notifications on appending content to the queue. `croner` related timers are cleaned up on the [Application](https://github.com/do-/node-doix/wiki/Application)'s `'finish'` event.
+
 For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource)'s `createJob`, `Queue`'s `check` never throws `JobSource.OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops. In case of `JobSource.LockedError`, it will be rethrown though.
 
 # Options
