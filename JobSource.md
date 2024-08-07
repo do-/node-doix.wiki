@@ -42,24 +42,31 @@ super (app, options)
 | `rq` | Object | copy of the `rq` constructor option
 
 # Methods
-## `addHandler (event, handler)`
-Adds an event handler to an internal collection.
+
 ### Parameters
 | Name      | Description
 | --------- | -- |
 | `event`   | a String, one of [`Job`](`Job`)'s event names.
 | `handler` | a `job => {...}` function to be set as handler
 
+## Public
 ## `createJob (rq = {})`
+This is the core method for producing [Job](https://github.com/do-/node-doix/wiki/Job) instances.
+
 If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowError`.
+
 If the numeric value of `lag` is infinite (which normally means that the [Lag](Lag) instance observed the maximum consecutive errors allowed), throws a `JobSource.LockedError`.
 
-Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) by the means of `this.app`, applies all the local options, sets the `.src` back reference and returns it as a result.
+Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job), applies all the local options and returns it as a result.
 
 `this.rq` content is prepended to the `rq` value.
 
 ## `reset ()`
 Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instance.
+
+## Internal
+### `addHandler (event, handler)`
+Adds an event handler to an internal collection.
 
 # Static members
 | Name      | Description
