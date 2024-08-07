@@ -36,6 +36,7 @@ super (app, options)
 | `globals` | `Map` | inherited from `app`, enriched with the `globals` option 
 | `generators` | `Map` | inherited from `app`, enriched with the `generators` option 
 | `pools` | `Map` | inherited from `app`, enriched with the `pools` option  
+| `handlers` | `Map` | inherited from `app`, enriched with the `on` option  
 | `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
 | `lag`| Number or [Lag](Lag) | copy of the `lag` constructor option
 | `maxLatency` | Number | copy of the `maxLatency` constructor option
