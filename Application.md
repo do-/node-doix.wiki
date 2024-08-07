@@ -57,12 +57,3 @@ The only parameter here is a bag of options (see below).
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
 | `logger` | [`ConsoleLogger.DEFAULT`](https://github.com/do-/node-doix/wiki/ConsoleLogger) | A [winston](https://github.com/winstonjs/winston) like Logger object instance to inject by default in each `Job` created
 |`trackerClass`| [`JobLifeCycleTracker`](https://github.com/do-/node-doix/wiki/JobLifeCycleTracker) | An [LifeCycleTracker](https://github.com/do-/node-doix/wiki/LifeCycleTracker) descendant class to create for each new `Job` instance|
-
-# Methods
-## `createJob (rq = {})`
-This synchronous method returns a new [Job](Job) instance bound to this `Application`. The job is not launched automatically. The caller of this method is supposed to do the following with the result obtained:
-* set/adjust the `Job`'s properties;
-  * including a new `trackerClass` instance set as `job.tracker`
-* subscribe handlers to its events;
-* explicitly call `job.toComplete ()`;
-* optionnally, `await` its result or set then/catch/finally (not necessary with both `end` and `error` handlers properly set).
