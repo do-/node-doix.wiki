@@ -25,7 +25,7 @@ super (app, options)
 | `pools` | Object | `{...app.pools}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `on` | Object | `{...app.handlers}` | a bag of event handlers
 | `logger` | `app.logger` | A [winston](https://github.com/winstonjs/winston) like Logger object
-| `trackerClass`| `app.trackerClass` | An [LifeCycleTracker](https://github.com/do-/node-doix/wiki/LifeCycleTracker) descendant class to create for each new `Job` instance|
+| `trackerClass`| `app.trackerClass` | A [JobLifeCycleTracker](https://github.com/do-/node-doix/wiki/JobLifeCycleTracker) descendant class to create for each new `Job` instance|
 | `rq` | Object | `{}` | request parameters, common to all jobs produced
 | `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
 | `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
