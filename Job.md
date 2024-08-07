@@ -11,7 +11,6 @@ This class implements the basic workflow used in all `doix` based server applica
 | Name  | Description
 | ------| -- |
 | `Symbol('todo')` | An Array of Promises to be awaited for during `toComplete ()`
-| `Symbol('tracker')` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
 | `Symbol('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
 | `Symbol('maxLatency')`| The maximum time between the constructor call and the `end` or `error` event, `Infinity` by default
 | `Symbol('minLatency')`| The minimum time between the constructor call and the `finished` event, `0` by default
@@ -29,12 +28,10 @@ This class implements the basic workflow used in all `doix` based server applica
 | `result` | the result returned by the business method and to be returned by `toComplete ()`
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](ConsoleLogger) by default (unless set in `globals` nor `generators`)
-| `tracker` | lazy getter for `Symbol('TRACKER')`
+| `tracker` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
 
 # Constructor
-Only [Application](Application) instances are supposed to call it directly.
-
-Elsewhere, `Job` instances sould be produced by calling Application.createJob ()`.
+Never to be called directly. `Job` instances must be produced only by calling the factory method [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--).
 
 # Methods
 ## Application level
@@ -57,7 +54,6 @@ This is a wrapper around `waitFor` that postpones a Promise immediately rejectin
 
 ### `toComplete ()`
 This asynchronous method implements the job's lifecycle:
-* invokes `assertTracking ()`;
 * setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
 * invoking `callMethod` with the the business method (got by `getMethodName ()`) and then:
   * if it throws something, set it to `error` and rethrow;
