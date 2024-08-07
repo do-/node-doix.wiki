@@ -21,4 +21,3 @@ In this package:
   * [`ResourcePool`](ResourcePool)
 * Miscellaneous
   * [`Router`](Router)
-  * [`ConsoleLogger`](ConsoleLogger)
