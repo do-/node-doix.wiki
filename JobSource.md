@@ -22,6 +22,7 @@ super (app, options)
 | `name` | String | | The unique name with which this JobSource is registered in the hosting [Application](https://github.com/do-/node-doix/wiki/Application)
 | `globals` | Object | `{}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | Object | `{}` | an object of functions to calculate properties (called without any parameters) injected in each new job
+| `pools` | Object | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `on` | Object | `{}` | a bag of event handlers
 | `rq` | Object | `{}` | request parameters, common to all jobs produced
 | `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
@@ -32,12 +33,13 @@ super (app, options)
 | Name      | Type | Description
 | --------- | -- | -- |
 | `app`     | [Application](Application) | the constructor's first parameter.
+| `globals` | `Map` | inherited from `app`, enriched with the `globals` option 
+| `generators` | `Map` | inherited from `app`, enriched with the `generators` option 
+| `pools` | `Map` | inherited from `app`, enriched with the `pools` option  
 | `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
 | `lag`| Number or [Lag](Lag) | copy of the `lag` constructor option
 | `maxLatency` | Number | copy of the `maxLatency` constructor option
 | `maxPending`| Number | copy of the `maxPending` constructor option
-| `generators` | `Map` | generated from the `generators` constructor option 
-| `globals` | `Map` | generated from the `globals` constructor option 
 | `pending`    | `Set` | [`Job`](`Job`)s created so far, but not yet `finished`.
 | `rq` | Object | copy of the `rq` constructor option
 
