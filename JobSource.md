@@ -37,13 +37,6 @@ super (app, options)
 | `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
 
 # Methods
-
-### Parameters
-| Name      | Description
-| --------- | -- |
-| `event`   | a String, one of [`Job`](`Job`)'s event names.
-| `handler` | a `job => {...}` function to be set as handler
-
 ## Public
 ## `createJob (rq = {})`
 Returns a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with the `rq` provided (with `this.rq` prepended) and `globals`, `generators`, `pools`, `handlers` applied.
@@ -58,6 +51,11 @@ Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instan
 ## Internal
 ### `addHandler (event, handler)`
 Adds an event handler to an internal collection.
+#### Parameters
+| Name      | Description
+| --------- | -- |
+| `event`   | a String, one of [`Job`](`Job`)'s event names.
+| `handler` | a `job => {...}` function to be set as handler
 
 # Static members
 | Name      | Description
