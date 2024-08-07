@@ -73,9 +73,6 @@ This synchronous method registers the given promise to be awaited for before `to
 
 ## Internal
 
-### `assertTracking ()`
-This synchronous method checks for `Symbol('TRACKER')` and, unless set, initializes it properly.
-
 ### `callMethod (func)`
 This asynchronous method invokes `func` as a method of this job and, normally, returns its result or rethrows the error. If `[Symbol('maxLatency')]` is finite and the time is out, throws an `expirationError ()` instead.
 
