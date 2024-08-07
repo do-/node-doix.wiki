@@ -20,10 +20,10 @@ super (app, options)
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
 | `name` | String | | The unique name with which this JobSource is registered in the hosting [Application](https://github.com/do-/node-doix/wiki/Application)
-| `globals` | Object | `{src: this, logger: this.logger}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
-| `generators` | Object | `{}` | an object of functions to calculate properties (called without any parameters) injected in each new job
-| `pools` | Object | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
-| `on` | Object | `{}` | a bag of event handlers
+| `globals` | Object | `{...app.globals, src: this, logger: this.logger}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
+| `generators` | Object | `{...app.generators}` | an object of functions to calculate properties (called without any parameters) injected in each new job
+| `pools` | Object | `{...app.pools}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
+| `on` | Object | `{...app.handlers}` | a bag of event handlers
 | `logger` | `app.logger` | A [winston](https://github.com/winstonjs/winston) like Logger object
 | `rq` | Object | `{}` | request parameters, common to all jobs produced
 | `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
