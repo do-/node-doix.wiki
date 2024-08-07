@@ -54,15 +54,11 @@ super (app, options)
 
 ## Public
 ## `createJob (rq = {})`
-This is the core method for producing [Job](https://github.com/do-/node-doix/wiki/Job) instances.
+Returns a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with the `rq` provided (with `this.rq` prepended) and `globals`, `generators`, `pools`, `handlers` applied.
 
 If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowError`.
 
 If the numeric value of `lag` is infinite (which normally means that the [Lag](Lag) instance observed the maximum consecutive errors allowed), throws a `JobSource.LockedError`.
-
-Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job), applies all the local options and returns it as a result.
-
-`this.rq` content is prepended to the `rq` value.
 
 ## `reset ()`
 Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instance.
