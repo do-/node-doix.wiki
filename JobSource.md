@@ -20,7 +20,7 @@ super (app, options)
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
 | `name` | String | | The unique name with which this JobSource is registered in the hosting [Application](https://github.com/do-/node-doix/wiki/Application)
-| `globals` | Object | `{}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
+| `globals` | Object | `{src: this, logger: this.logger}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | Object | `{}` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `pools` | Object | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `on` | Object | `{}` | a bag of event handlers
