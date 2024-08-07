@@ -49,8 +49,8 @@ The only parameter here is a bag of options (see below).
 ## Options
 | Name | Default value| Description
 | ------------- | ------------- |-- |
-| `globals` | `{app: this}` | an object of properties to be injected in each new job as is. For function valued properties, this works like using mixins.
-| `generators` | `{}` | an object of functions to calculate properties injected in each new job
+| `globals` | `{app: this, logger: this.logger}` | an object of properties to be injected in each new job as is. For function valued properties, this works like using mixins.
+| `generators` | `{uuid: randomUUID}` | an object of functions to calculate properties injected in each new job
 | `handlers` | `{}` | a bag of event handlers to be set for each new job
 | `pools` | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
