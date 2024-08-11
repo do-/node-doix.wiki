@@ -31,6 +31,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | `tracker` | the [Tracker](https://github.com/do-/node-events-to-winston) listening to the job's events and registering it with `logger`
 | `[Tracker.LOGGING_ID]` | computed as `id`
 | `[Tracker.LOGGING_PARENT]` | computed as `src`
+| `[Tracker.LOGGING_EVENT]` | set from `app.globals` entry, adjusted with `src.globals`. See also [Application's default globals](https://github.com/do-/node-doix/wiki/Application#default-globals)
 
 # Constructor
 Never to be called directly. `Job` instances must be produced only by calling the factory method [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--).
