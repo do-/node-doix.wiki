@@ -10,10 +10,10 @@ This class implements the basic workflow used in all `doix` based server applica
 ## Private
 | Name  | Description
 | ------| -- |
-| `Symbol('todo')` | An Array of Promises to be awaited for during `toComplete ()`
-| `Symbol('timestamps')` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
-| `Symbol('maxLatency')`| The maximum time between the constructor call and the `end` or `error` event, `Infinity` by default
-| `Symbol('minLatency')`| The minimum time between the constructor call and the `finished` event, `0` by default
+| `[Symbol('todo')]` | An Array of Promises to be awaited for during `toComplete ()`
+| `[Symbol('timestamps')]` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
+| `[Symbol('maxLatency')]`| The maximum time between the constructor call and the `end` or `error` event, `Infinity` by default
+| `[Symbol('minLatency')]`| The minimum time between the constructor call and the `finished` event, `0` by default
 
 ## Public
 
@@ -28,7 +28,9 @@ This class implements the basic workflow used in all `doix` based server applica
 | `result` | the result returned by the business method and to be returned by `toComplete ()`
 | `error` | the error thrown by the business method and to be thrown by `toComplete ()`
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](ConsoleLogger) by default (unless set in `globals` nor `generators`)
-| `tracker` | a [JobLifeCycleTracker](JobLifeCycleTracker) or compatible object listening to job's events and registering it with `logger`
+| `tracker` | the [Tracker](https://github.com/do-/node-events-to-winston) listening to the job's events and registering it with `logger`
+| `[Tracker.LOGGING_ID]` | computed as `id`
+| `[Tracker.LOGGING_PARENT]` | computed as `src`
 
 # Constructor
 Never to be called directly. `Job` instances must be produced only by calling the factory method [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--).
