@@ -16,8 +16,6 @@ In this package:
   * [`JobSource`](JobSource)
     * [`Queue`](Queue)
     * [`Lag`](Lag)
-  * [`LifeCycleTracker`](LifeCycleTracker)
-    * [`JobLifeCycleTracker`](JobLifeCycleTracker)
   * [`ResourcePool`](ResourcePool)
 * Miscellaneous
   * [`Router`](Router)
