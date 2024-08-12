@@ -58,6 +58,9 @@ Adds an event handler to an internal collection.
 | `event`   | a String, one of [`Job`](`Job`)'s event names.
 | `handler` | a `job => {...}` function to be set as handler
 
+### `getJobLoggingDetails (job)`
+Returns the `[Tracker.LOGGING_DETAILS]` property for the `job`. In the base implementation, it's `{rq: job.rq, user: job.user}`
+
 # Static members
 | Name      | Description
 | --------- | -- |
