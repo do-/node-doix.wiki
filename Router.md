@@ -11,12 +11,16 @@ Note that, a single `Router` instance may simultaneously host `JobSource`s bound
 # Properties
 | Name  | Description
 | ----------| -------- | 
-| `uuid` | the unique identifier of this router to use in logs etc. Generated with [crypto.randomUUID](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions)
+| `name` | the name of this router to use in logs etc.
+| `logger` | A [winston](https://github.com/winstonjs/winston) Logger
+| `tracker` | the [Tracker](https://github.com/do-/node-events-to-winston) listening to the router's events and registering them with `logger`
 
 # Events
 | Name  | Description
 | ----------| -------- | 
+| `start` | By convention, must be emitted at the end of `listen ()`
 | `error` | emitted when a processor throws an error or, being an event emitter itself, emits an `error` event that it doesn't handle
+| `finish` | By convention, must be emitted just after the router stopped receiving messages
 
 # Methods
 ## `add ({process, test})`
