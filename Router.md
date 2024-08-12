@@ -1,12 +1,12 @@
-`Router` is a general purpose message processor that only forwards each incoming message to the first known child processor that is ready to accept it. 
+`Router` is an abstract synchronous message processor that hosts a list of _destination_ objects and forwards each incoming message to the first destination ready to accept it.
 
 Think Apache HTTP Server's [`<VirtualHost>`](https://httpd.apache.org/docs/current/mod/core.html#virtualhost) with multiple [`<Location>`](https://httpd.apache.org/docs/current/mod/core.html#location)s. Or just a [`switch`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) statement.
 
-This class is not directly connected to [`Application`](Application)s nor [`Job`](Job)s nor other `doix` internals. But it's designed mainly with [JobSource](JobSource)s as message processors in mind. 
+Normally, _destinations_ should be [`JobSource`](JobSource) instances, though it's in no way enforced as of now.
 
-Note that, a single `Router` instance may simultaneously host `JobSource`s bound to different `Application`s. Think again `<VirtualHost>` with nested `<Location>`s having totally different [handlers](https://httpd.apache.org/docs/current/mod/core.html#sethandler) set.
+A single `Router` instance may simultaneously host `JobSource`s bound to different `Application`s. Think again `<VirtualHost>` with nested `<Location>`s having totally different [handlers](https://httpd.apache.org/docs/current/mod/core.html#sethandler) set.
 
-`Router` intercepts both uncaught errors and unhandled `error` events from child processors and emits them as its own `error` events.
+`Router` intercepts both uncaught errors and unhandled `error` events from child processors and reemits them as its own `error` events.
 
 # Properties
 | Name  | Description
