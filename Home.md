@@ -9,13 +9,11 @@ The core module is pretty dependency free, so it contains only general purpose, 
 
 In this package:
 
-* Base
-  * [`Application`](Application)
-    * [`MethodSelector`](MethodSelector)
-  * [`Job`](Job)
-  * [`JobSource`](JobSource)
-    * [`Queue`](Queue)
-    * [`Lag`](Lag)
-  * [`ResourcePool`](ResourcePool)
-* Miscellaneous
-  * [`Router`](Router)
+* [`Application`](Application)
+  * [`MethodSelector`](MethodSelector)
+* [`Job`](Job)
+* [`JobSource`](JobSource)
+  * [`Queue`](Queue)
+  * [`Lag`](Lag)
+* [`ResourcePool`](ResourcePool)
+* [`Router`](Router)
