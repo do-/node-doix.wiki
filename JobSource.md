@@ -24,7 +24,7 @@ super (app, options)
 | `generators` | Object | `{...app.generators}` | an object of functions to calculate properties (called without any parameters) injected in each new job
 | `pools` | Object | `{...app.pools}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `on` | Object | `{...app.handlers}` | a bag of event handlers
-| `logger` | `app.logger` | A [winston](https://github.com/winstonjs/winston) like Logger object
+| `logger` | `app.logger` | A [winston](https://github.com/winstonjs/winston) Logger
 | `rq` | Object | `{}` | request parameters, common to all jobs produced
 | `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
 | `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
