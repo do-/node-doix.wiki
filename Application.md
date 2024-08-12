@@ -55,7 +55,7 @@ The only parameter here is a bag of options (see below).
 | `pools` | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
 | `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
-| `logger` | | A [winston](https://github.com/winstonjs/winston) like Logger object
+| `logger` | | A [winston](https://github.com/winstonjs/winston) Logger
 
 ### Default `globals`
 ```js
