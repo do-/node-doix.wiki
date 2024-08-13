@@ -18,7 +18,7 @@ As a result, the business method called by the `Job` can operate on resources se
 | `name` | the name with which this resource is registered in `app.pools`
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
 | `logger` | [winston](https://github.com/winstonjs/winston) Logger
-| `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins.
+| `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins. `['logger']` by default.
 
 # Methods
 ## `acquire ()`
@@ -35,11 +35,9 @@ This asynchronous method:
 * sets the resource's fields:
   * `.job` to the containing job;
   * `.name` to `name`;
-* if the resource has no `.logger` copies `this.logger` or, unless it's defined, `job.logger` there;
 * sets other properties with `inject (o)`;
-* sets the private TODO field to `[]`, injects the `waitFor` method (as [in Job](https://github.com/do-/node-doix/wiki/Job#tocomplete-));
 * schedules `job [name].release ()` to the `job`'s `finish`;
-* awaits for all TODO tasks to finish;
+* awaits for `this.onAcquire (resource)`;
 
 ## `setProxy (job, resourceName)`
 This synchronous method sets `job [resourceName]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has:
