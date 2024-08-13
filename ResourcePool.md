@@ -20,16 +20,12 @@ As a result, the business method called by the `Job` can operate on resources se
 | `logger` | [winston](https://github.com/winstonjs/winston) Logger
 | `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins.
 
-# Events
-
-| Name | Payload | When emitted
-| ------| -- | -- |
-| `acquire` | The new resource instance | At the end of `toSet`. Normally, handlers should call `waitFor` with Promises to complete before the first use (like setting context parameters for a database connection)
-| `error` | The error caught | If the `release ()` call is terminated abnormally.
-
 # Methods
 ## `acquire ()`
 This asynchronous method (not implemented in the abstract ancestor) must return a new instance of raw object (such as native driver's database connection) to be used as the single parameter for creating a `new wrapper (raw)` -- that eventually will be injected in a `Job` instance.
+
+## `onAcquire (resource)`
+This asynchronous method is executed before any asynchronous requests to the `resource` freshly acquired in the context of a [Job](https://github.com/do-/node-doix/wiki/Job). Does nothing in the base implementation. Reserved for transaction auto start, setting variables etc.
 
 ## `toSet (job, name)`
 This asynchronous method:
