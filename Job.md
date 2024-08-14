@@ -40,19 +40,6 @@ Never to be called directly. `Job` instances must be produced only by calling th
 
 # Methods
 ## Application level
-### `clone (rq = {})`
-This synchronous method duplicates the job by:
-* creating the new instance by calling the containing [Application](Application)'s [createJob ()](Application#createjob-);
-* setting its `parent` property;
-* copying the job's `rq` value into the new one;
-* overriding portions of it with the `rq` argument content by calling [Object.assign()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign).
-
-The new Job instance is not launched automatically upon creation: it's up to the caller to use its `toComplete ()` method whether immediately or, maybe, after some modifications like setting event listeners etc.
-
-Note: the `rq` property is copied not by reference, but by value, using [JSON.stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) / [JSON.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), so
-* modifying new job's `rq` nested objects can't affect the caller job;
-* `rq` value must be a plain object without circular references: otherwise, a data loss or a fatal error can occur.
-
 ### `fail (error)`
 
 This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
