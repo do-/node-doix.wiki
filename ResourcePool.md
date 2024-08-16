@@ -21,13 +21,9 @@ As a result, the business method called by the `Job` can operate on resources se
 | `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins. `['logger']` by default.
 
 # Methods
-## `acquire ()`
-This asynchronous method (not implemented in the abstract ancestor) must return a new instance of raw object (such as native driver's database connection) to be used as the single parameter for creating a `new wrapper (raw)` -- that eventually will be injected in a `Job` instance.
+## Application level
 
-## `onAcquire (resource)`
-This asynchronous method is executed before any asynchronous requests to the `resource` freshly acquired in the context of a [Job](https://github.com/do-/node-doix/wiki/Job). Does nothing in the base implementation. Reserved for transaction auto start, setting variables etc.
-
-## `setResource (job, name)`
+### `setResource (job, name)`
 This asynchronous method:
 * calls `acquire ()`;
 * wraps it with `wrapper` class thus producing the resource instance;
@@ -39,7 +35,7 @@ This asynchronous method:
 * schedules `job [name].release ()` to the `job`'s `finish`;
 * awaits for `this.onAcquire (resource)`;
 
-## `setProxy (job, resourceName)`
+### `setProxy (job, resourceName)`
 This synchronous method sets `job [resourceName]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has:
 * the `job` back reference;
 * all properties set with `addSharedProperties (o)`; 
@@ -50,5 +46,14 @@ Each of these methods:
 * if it is, calls `await setResource (job, resourceName)` thus acquiring a real resource;
 * finally, forwards the `arguments` received to its eponymous method real implementation.
 
-## `addSharedProperties (o)`
+## To override in descendants
+
+### `acquire ()`
+This asynchronous method (not implemented in the abstract ancestor) must return a new instance of raw object (such as native driver's database connection) to be used as the single parameter for creating a `new wrapper (raw)` -- that eventually will be injected in a `Job` instance.
+
+### `onAcquire (resource)`
+This asynchronous method is executed before any asynchronous requests to the `resource` freshly acquired in the context of a [Job](https://github.com/do-/node-doix/wiki/Job). Does nothing in the base implementation. Reserved for transaction auto start, setting variables etc.
+
+## Internal 
+### `addSharedProperties (o)`
 This synchronous method, used internally by `setResource` and `setProxy`, sets its 'o.pool' property to `this` and copies from `this` to `o` all properties which names are listed in `this.shared` and are yet absent from `o`.
