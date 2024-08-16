@@ -91,7 +91,6 @@ This asynchronous method implements a single step of the job's lifecycle:
 | Name  | When emitted | Purpose
 | ------| -- | -- |
 | `start` | Beginning of the lifecycle | Logging, adjusting `rq` content (e. g. fetching it from a stream)
-| `module` | The `module` is set, but the method is not yet chosen | Security checks, resource injection
 | `method` | The method name is known (passed as a parameter to the handler) | Security checks, resource injection
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
