@@ -1,6 +1,6 @@
 `ResourcePool` is an abstract parent for classes implementing database connection pools and other similar limited size containers for scarce resources sequentially used by several [Job](Job)s.
 
-The key feature here is to assure for each resource to be returned to the pool when it is no longer needed. This is achieved by listening to the `finish` message emitted in the `Job.toComplete ()`'s `finally` block.
+The key feature here is to assure for each resource to be returned to the pool when it is no longer needed. This is achieved by listening to the `finish` message emitted in the `Job.outcome ()`'s `finally` block.
 
 Another feature is connecting on demand only. `ResourcePool`s can inject to `Job`s not the resources themselves, but proxy objects with all same asynchronous methods each of which first acquires the resource and then calls its eponymous method.
 
