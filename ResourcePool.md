@@ -35,14 +35,14 @@ This asynchronous method:
 * sets the resource's fields:
   * `.job` to the containing job;
   * `.name` to `name`;
-* sets other properties with `inject (o)`;
+* sets other properties with `addSharedProperties (o)`;
 * schedules `job [name].release ()` to the `job`'s `finish`;
 * awaits for `this.onAcquire (resource)`;
 
 ## `setProxy (job, resourceName)`
 This synchronous method sets `job [resourceName]` to a disposable proxy object mocking a `wrapper` instance and replacing itself with one upon the first use. It has:
 * the `job` back reference;
-* all properties set with `inject (o)`; 
+* all properties set with `addSharedProperties (o)`; 
 * all asynchronous methods with names found in `wrapper`'s class. 
 
 Each of these methods:
@@ -50,5 +50,5 @@ Each of these methods:
 * if it is, calls `await toSet (job, resourceName)` thus acquiring a real resource;
 * finally, forwards the `arguments` received to its eponymous method real implementation.
 
-## `inject (o)`
+## `addSharedProperties (o)`
 This synchronous method, used internally by `toSet` and `setProxy`, sets its 'o.pool' property to `this` and copies from `this` to `o` all properties which names are listed in `this.shared` and are yet absent from `o`.
