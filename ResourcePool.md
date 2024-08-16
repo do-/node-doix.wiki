@@ -27,7 +27,7 @@ This asynchronous method (not implemented in the abstract ancestor) must return 
 ## `onAcquire (resource)`
 This asynchronous method is executed before any asynchronous requests to the `resource` freshly acquired in the context of a [Job](https://github.com/do-/node-doix/wiki/Job). Does nothing in the base implementation. Reserved for transaction auto start, setting variables etc.
 
-## `toSet (job, name)`
+## `setResource (job, name)`
 This asynchronous method:
 * calls `acquire ()`;
 * wraps it with `wrapper` class thus producing the resource instance;
@@ -47,8 +47,8 @@ This synchronous method sets `job [resourceName]` to a disposable proxy object m
 
 Each of these methods:
 * first, checks if `job [resourceName]` is (still) pointing to this same proxy object;
-* if it is, calls `await toSet (job, resourceName)` thus acquiring a real resource;
+* if it is, calls `await setResource (job, resourceName)` thus acquiring a real resource;
 * finally, forwards the `arguments` received to its eponymous method real implementation.
 
 ## `addSharedProperties (o)`
-This synchronous method, used internally by `toSet` and `setProxy`, sets its 'o.pool' property to `this` and copies from `this` to `o` all properties which names are listed in `this.shared` and are yet absent from `o`.
+This synchronous method, used internally by `setResource` and `setProxy`, sets its 'o.pool' property to `this` and copies from `this` to `o` all properties which names are listed in `this.shared` and are yet absent from `o`.
