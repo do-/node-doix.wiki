@@ -51,7 +51,7 @@ This asynchronous method implements the job's lifecycle:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
 
-At each step but the last one, `outcome ()` calls `toBroadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `finished` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
+At each step but the last one, `outcome ()` calls `broadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `finished` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
 
 Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `outcome ()` returns `undefined` instead of throwing anything.
 
@@ -80,7 +80,7 @@ This synchronous method sets the `Symbol('maxLatency')` private property to the 
 ### `setMinLatency (ms)`
 This synchronous method sets the `Symbol('minLatency')` private property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds since the job creation, even if the result is obtained and all resources are freed.
 
-### `toBroadcast (event, payload)`
+### `broadcast (event, payload)`
 This asynchronous method implements a single step of the job's lifecycle: 
 * writes the current timestamp into `this [Symbol ('timestamps')] [event]`;
 * initializes the TODO list;
