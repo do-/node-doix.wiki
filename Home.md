@@ -16,4 +16,3 @@ In this package:
   * [`Queue`](Queue)
   * [`Lag`](Lag)
 * [`ResourcePool`](ResourcePool)
-* [`Router`](Router)
