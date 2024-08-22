@@ -46,8 +46,8 @@ This is a wrapper around `waitFor` that postpones a Promise immediately rejectin
 
 ### `outcome ()`
 This asynchronous method implements the job's lifecycle:
-* setting `module` to the value fetched from [Application](Application)'s [ModuleMap](ModuleMap) by [MethodSelector](MethodSelector)'s `getModuleName ()` result;
-* invoking `callMethod` with the the business method (got by `getMethodName ()`) and then:
+* calling [`app.getMethod (rq)`](https://github.com/do-/node-doix/wiki/Application#getmethod-rq)
+* invoking `callMethod` with the business method and then:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
 
