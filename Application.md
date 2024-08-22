@@ -73,3 +73,6 @@ app: this,
     }
 }
 ```
+# Methods
+## `getMethod (rq)`
+Uses `methodSelector` to derive `moduleName` and `methodName` from the given `rq`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
