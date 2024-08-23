@@ -25,6 +25,7 @@ This class implements the basic workflow used in all `doix` based server applica
 | `id` | the unique identifier of this job to use in logs etc. By default, is generated with [crypto.randomUUID](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions), but this can be overridden by setting `id` in  `generators` object
 | `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization. Setting `rq` is the way of passing parameters to the business method to be called in the context of this job
 | `user` | By convention, this property must represent the system's actor performing the actual `Job`: for security checks, logging etc. Missing by default.
+| `method` | the business method to be executed, with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set
 | `module` | the module containing the business method to be executed: fetched from `method [ModuleMap.MODULE]`
 | `result` | the result returned by the business method and to be returned by `outcome ()`
 | `error` | the error thrown by the business method and to be thrown by `outcome ()`
@@ -46,7 +47,7 @@ This is a wrapper around `waitFor` that postpones a Promise immediately rejectin
 
 ### `outcome ()`
 This asynchronous method implements the job's lifecycle:
-* calling [`app.getMethod (rq)`](https://github.com/do-/node-doix/wiki/Application#getmethod-rq)
+* calling [`app.getMethod (rq)`](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) to determine the `method` to execute;
 * invoking `callMethod` with the business method and then:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
