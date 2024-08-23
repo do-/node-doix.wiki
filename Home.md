@@ -10,9 +10,9 @@ The core module is pretty dependency free, so it contains only general purpose, 
 In this package:
 
 * [`Application`](Application)
-  * [`MethodSelector`](MethodSelector)
 * [`Job`](Job)
 * [`JobSource`](JobSource)
   * [`Queue`](Queue)
   * [`Lag`](Lag)
+* [`NamingConventions`](NamingConventions)
 * [`ResourcePool`](ResourcePool)
