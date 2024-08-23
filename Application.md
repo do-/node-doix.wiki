@@ -54,7 +54,7 @@ The only parameter here is a bag of options (see below).
 | `handlers` | `{}` | a bag of event handlers to be set for each new job
 | `pools` | `{}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `modules` |  | a [ModuleMap](ModuleMap) options object.
-| `methodSelector` | `new MethodSelector ()` | a [MethodSelector](MethodSelector) descendant instance
+| `namingConventions` | `new NamingConventions ()` | a [NamingConventions](NamingConventions) descendant instance
 | `logger` | | A [winston](https://github.com/winstonjs/winston) Logger
 
 ### Default `globals`
@@ -75,4 +75,4 @@ app: this,
 ```
 # Methods
 ## `getMethod (rq)`
-Uses `methodSelector` to derive `moduleName` and `methodName` from the given `rq`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
+Uses `namingConventions` to derive `moduleName` and `methodName` from the given `rq`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
