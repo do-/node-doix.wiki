@@ -1,4 +1,4 @@
-`MethodSelector` is a class which instance is used to choose:
+`NamingConventions` is a class which instance is used to choose:
 * a module from a [ModuleMap](ModuleMap);
 * then, a method from that module.
 for a given object representing a business process instance.
@@ -9,7 +9,7 @@ The default implementation maps some parameters directly to identifiers. The rul
 
 Descendants of this class used in new projects can completely override these rules, not only altering naming conventions, but also totally replacing direct concatenation by some sort of annotation based lookup an so on.
 
-But, in general, a `MethodSelector` only calculates names (as Strings), which may or may not be present in reality. Any related validation is to be performed elsewhere.
+But, in general, a `NamingConventions` only calculates names (as Strings), which may or may not be present in reality. Any related validation is to be performed elsewhere.
 
 # Methods
 ## `getModuleName (o)`
