@@ -20,7 +20,7 @@ In the default implementation, returns `rq.type` if it is defined, otherwise `nu
 ## `getMethodName (rq)`
 Must return the name of a method, registered in the corresponding [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap) for the key named `getModuleName (rq)`.
 
-In the default implementation, returns `${prefix}_${o.rq.type}` where the `prefix` is:
+In the default implementation, returns `${prefix}_${rq.type}` where the `prefix` is:
 * `do_${rq.action}` if `rq.action` is defined, or
 * `get_${rq.part}_of` if `rq.part` is defined, or
 * `select` otherwise.
