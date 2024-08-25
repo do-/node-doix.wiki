@@ -9,8 +9,6 @@ The default implementation maps some parameters directly to identifiers. The rul
 
 # Constructor
 The argument is the bag of options, one configuration object by entity name. In this example, all default options are shown, commented out.
-
-
 ```js
 const {NamingConventions} = require ('doix')
 
@@ -33,6 +31,10 @@ const namingConventions = new NamingConventions (
 //}
 )
 ```
+## Options
+| Name | Type | Description |
+| - | - | - |
+| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field) |
 
 # Methods
 ## `getModuleName (rq)`
