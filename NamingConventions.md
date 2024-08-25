@@ -1,6 +1,7 @@
 `NamingConventions` is a class which instance is used by Application's [getMethod (rq)](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) to choose:
 * a module from a [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap);
 * then, a method from that module.
+
 for given request parameters.
 
 # Constructor
