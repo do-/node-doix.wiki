@@ -7,10 +7,6 @@ It represents the naming conventions mapping properties of incoming request to p
 
 The default implementation maps some parameters directly to identifiers. The rules used here reproduce the inherited logic of some real applications.
 
-Descendants of this class used in new projects can completely override these rules, not only altering naming conventions, but also totally replacing direct concatenation by some sort of annotation based lookup an so on.
-
-But, in general, a `NamingConventions` only calculates names (as Strings), which may or may not be present in reality. Any related validation is to be performed elsewhere.
-
 # Constructor
 The argument is the bag of options, one configuration object by entity name. In this example, all default options are shown, commented out.
 
