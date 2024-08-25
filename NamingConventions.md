@@ -1,11 +1,7 @@
-`NamingConventions` is a class which instance is used to choose:
+`NamingConventions` is a class which instance is used by Application's [getMethod (rq)](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) to choose:
 * a module from a [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap);
 * then, a method from that module.
-for a given object representing a business process instance.
-
-It represents the naming conventions mapping properties of incoming request to pieces of application code used to process it.
-
-The default implementation maps some parameters directly to identifiers. The rules used here reproduce the inherited logic of some real applications.
+for given request parameters.
 
 # Constructor
 The argument is the bag of options, one configuration object by entity name. In this example, the `getDefaultOptions ()` result is shown, commented out. Uncommenting and altering any lines will lead to local modifications, as the whole configuration is [merge](https://github.com/do-/node-subclassable-object-merger/wiki#merge-a-b)d recursively.
