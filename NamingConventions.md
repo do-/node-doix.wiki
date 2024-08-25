@@ -34,7 +34,15 @@ const namingConventions = new NamingConventions (
 ## Options
 | Name | Type | Description |
 | - | - | - |
-| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field) |
+| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field), in `snake_case` |
+| `case` | `String` | The case the generated name is to be translated into |
+
+### `case` values
+| Name | Description |
+| - | - |
+| `'camel'` | The name is translated into `theCamelCase` |
+| `'pascal'` | The name is translated into `ThePascalCase` |
+| `'snake'` | The name is left intact, presumed to be in `the_snake_case` |
 
 # Methods
 ## `getModuleName (rq)`
