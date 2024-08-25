@@ -45,17 +45,7 @@ const namingConventions = new NamingConventions (
 | `'snake'` | The name is left intact, presumed to be in `the_snake_case` |
 
 # Methods
-## `getModuleName (rq)`
-Must return a String meaning a key in the corresponding [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap), or `null`.
+## `getName (entity, rq)`
+Returns the `entity` name calculated based on the `rq` value.
 
-In the default implementation, returns `rq.type` if it is defined, otherwise `null`.
-
-## `getMethodName (rq)`
-Must return the name of a method, registered in the corresponding [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap) for the key named `getModuleName (rq)`.
-
-In the default implementation, returns `${prefix}_${rq.type}` where the `prefix` is:
-* `do_${rq.action}` if `rq.action` is defined, or
-* `get_${rq.part}_of` if `rq.part` is defined, or
-* `select` otherwise.
-
-If `rq.part` is not defined but `rq.id` is, `rq.part` is counted (but not stored) as `'item'`, so `get_item_of_${rq.type}` is finally returned in this case.
+`entity` should be either '`module`' or '`method`', `rq` — the request parameters ([`Job`](Job)'s `.rq` field).
