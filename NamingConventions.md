@@ -49,3 +49,15 @@ Returns the `entity` name calculated based on the `rq` value, according to the c
 
 ## `getDefaultOptions ()`
 Returns the default bag of options, as shown in the constructor example.
+
+# Static functions
+## `snakeToCamel (name, ucFirst)`
+Translates the given `name` from `the_snake_case` into either `theCamelCase` (with [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) `ucFirst`) or  `ThePascalCase` (otherwise).
+
+The `name` must be a string or `null`, in the latter case the result is null.
+
+The string must contain only lowercase Latin letters (from `'a'` to `'z'`) and underscore characters (`'_'`), but this is not verified.
+
+All (sequences of) underscore characters (`'_'`) are stripped off.
+
+Each character following an underscore (and the first one for a [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) `ucFirst`) is transposed to the upper case <u>assuming that it was a lowercase Latin letter (a-z)</u>.
