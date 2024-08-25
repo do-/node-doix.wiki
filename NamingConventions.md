@@ -12,6 +12,8 @@ Descendants of this class used in new projects can completely override these rul
 But, in general, a `NamingConventions` only calculates names (as Strings), which may or may not be present in reality. Any related validation is to be performed elsewhere.
 
 # Constructor
+The argument is the bag of options, one configuration object by entity name. In this example, all default options are shown, commented out.
+
 
 ```js
 const {NamingConventions} = require ('doix')
@@ -32,7 +34,8 @@ const namingConventions = new NamingConventions (
 //       ),
 //    case: 'camel',
 //  },
-//})
+//}
+)
 ```
 
 # Methods
