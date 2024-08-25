@@ -8,7 +8,7 @@ It represents the naming conventions mapping properties of incoming request to p
 The default implementation maps some parameters directly to identifiers. The rules used here reproduce the inherited logic of some real applications.
 
 # Constructor
-The argument is the bag of options, one configuration object by entity name. In this example, all default options are shown, commented out.
+The argument is the bag of options, one configuration object by entity name. In this example, the `getDefaultOptions ()` result is shown, commented out. Uncommenting and altering any lines will lead to local modifications, as the whole configuration is [merge](https://github.com/do-/node-subclassable-object-merger/wiki#merge-a-b)d recursively.
 ```js
 const {NamingConventions} = require ('doix')
 
