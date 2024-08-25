@@ -49,3 +49,6 @@ const namingConventions = new NamingConventions (
 Returns the `entity` name calculated based on the `rq` value, according to the configuration set during the constructor call.
 
 `entity` should be either '`module`' or '`method`', `rq` — the request parameters ([`Job`](Job)'s `.rq` field).
+
+## `getDefaultOptions ()`
+Returns the default bag of options, as shown in the constructor example.
