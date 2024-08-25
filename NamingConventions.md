@@ -11,6 +11,30 @@ Descendants of this class used in new projects can completely override these rul
 
 But, in general, a `NamingConventions` only calculates names (as Strings), which may or may not be present in reality. Any related validation is to be performed elsewhere.
 
+# Constructor
+
+```js
+const {NamingConventions} = require ('doix')
+
+const namingConventions = new NamingConventions (
+//{
+//  module: {
+//    name: rq => rq.type ?? null,
+//    case: 'pascal',			
+//  },
+//  method: {
+//    name: ({action, part, id}) => 
+//      action ? 'do_' + action : 
+//      'get_' + (
+//         part ?? (
+//           id ? 'item' : 'list'
+//         )
+//       ),
+//    case: 'camel',
+//  },
+//})
+```
+
 # Methods
 ## `getModuleName (rq)`
 Must return a String meaning a key in the corresponding [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap), or `null`.
