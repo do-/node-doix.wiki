@@ -52,8 +52,7 @@ Returns the `entity` name calculated based on the `rq` value, according to the c
 ## `getDefaultOptions ()`
 Returns the default bag of options, as shown in the constructor example.
 
-# Static functions
-## `snakeToCamel (name, ucFirst)`
+## `toCamel (name, ucFirst)`
 Translates the given `name` from `the_snake_case` into either `theCamelCase` (with [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) `ucFirst`) or  `ThePascalCase` (otherwise).
 
 The `name` must be a string or `null`, in the latter case the result is null.
