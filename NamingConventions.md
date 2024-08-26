@@ -11,6 +11,7 @@ const {NamingConventions} = require ('doix')
 
 const namingConventions = new NamingConventions (
 //{
+//  maxLength: 64,
 //  types: {
 //    module: {
 //      name: rq => rq.type ?? null,
@@ -30,7 +31,13 @@ const namingConventions = new NamingConventions (
 //}
 )
 ```
-## Options
+## Options by type
+| Name | Type | Description |
+| - | - | - |
+| `maxLength` | `Number` | The threshold value for the generated name's length
+| `types` | `Object` | Name generation options, by entity type name (see below)
+
+### Options by type
 | Name | Type | Description |
 | - | - | - |
 | `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field), in `snake_case` |
@@ -44,10 +51,12 @@ const namingConventions = new NamingConventions (
 | `'snake'` | The name is left intact, presumed to be in `the_snake_case` |
 
 # Methods
-## `getName (entity, rq)`
+## `getName (type, rq)`
 Returns the `entity` name calculated based on the `rq` value, according to the configuration set during the constructor call.
 
-`entity` should be either '`module`' or '`method`', `rq` — the request parameters ([`Job`](Job)'s `.rq` field).
+`type` should be either '`module`' or '`method`', `rq` — the request parameters ([`Job`](Job)'s `.rq` field).
+
+If the name generated is not a string nor `null` or `maxLength` (before applying `toCamel`) is exceeded, throws an error.
 
 ## `getDefaultOptions ()`
 Returns the default bag of options, as shown in the constructor example.
