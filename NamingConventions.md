@@ -11,19 +11,21 @@ const {NamingConventions} = require ('doix')
 
 const namingConventions = new NamingConventions (
 //{
-//  module: {
-//    name: rq => rq.type ?? null,
-//    case: 'pascal',			
-//  },
-//  method: {
-//    name: ({action, part, id}) => 
-//      action ? 'do_' + action : 
-//      'get_' + (
-//         part ?? (
-//           id ? 'item' : 'list'
-//         )
-//       ),
-//    case: 'camel',
+//  types: {
+//    module: {
+//      name: rq => rq.type ?? null,
+//      case: 'pascal',			
+//    },
+//    method: {
+//      name: ({action, part, id}) => 
+//        action ? 'do_' + action : 
+//        'get_' + (
+//           part ?? (
+//             id ? 'item' : 'list'
+//           )
+//         ),
+//      case: 'camel',
+//    },
 //  },
 //}
 )
