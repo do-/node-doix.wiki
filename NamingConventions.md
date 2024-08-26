@@ -48,7 +48,7 @@ const namingConventions = new NamingConventions (
 | - | - |
 | `'camel'` | The name is translated into `theCamelCase` |
 | `'pascal'` | The name is translated into `ThePascalCase` |
-| `'snake'` | The name is left intact, presumed to be in `the_snake_case` |
+| `'none'` | The name is left intact |
 
 # Methods
 ## `getDefaultOptions ()`
