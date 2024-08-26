@@ -36,7 +36,7 @@ const namingConventions = new NamingConventions (
 | Name | Type | Description |
 | - | - | - |
 | `maxLength` | `Number` | The threshold value for the generated name's length
-| `sep` | `String` | `'_'` for snake_case, `'-'` for kebab_case
+| `sep` | `String` | `'_'` for `snake_case`, `'-'` for `kebab-case`
 | `types` | `Object` | Name generation options, by entity type name (see below)
 
 ### Options by type
