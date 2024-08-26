@@ -12,6 +12,7 @@ const {NamingConventions} = require ('doix')
 const namingConventions = new NamingConventions (
 //{
 //  maxLength: 64,
+//  sep: '_',
 //  types: {
 //    module: {
 //      name: rq => rq.type ?? null,
@@ -35,12 +36,13 @@ const namingConventions = new NamingConventions (
 | Name | Type | Description |
 | - | - | - |
 | `maxLength` | `Number` | The threshold value for the generated name's length
+| `sep` | `String` | `'_'` for snake_case, `'-'` for kebab_case
 | `types` | `Object` | Name generation options, by entity type name (see below)
 
 ### Options by type
 | Name | Type | Description |
 | - | - | - |
-| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field), in `snake_case` |
+| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field), in snake/kebab case |
 | `case` | `String` | The case the generated name is to be translated into |
 
 ### `case` values
@@ -62,7 +64,7 @@ Returns the `entity` name calculated based on the `rq` value, according to the c
 If the name generated is not a string nor `null` or `maxLength` (before applying `toCamel`) is exceeded, throws an error.
 
 ## `toCamel (name, ucFirst)`
-Translates the given `name` from `the_snake_case` into either `theCamelCase` (with [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) `ucFirst`) or  `ThePascalCase` (otherwise).
+Translates the given `name` from the snake/kebab case into either `theCamelCase` (with [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) `ucFirst`) or  `ThePascalCase` (otherwise).
 
 The `name` must be a string or `null`, in the latter case the result is null.
 
