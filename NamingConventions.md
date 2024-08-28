@@ -75,6 +75,8 @@ Generates the name of the required `type` ('`module`' or '`method`') based on th
 
 If the name generated is not a string nor `null` or `maxLength` (before applying `toCamel`) is exceeded, throws an error.
 
+If `getIndexOfInvalidChar` returns a non-negative value, throws an error.
+
 ## `toCamel (name, ucFirst)`
 Translates the given `name` from the snake/kebab case into either `theCamelCase` (with [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) `ucFirst`) or  `ThePascalCase` (otherwise).
 
