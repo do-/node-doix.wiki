@@ -1,8 +1,14 @@
 `Job` is a class of single-use objects created for each execution of a business method taken from [Application](Application)'s [`modules`](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [`namingConventions`](https://github.com/do-/node-doix/wiki/NamingConventions).
 
-(Its name means "jobs" as in [Queueing theory](https://en.wikipedia.org/wiki/Queueing_theory), **not** Oracle Database's ~~[periodic](https://docs.oracle.com/cd/E18283_01/server.112/e17120/scheduse002.htm#i1013041) tasks~~)
+(The name means _job_ as in [Queueing theory](https://en.wikipedia.org/wiki/Queueing_theory), **not** Oracle Database's ~~[periodic](https://docs.oracle.com/cd/E18283_01/server.112/e17120/scheduse002.htm#i1013041) tasks~~)
 
-This class implements the basic workflow used in all `doix` based server applications. It's presumed to never be inherited from, but completely configured by the parent [JobSource](https://github.com/do-/node-doix/wiki/JobSource).
+This class implements the basic workflow:
+* fetch the request (`this.rq`, a plain object);
+* [pick](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) the suitable business method;
+* execute it;
+* release all resources possibly used.
+
+`Job` is presumed to never be inherited from, but completely configured by the parent [JobSource](https://github.com/do-/node-doix/wiki/JobSource).
 
 # Properties
 ## Private
