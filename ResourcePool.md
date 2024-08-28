@@ -2,7 +2,7 @@
 
 The key feature here is to assure for each resource to be returned to the pool when it is no longer needed. This is achieved by listening to the `finish` message emitted in the `Job.outcome ()`'s `finally` block.
 
-Another feature is connecting on demand only. `ResourcePool`s can inject to `Job`s not the resources themselves, but proxy objects with all same asynchronous methods each of which first acquires the resource and then calls its eponymous method.
+Another feature is connecting on demand only. Instead of eagerly locking a resource instance for every `Job`, `ResourcePool`s generate light proxy objects that actually acquire resources only when an asynchronous method is called.
 
 As a result, the business method called by the `Job` can operate on resources seen as properties of `this` (e. g. `this.db` for the main database connection) without any care about proper acquiring and releasing.
 
