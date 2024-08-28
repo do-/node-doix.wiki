@@ -64,9 +64,9 @@ For a given string `s`, returns the zero based position of the first char that i
 If all characters are valid, returns `-1`.
 
 ## `getName (type, rq)`
-Returns the `entity` name calculated based on the `rq` value, according to the configuration set during the constructor call.
+Generates the name of the required `type` ('`module`' or '`method`') based on the `rq` value, according to the configuration set during the constructor call.
 
-`type` should be either '`module`' or '`method`', `rq` — the request parameters ([`Job`](Job)'s `.rq` field).
+`rq` should be the request parameters ([`Job`](Job)'s `.rq` field).
 
 If the name generated is not a string nor `null` or `maxLength` (before applying `toCamel`) is exceeded, throws an error.
 
