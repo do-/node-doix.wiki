@@ -8,6 +8,8 @@ This class implements the basic workflow:
 * execute it;
 * release all resources possibly used.
 
+Every step is transparently [tracked](https://github.com/do-/node-events-to-winston) down and logged.
+
 `Job` is presumed to never be inherited from, but completely configured by the parent [JobSource](https://github.com/do-/node-doix/wiki/JobSource).
 
 # Properties
