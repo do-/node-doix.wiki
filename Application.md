@@ -1,4 +1,4 @@
-`Application` is a container class that combines a registry of [`modules`](https://github.com/do-/node-require-sliced/wiki/ModuleMap) with [`namingConventions`](NamingConventions) and [resource pools](ResourcePool)s necessary for executing business methods.
+`Application` is a container class that combines a registry of [`modules`](https://github.com/do-/node-require-sliced/wiki/ModuleMap) with [`namingConventions`](NamingConventions) and resource [`pools`](ResourcePool)s necessary for executing business methods.
 
 # Constructor
 Though it is not necessary, the `Application` class is presumed to be inherited from, so its constructor should be called as `super ()`:
