@@ -1,15 +1,13 @@
-`NamingConventions` is a helper class used by [Application](https://github.com/do-/node-doix/wiki/Application)s to pick the business method to serve the incoming request.
+`NamingConventions` is a helper class used by [Application](https://github.com/do-/node-doix/wiki/Application)s to pick right business methods for serving incoming requests.
 
-In essence: 
-* a `{type: 'user_acccounts', id: 1}` request would be handled with a `UserAcccounts.getItem ()` call;
-* `{type: 'user_acccounts', id: 1, action: 'lock'}` better routed to `UserAcccounts.doLock ()`;
+In essence:
+* a `{type: 'user_accounts', id: 1}` request would be handled with a `UserAccounts.getItem ()` call;
+* `{type: 'user_accounts', id: 1, action: 'delete'}` better routed to `UserAccounts.doDelete ()`;
 * and so on.
 
-The actual rules are totally configurable, but, in any case, module and method names are computed based on request parameters.
+The actual rules are totally configurable, but, in any case, module and method names are computed based on request parameters. 
 
-Each `NamingConventions` instance support different rules:
-* `snake_case` or `kebab-case` for input values;
-* `camelCase` and `PascalCase` for output.
+Some magical parameters (say, `type` and `action`) are expected to represent parts of identifiers in `snake_case` or `kebab-case`. Those values are combined (normally, concatenated with some constants), then checked for validity and, finally, translated into `camelCase` or `PascalCase`.
 
 # Constructor
 The argument is the bag of options, one configuration object by entity name. In this example, the `getDefaultOptions ()` result is shown, commented out. Uncommenting and altering any lines will lead to local modifications, as the whole configuration is [merge](https://github.com/do-/node-subclassable-object-merger/wiki#merge-a-b)d recursively.
