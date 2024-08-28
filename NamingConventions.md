@@ -7,7 +7,7 @@ In essence:
 
 The actual rules are totally configurable, but, in any case, module and method names are computed based on request parameters. 
 
-Some magical parameters (say, `type` and `action`) are expected to represent parts of identifiers in `snake_case` or `kebab-case`. Those values are combined (normally, concatenated with some constants), then checked for validity and, finally, translated into `camelCase` or `PascalCase`.
+Some magical parameters (like `type`, `action` etc.) are expected to represent parts of identifiers in `snake_case` or `kebab-case`. Those values are combined (normally, concatenated with some constants), then checked for validity and, finally, translated into `camelCase` or `PascalCase`.
 
 # Constructor
 The argument is the bag of options, one configuration object by entity name. In this example, the `getDefaultOptions ()` result is shown, commented out. Uncommenting and altering any lines will lead to local modifications, as the whole configuration is [merge](https://github.com/do-/node-subclassable-object-merger/wiki#merge-a-b)d recursively.
