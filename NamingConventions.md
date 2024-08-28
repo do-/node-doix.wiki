@@ -1,8 +1,8 @@
 `NamingConventions` is a helper class used by [Application](https://github.com/do-/node-doix/wiki/Application)s to choose business methods to execute based on incoming parameters. In essence, that would be `UserAcccounts.getItem ()` for `{type: 'user_acccounts', id: 1}` and `UserAcccounts.doLock ()` for `{type: 'user_acccounts', id: 1, action: 'lock'}` or similar rules.
 
-Actually, a `NamingConventions` instance operates with two coding styles:
-* `snake_case` or `kebab-case` for incoming parameters;
-* `camelCase` or `PascalCase` for generated names.
+Actually, each `NamingConventions` instance implements some different styles at once:
+* `snake_case` or `kebab-case` for input values;
+* `camelCase` and `PascalCase` for output.
 
 # Constructor
 The argument is the bag of options, one configuration object by entity name. In this example, the `getDefaultOptions ()` result is shown, commented out. Uncommenting and altering any lines will lead to local modifications, as the whole configuration is [merge](https://github.com/do-/node-subclassable-object-merger/wiki#merge-a-b)d recursively.
