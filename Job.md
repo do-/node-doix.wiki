@@ -4,8 +4,6 @@
 
 This class implements the basic workflow used in all `doix` based server applications. It's presumed to never be inherited from, only extended by setting event handlers.
 
-`Job` instances are mostly passive objects: other pieces of code get and set their properties, subscribe to events and so on. Only two methods are exposed to be called from elsewhere.
-
 # Properties
 ## Private
 | Name  | Description
