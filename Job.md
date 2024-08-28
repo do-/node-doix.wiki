@@ -1,4 +1,4 @@
-`Job` is a class of single-use objects created for each execution of a business method (from [Application](Application)'s [ModuleMap](ModuleMap)).
+`Job` is a class of single-use objects created for each execution of a business method taken from [Application](Application)'s [`modules`](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [`namingConventions`](https://github.com/do-/node-doix/wiki/NamingConventions).
 
 (Its name means "jobs" as in [Queueing theory](https://en.wikipedia.org/wiki/Queueing_theory), **not** Oracle Database's ~~[periodic](https://docs.oracle.com/cd/E18283_01/server.112/e17120/scheduse002.htm#i1013041) tasks~~)
 
