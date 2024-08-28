@@ -56,7 +56,7 @@ const namingConventions = new NamingConventions (
 ## `getDefaultOptions ()`
 Returns the default bag of options, as shown in the constructor example.
 
-##`getIndexOfInvalidChar (s)`
+## `getIndexOfInvalidChar (s)`
 For a given string `s`, returns the zero based position of the first char that is:
 * not a lowercase Latin letter ('a'..'z');
 * nor a digit ('0'..'9') (or a digit as the first character);
