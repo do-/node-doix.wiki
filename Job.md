@@ -4,8 +4,8 @@
 
 This class implements the basic workflow:
 * take a request (`this.rq`, a plain object);
-* [pick](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) the suitable business method;
-* execute it;
+* [pick](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) `this.method` to call;
+* execute it, obtaining `this.result` or catching `this.error`;
 * release all resources possibly used.
 
 Every step is transparently [tracked](https://github.com/do-/node-events-to-winston) down and logged.
