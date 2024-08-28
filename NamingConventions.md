@@ -1,6 +1,11 @@
-`NamingConventions` is a helper class used by [Application](https://github.com/do-/node-doix/wiki/Application)s to choose business methods to execute based on incoming parameters. 
+`NamingConventions` is a helper class used by [Application](https://github.com/do-/node-doix/wiki/Application)s to pick the business method to serve the incoming request.
 
-In essence, a `{type: 'user_acccounts', id: 1}` request would be handled with a `UserAcccounts.getItem ()` call and `{type: 'user_acccounts', id: 1, action: 'lock'}` better routed to `UserAcccounts.doLock ()`. The actual rules are totally configurable, but in any case, the module and method names are computed based on request parameters.
+In essence: 
+* a `{type: 'user_acccounts', id: 1}` request would be handled with a `UserAcccounts.getItem ()` call;
+* `{type: 'user_acccounts', id: 1, action: 'lock'}` better routed to `UserAcccounts.doLock ()`;
+* and so on.
+
+The actual rules are totally configurable, but, in any case, module and method names are computed based on request parameters.
 
 Each `NamingConventions` instance support different rules:
 * `snake_case` or `kebab-case` for input values;
