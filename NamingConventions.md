@@ -1,6 +1,4 @@
-`NamingConventions` is a class which instance is used by Application's [getMethod (rq)](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) to choose:
-* a module from a [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap);
-* then, a method from that module.
+`NamingConventions` is a helper class used by [Application](https://github.com/do-/node-doix/wiki/Application)s to choose business methods to execute based on incoming parameters. In essence, that would be `UserAcccounts.getItem ()` for `{type: 'user_acccounts', id: 1}` and `UserAcccounts.doLock ()` for `{type: 'user_acccounts', id: 1, action: 'lock'}`.
 
 for given request parameters.
 
