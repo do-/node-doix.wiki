@@ -1,6 +1,6 @@
 `Application` is a container class that combines a registry of [`modules`](https://github.com/do-/node-require-sliced/wiki/ModuleMap) with [`namingConventions`](NamingConventions) and resource [`pools`](ResourcePool)s necessary for executing business methods.
 
-The purpose of `Application` is to host [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource)s that produce [`Job`](https://github.com/do-/node-doix/wiki/Job)s to execute business methods: either for incoming requests or based on internal shedules.
+The purpose of `Application` is to host [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource)s that produce [`Job`](https://github.com/do-/node-doix/wiki/Job)s to execute business methods: either for incoming requests or based on internal schedules.
 
 # Constructor
 Though it is not necessary, the `Application` class is presumed to be inherited from, so its constructor should be called as `super ()`:
