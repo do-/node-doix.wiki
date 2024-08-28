@@ -3,7 +3,7 @@
 (The name means _job_ as in [Queueing theory](https://en.wikipedia.org/wiki/Queueing_theory), **not** Oracle Database's ~~[periodic](https://docs.oracle.com/cd/E18283_01/server.112/e17120/scheduse002.htm#i1013041) tasks~~)
 
 This class implements the basic workflow:
-* fetch the request (`this.rq`, a plain object);
+* take a request (`this.rq`, a plain object);
 * [pick](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) the suitable business method;
 * execute it;
 * release all resources possibly used.
