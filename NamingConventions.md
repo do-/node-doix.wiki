@@ -50,7 +50,7 @@ const namingConventions = new NamingConventions (
 | `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field), in snake/kebab case |
 | `case` | `String` | The case the generated name is to be translated into |
 
-### `case` values
+#### `case` values
 | Name | Description |
 | - | - |
 | `'camel'` | The name is translated into `theCamelCase` |
