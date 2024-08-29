@@ -1,3 +1,3 @@
 `doix` is a node.js based framework for building middleware [applications](https://github.com/do-/node-doix/wiki/Application): systems that let execute business methods using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way.
 
-In `doix`, most functionality is organised as [jobs](https://github.com/do-/node-doix/wiki/Job): atomic processes each of which wraps around a single method call, adding necessary resources allocalion/freeing, security checks, logging etc.
+In `doix`, most functionality is organised as [jobs](https://github.com/do-/node-doix/wiki/Job): atomic processes each of which is serving a single `.request` mostly by just calling the appropriate `.method`, plus allocating/freeing necessary resources, performing security checks, logging etc.
