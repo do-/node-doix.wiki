@@ -3,12 +3,12 @@
 (The name means _job_ as in [Queueing theory](https://en.wikipedia.org/wiki/Queueing_theory), **not** Oracle Database's ~~[periodic](https://docs.oracle.com/cd/E18283_01/server.112/e17120/scheduse002.htm#i1013041) tasks~~)
 
 This class implements the basic workflow:
-* take a request (`this.request`, a plain object);
+* take `this.request` (a plain object);
 * [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-request) `this.method` to call (if `null`, do nothing more);
 * execute it, either obtaining `this.result` or catching `this.error`;
-* anyway, release all resources possibly used.
+* ultimately, release all resources possibly used.
 
-Every step is transparently [tracked](https://github.com/do-/node-events-to-winston) down and logged.
+Every step is transparently [tracked](https://github.com/do-/node-events-to-winston) down. The execution time can be limited.
 
 `Job` is presumed to never be inherited from. Its instances are configured by parent [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s.
 
