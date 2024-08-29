@@ -1,1 +1,1 @@
-`doix` is a node.js based framework for building middleware [application](https://github.com/do-/node-doix/wiki/Application)s: systems that let execute business methods using [pool](https://github.com/do-/node-doix/wiki/ResourcePool)ed resources.
+`doix` is a node.js based framework for building middleware [applications](https://github.com/do-/node-doix/wiki/Application)s: systems that let execute business methods using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources.
