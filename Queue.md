@@ -22,9 +22,9 @@ This synchronous method tries to [createJob ()](https://github.com/do-/node-doix
 ## `onJobInit (job)`
 This asynchronous method, scheduled to `init` for every [Job](Job) created, tries to fetch the `request` object with `peek ()` and,
 * is it's `null`, breaks the execution by setting `job.request = null`;
-* otherwise, merges its content into `job.request` and schedules `onJobFinished ()` to the `finished` event.
+* otherwise, merges its content into `job.request` and schedules `onJobNext ()` to the `next` event.
 
-## `onJobFinished ()`
+## `onJobNext ()`
 Calls `this.check ()`
 
 ## `peek (job)`
