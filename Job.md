@@ -4,7 +4,7 @@
 
 This class implements the basic workflow:
 * take a request (`this.request`, a plain object);
-* [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) `this.method` to call;
+* [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) `this.method` to call (if `null`, do nothing more);
 * execute it, either obtaining `this.result` or catching `this.error`;
 * anyway, release all resources possibly used.
 
