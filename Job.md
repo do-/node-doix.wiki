@@ -19,7 +19,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | `[Symbol('todo')]` | An Array of Promises to be awaited for during `outcome ()`
 | `[Symbol('timestamps')]` | An object of event-to-timestamp pairs plus the `'created'` key with the constructor call timestamp
 | `[Symbol('maxLatency')]`| The maximum time between the constructor call and the `end` or `error` event, `Infinity` by default
-| `[Symbol('minLatency')]`| The minimum time between the constructor call and the `finished` event, `0` by default
+| `[Symbol('minLatency')]`| The minimum time between the constructor call and the `next` event, `0` by default
 
 ## Public
 
@@ -58,7 +58,7 @@ This asynchronous method implements the job's lifecycle:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
 
-At each step but the last one, `outcome ()` calls `broadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `finished` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
+At each step but the last one, `outcome ()` calls `broadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `next` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
 
 Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `outcome ()` returns `undefined` instead of throwing anything.
 
@@ -85,7 +85,7 @@ This synchronous method returns `period` minus the number of milliseconds elapse
 This synchronous method sets the `Symbol('maxLatency')` private property to the non-negative integer `ms`. If set to a finite number, the `end` event cannot occur later than `ms` milliseconds since the job creation. Incase of such a delay, the `expirationError` result is thrown.
  
 ### `setMinLatency (ms)`
-This synchronous method sets the `Symbol('minLatency')` private property to the non-negative integer `ms`. If set, the `finished` event will be emitted not earlier than `ms` milliseconds since the job creation, even if the result is obtained and all resources are freed.
+This synchronous method sets the `Symbol('minLatency')` private property to the non-negative integer `ms`. If set, the `next` event will be emitted not earlier than `ms` milliseconds since the job creation, even if the result is obtained and all resources are freed.
 
 ### `broadcast (event, payload)`
 This asynchronous method implements a single step of the job's lifecycle: 
@@ -102,5 +102,5 @@ This asynchronous method implements a single step of the job's lifecycle:
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
 | `finish` | Guaranteed to be emitted after all `end` / `error` handlers are done working | Cleaning up, logging
-| `finished` | After asynchronous `finish` handlers, but not earlier than `Symbol('minLatency')` ms from job creation| Scheduling chained jobs. Only synchronous functions allowed
+| `next` | After asynchronous `finish` handlers, but not earlier than `Symbol('minLatency')` ms from job creation| Scheduling chained jobs. Only synchronous functions allowed
 
