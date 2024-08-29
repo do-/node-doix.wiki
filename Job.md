@@ -4,7 +4,7 @@
 
 This class implements the basic workflow:
 * take a request (`this.request`, a plain object);
-* [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) `this.method` to call (if `null`, do nothing more);
+* [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-request) `this.method` to call (if `null`, do nothing more);
 * execute it, either obtaining `this.result` or catching `this.error`;
 * anyway, release all resources possibly used.
 
@@ -43,7 +43,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | `[Tracker.LOGGING_EVENT]` | set from `app.globals` entry, adjusted with `src.globals`. See also [Application's default globals](https://github.com/do-/node-doix/wiki/Application#default-globals)
 
 # Constructor
-Never to be called directly. `Job` instances must be produced only by calling the factory method [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--).
+Never to be called directly. `Job` instances must be produced only by calling the factory method [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-request--).
 
 # Methods
 ## Application level
@@ -53,7 +53,7 @@ This is a wrapper around `waitFor` that postpones a Promise immediately rejectin
 
 ### `outcome ()`
 This asynchronous method implements the job's lifecycle:
-* calling [`app.getMethod (rq)`](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) to determine the `method` to execute;
+* calling [`app.getMethod (request)`](https://github.com/do-/node-doix/wiki/Application#getmethod-request) to determine the `method` to execute;
 * invoking `callMethod` with the business method and then:
   * if it throws something, set it to `error` and rethrow;
   * set the value returned to `result` and return it otherwise.
