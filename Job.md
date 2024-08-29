@@ -6,7 +6,7 @@ This class implements the basic workflow:
 * take `this.request` (a plain object);
 * [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-request) `this.method` to call (if `null`, do nothing more);
 * execute it, either obtaining `this.result` or catching `this.error`;
-* ultimately, release all resources possibly used.
+* finally, release all resources possibly used.
 
 Every step is transparently [tracked](https://github.com/do-/node-events-to-winston) down. The execution time can be limited.
 
