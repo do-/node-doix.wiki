@@ -1,6 +1,6 @@
 `Lag` is a companion class to [JobSource](https://github.com/do-/node-doix/wiki/JobSource) for setting an extra delay before creating a new [Job](https://github.com/do-/node-doix/wiki/Job).
 
-Basically, this is an array of possible (strictly increasing) delay `values`, in milliseconds, from which the one is fetched, depending on the (severity) `level`, increasing with each botched job and reset to zero after the first success.
+Basically, this is an array of possible (strictly ascending) delay `values`, in milliseconds, from which the one is fetched, depending on the (severity) `level`, increasing with each botched job and reset to zero after the first success.
 
 # Constructor
 ```js
