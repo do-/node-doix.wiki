@@ -20,7 +20,7 @@ const namingConventions = new NamingConventions (
 //  sep: '_',
 //  types: {
 //    module: {
-//      name: rq => rq.type ?? null,
+//      name: request => request.type ?? null,
 //      case: 'pascal',			
 //    },
 //    method: {
@@ -47,7 +47,7 @@ const namingConventions = new NamingConventions (
 ### Options by type
 | Name | Type | Description |
 | - | - | - |
-| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.rq` field), in snake/kebab case |
+| `name` | `Object => String` | The function returning the entity name calculated based on the object (request parameters, [`Job`](Job)'s `.request` field), in snake/kebab case |
 | `case` | `String` | The case the generated name is to be translated into |
 
 #### `case` values
@@ -68,10 +68,10 @@ For a given string `s`, returns the zero based position of the first char that i
 * nor the `sep` option.
 If all characters are valid, returns `-1`.
 
-## `getName (type, rq)`
-Generates the name of the required `type` ('`module`' or '`method`') based on the `rq` value, according to the configuration set during the constructor call.
+## `getName (type, request)`
+Generates the name of the required `type` ('`module`' or '`method`') based on the `request` value, according to the configuration set during the constructor call.
 
-`rq` should be the request parameters ([`Job`](Job)'s `.rq` field).
+`request` should be the request parameters ([`Job`](Job)'s `.request` field).
 
 If the name generated is not a string nor `null` or `maxLength` (before applying `toCamel`) is exceeded, throws an error.
 
