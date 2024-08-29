@@ -66,7 +66,7 @@ app: this,
   method: {
     level: 'info',
       message: s => s,
-      details: function () {return this.rq},
+      details: function () {return this.request},
     },		
     finish: {
       level: 'info',
@@ -76,5 +76,5 @@ app: this,
 }
 ```
 # Methods
-## `getMethod (rq)`
-Uses `namingConventions` to derive `moduleName` and `methodName` from the given `rq`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
+## `getMethod (request)`
+Uses `namingConventions` to derive `moduleName` and `methodName` from the given `request`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
