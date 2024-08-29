@@ -98,7 +98,7 @@ This asynchronous method implements a single step of the job's lifecycle:
 | Name  | When emitted | Purpose
 | ------| -- | -- |
 | `init` | Beginning of the lifecycle | Logging, adjusting the `request` content (e. g. fetching it from a stream)
-| `start` | Just before calling the `method` | Security checks
+| `start` | Just before calling the `method` | Security checks, logging
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
 | `finish` | Guaranteed to be emitted after all `end` / `error` handlers are done working | Cleaning up, logging
