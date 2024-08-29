@@ -17,21 +17,21 @@ For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it 
 
 # Methods
 ## `check ()`
-This synchronous method tries to [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) with default parameters and [immediately](https://nodejs.org/api/timers.html#setimmediatecallback-args) launch [job.outcome ()](https://github.com/do-/node-doix/wiki/Job#outcome-). When  `JobSource.OverflowError` is caught, exits silently. The return value is always `undefined`.
+This synchronous method tries to [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-request--) with default parameters and [immediately](https://nodejs.org/api/timers.html#setimmediatecallback-args) launch [job.outcome ()](https://github.com/do-/node-doix/wiki/Job#outcome-). When  `JobSource.OverflowError` is caught, exits silently. The return value is always `undefined`.
 
 ## `onJobInit (job)`
-This asynchronous method, scheduled to `init` for every [Job](Job) created, tries to fetch the `rq` object with `peek ()` and,
-* is it's `null`, breaks the execution by setting `job.rq = null`;
-* otherwise, merges its content into `job.rq` and schedules `onJobFinished ()` to the `finished` event.
+This asynchronous method, scheduled to `init` for every [Job](Job) created, tries to fetch the `request` object with `peek ()` and,
+* is it's `null`, breaks the execution by setting `job.request = null`;
+* otherwise, merges its content into `job.request` and schedules `onJobFinished ()` to the `finished` event.
 
 ## `onJobFinished ()`
 Calls `this.check ()`
 
 ## `peek (job)`
-This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be merged into `job.rq`. 
+This asynchronous method must return either `null` (meaning the queue is empty) or a non-`null` Object to be merged into `job.request`. 
 
 The same Object must be returned by `peek ()` repeatedly unless properly handled or temporarily locked: it's up to the `job` to somehow move it out of `peek ()`'s visibility.
 
-The `job` parameter is available to the `peek` method to provide it with the `job`'s context: mostly, resources, such as database connections. `peek ()` should not alter the `job`'s state. The `rq` property is updated by `onJobInit`.
+The `job` parameter is available to the `peek` method to provide it with the `job`'s context: mostly, resources, such as database connections. `peek ()` should not alter the `job`'s state. The `request` property is updated by `onJobInit`.
 
 In the base implementation, returns `null`.
