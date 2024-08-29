@@ -25,7 +25,7 @@ super (app, options)
 | `pools` | Object | `{...app.pools}` | an object of [ResourcePool](ResourcePool)s to inject proxies to necessary shared resources in each new job
 | `on` | Object | `{...app.handlers}` | a bag of event handlers
 | `logger` | `app.logger` | A [winston](https://github.com/winstonjs/winston) Logger
-| `rq` | Object | `{}` | request parameters, common to all jobs produced
+| `request` | Object | `{}` | request parameters, common to all jobs produced
 | `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
 | `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
 | `maxPending` | Number | Infinity | the maximum number of jobs pending in parallel
@@ -39,8 +39,8 @@ super (app, options)
 
 # Methods
 ## Public
-## `createJob (rq = {})`
-Returns a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with the `rq` provided (with `this.rq` prepended) and `globals`, `generators`, `pools`, `handlers` applied.
+## `createJob (request = {})`
+Returns a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with the `request` provided (with `this.request` prepended) and `globals`, `generators`, `pools`, `handlers` applied.
 
 If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowError`.
 
@@ -59,7 +59,7 @@ Adds an event handler to an internal collection.
 | `handler` | a `job => {...}` function to be set as handler
 
 ### `getJobLoggingDetails (job)`
-Returns the `[Tracker.LOGGING_DETAILS]` property for the `job`. In the base implementation, it's `{rq: job.rq, user: job.user}`
+Returns the `[Tracker.LOGGING_DETAILS]` property for the `job`. In the base implementation, it's `{request: job.request, user: job.user}`
 
 # Static members
 | Name      | Description
