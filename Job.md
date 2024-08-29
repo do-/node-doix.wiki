@@ -3,7 +3,7 @@
 (The name means _job_ as in [Queueing theory](https://en.wikipedia.org/wiki/Queueing_theory), **not** Oracle Database's ~~[periodic](https://docs.oracle.com/cd/E18283_01/server.112/e17120/scheduse002.htm#i1013041) tasks~~)
 
 This class implements the basic workflow:
-* take a request (`this.rq`, a plain object);
+* take a request (`this.request`, a plain object);
 * [determine](https://github.com/do-/node-doix/wiki/Application#getmethod-rq) `this.method` to call;
 * execute it, either obtaining `this.result` or catching `this.error`;
 * anyway, release all resources possibly used.
@@ -29,7 +29,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | `src` | the [JobSource](JobSource) this job comes from (if any)
 | `parent` | absent by default, by convention this property should be set to `this` by a job creating another job. For instance, the `clone ()` method sets it.
 | `id` | the unique identifier of this job to use in logs etc. By default, is generated with [crypto.randomUUID](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions), but this can be overridden by setting `id` in  `generators` object
-| `rq` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization.
+| `request` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization.
 | `user` | By convention, this property must represent the system's actor performing the actual `Job`: for security checks, logging etc. Missing by default.
 | `method` | the business method to be executed, with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set
 | `module` | the module containing the business method to be executed: fetched from `method [ModuleMap.MODULE]`
@@ -97,7 +97,7 @@ This asynchronous method implements a single step of the job's lifecycle:
 # Events
 | Name  | When emitted | Purpose
 | ------| -- | -- |
-| `init` | Beginning of the lifecycle | Logging, adjusting `rq` content (e. g. fetching it from a stream)
+| `init` | Beginning of the lifecycle | Logging, adjusting the `request` content (e. g. fetching it from a stream)
 | `start` | Just before calling the `method` | Security checks, resource injection
 | `end` | The `result` is obtained and set as a property | Rewriting `result`, reporting it
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
