@@ -6,4 +6,6 @@ Other than that, the job's lifecycle includes adjusting the request, performing 
 
 For instance, in `doix`, the whole data processing is [transparently logged](https://github.com/do-/node-events-to-winston): each meaningful event related to a request is communicated to [winston](https://github.com/winstonjs/winston), tagged for later analysis. Related events have related tags (e. g. messages from jobs with common source have IDs with a common prefix).
 
+The job's time to live can be limited, and both ways. First, the maximum latency can be configured for any [job source](https://github.com/do-/node-doix/wiki/JobSource), to cause errors on expiration. On the other hand, the [`Queue`](https://github.com/do-/node-doix/wiki/Queue) class lets organize a single threaded strictly sequential request processing with limited throughput.
+
 Although `doix` is designed to work with HTTP as the prime source of incoming messages, its core is mostly abstract and protocol agnostic, but there is a series of specific companion modules, e. g. [`doix-http`](https://github.com/do-/node-doix-http) featuring the [WebService](https://github.com/do-/node-doix-http/wiki/WebService) class: a factory of [jobs](https://github.com/do-/node-doix/wiki/Job) to serve HTTP requests.
