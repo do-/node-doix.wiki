@@ -27,7 +27,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | ------| -- |
 | `app` | the [Application](Application) instance this job belongs to
 | `src` | the [JobSource](JobSource) this job comes from (if any)
-| `parent` | absent by default, by convention this property should be set to `this` by a job creating another job. For instance, the `clone ()` method sets it.
+| `parent` | absent by default, by convention this property should be set to `this` by a job creating another job.
 | `id` | the unique identifier of this job to use in logs etc. By default, is generated with [crypto.randomUUID](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions), but this can be overridden by setting `id` in  `generators` object
 | `request` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization.
 | `user` | By convention, this property must represent the system's actor performing the actual `Job`: for security checks, logging etc. Missing by default.
