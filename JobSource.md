@@ -46,6 +46,9 @@ If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowErro
 
 If the numeric value of `lag` is infinite (which normally means that the [Lag](Lag) instance observed the maximum consecutive errors allowed), throws a `JobSource.LockedError`.
 
+## `onJobInit (job)`
+This asynchronous method, if implemented, is scheduled to `init` for every [Job](Job) created.
+
 ## `reset ()`
 Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instance.
 
