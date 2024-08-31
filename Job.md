@@ -34,7 +34,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | `method` | the business method to be executed, with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set
 | `module` | the module containing the business method to be executed: fetched from `method [ModuleMap.MODULE]`
 | `result` | the result returned by the business method and to be returned by `outcome ()`
-| `error` | the error thrown by the business method and to be thrown by `outcome ()`
+| `error` | the error thrown by the business method and to be thrown by `outcome ()`, with `[Job.INSTANCE]` set to the originated `job`
 | `logger` | A [winston](https://github.com/winstonjs/winston) Logger
 | `tracker` | the [Tracker](https://github.com/do-/node-events-to-winston) listening to the job's events and registering it with `logger`
 | `[Tracker.LOGGING_DETAILS]` | computed via [`src.getJobLoggingDetails`](https://github.com/do-/node-doix/wiki/JobSource#getjobloggingdetails-job)
