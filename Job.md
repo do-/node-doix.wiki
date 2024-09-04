@@ -47,10 +47,6 @@ Never to be called directly. `Job` instances must be produced only by calling th
 
 # Methods
 ## Application level
-### `fail (error)`
-
-This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
-
 ### `outcome ()`
 This asynchronous method implements the job's lifecycle:
 * calling [`app.getMethod (request)`](https://github.com/do-/node-doix/wiki/Application#getmethod-request) to determine the `method` to execute;
@@ -63,6 +59,9 @@ At each step but the last one, `outcome ()` calls `broadcast ()` with the corres
 
 Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `outcome ()` returns `undefined` instead of throwing anything.
 
+### `raise (message, payload = {})`
+This method, designed to be called from business methods, throws a `Job.CustomError` instance with the given `message` and an extra `[Job.PAYLOAD]` property. Moreover, if the `payload` is a non `null`, object all of its properties are copied into the error instance.
+
 ### `resources (clazz)`
 
 This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) method iterates over all job's resources provided by pools of a given `clazz`.
@@ -70,6 +69,10 @@ This [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referen
 ### `waitFor (promise)`
 
 This synchronous method registers the given promise to be awaited for before `outcome ()` to proceeding to the next stage. It is to be called from event handlers.
+
+### `fail (error)`
+
+This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
 
 ## Internal
 
