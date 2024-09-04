@@ -55,8 +55,9 @@ This is a wrapper around `waitFor` that postpones a Promise immediately rejectin
 This asynchronous method implements the job's lifecycle:
 * calling [`app.getMethod (request)`](https://github.com/do-/node-doix/wiki/Application#getmethod-request) to determine the `method` to execute;
 * invoking `callMethod` with the business method and then:
-  * if it throws something, set it to `error` and rethrow;
-  * set the value returned to `result` and return it otherwise.
+  * if it throws an [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error), set it to `error` and rethrow;
+  * if it throws something other, set to `error` () and rethrow a `NotAnError` value;
+  * otherwise, set the output value to `result` and return it.
 
 At each step but the last one, `outcome ()` calls `broadcast ()` with the corresponding event name to process asynchronous event handlers before proceeding to the next stage. The `next` event is just emitted, so all its handlers must be synchronous and neither of them can throw an error.
 
