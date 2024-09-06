@@ -27,7 +27,7 @@ super (app, options)
 | `logger` | `app.logger` | A [winston](https://github.com/winstonjs/winston) Logger
 | `request` | Object | `{}` | request parameters, common to all jobs produced
 | `lag`| Number or Array or [Lag](Lag)| 0 | The minimum time between the constructor call and the `finished` event
-| `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event
+| `maxLatency` | Number | Infinity | the maximum time between since the job creation to the `end` or `error` event, in milliseconds
 | `maxPending` | Number | Infinity | the maximum number of jobs pending in parallel
 
 # Properties
