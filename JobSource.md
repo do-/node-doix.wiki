@@ -39,8 +39,8 @@ super (app, options)
 
 # Methods
 ## Public
-## `createJob (request = {})`
-Returns a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with the `request` provided (with `this.request` prepended) and `globals`, `generators`, `pools`, `handlers` applied.
+## `createJob (request = {}, options = {})`
+Returns a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with the `request` provided (with `this.request` prepended), `parent` set from `options` (if any) and `globals`, `generators`, `pools`, `handlers` applied.
 
 If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowError`.
 
