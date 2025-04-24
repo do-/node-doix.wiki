@@ -10,11 +10,11 @@ Probably, at some point you'll need database connectivity: then use [doix-db](ht
 
 Unlike many similar pieces of software, `doix` is not at all Web centric. The point here is to build systems that process incoming requests (not just HTTP ones, but anything considered a request) using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, workflow: from fetching request details to cleaning things up.
 
-# How it works
+## More on the workflow
 
-Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the common workflow.
+Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which asynchronous [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the whole process.
 
-The workflow's main step is invoking a business method: one per job. All methods possibly called by a job belong to [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) of the hosting [application](https://github.com/do-/node-doix/wiki/Application). The exact method to call is determined by applying the [application](https://github.com/do-/node-doix/wiki/Application)'s [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) to the request content.
+The main step is invoking a business method: one per job. All methods possibly called by a job belong to [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) of the hosting [application](https://github.com/do-/node-doix/wiki/Application). The exact method to call is determined by applying the [application](https://github.com/do-/node-doix/wiki/Application)'s [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) to the request content.
 
 Other than that, the job's lifecycle includes adjusting the request, validating / sanitating it, reporting the result obtained or the error caught, disposing all resources possibly used. As one [Job](https://github.com/do-/node-doix/wiki/Job) class serves all kinds of requests, all these tasks are subject to per instance configuration: it's set up by each specific job [source](https://github.com/do-/node-doix/wiki/JobSource). The point here is to isolate routine work: the application developer mostly implements the pure business logic as [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) code, all the rest being provided by the framework and its global configuration.
 
