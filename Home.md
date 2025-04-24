@@ -12,7 +12,11 @@ Unlike many similar pieces of software, `doix` is not at all Web centric. The po
 
 ## More on the workflow
 
-Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which asynchronous [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the whole process.
+Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which asynchronous [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the whole process:
+* initialize job (inject resources, adjust request details);
+* select the right business method from the [application](https://github.com/do-/node-doix/wiki/Application)'s [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions);
+* execute it;
+* free the resources used and notify on the completion.
 
 The main step is invoking a business method: one per job. All methods possibly called by a job belong to [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) of the hosting [application](https://github.com/do-/node-doix/wiki/Application). The exact method to call is determined by applying the [application](https://github.com/do-/node-doix/wiki/Application)'s [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) to the request content.
 
