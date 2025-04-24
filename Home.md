@@ -2,15 +2,15 @@
 
 # tl;dr
 
-For a kick start, build a simple Web service with [doix-http](https://github.com/do-/node-doix-http/wiki).
+For a kick start, you may build a simple Web service with [doix-http](https://github.com/do-/node-doix-http/wiki).
 
 Probably, at some point you'll need database connectivity: then use [doix-db](https://github.com/do-/node-doix-db/wiki).
 
 # Description
 
-Unlike many similar pieces of software, `doix` is not at all Web centric. The point here is to build systems that process incoming requests (not just HTTP ones, but anything considered a request) using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, workflow: from fetching request details to cleaning things up.
+Unlike many similar pieces of software, `doix` is not at all Web centric. The point here is to build systems that process incoming requests (not just HTTP ones, but anything considered a request) using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, workflow.
 
-## More on the workflow
+## The workflow
 
 Each `request` is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which asynchronous [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the whole process: it
 * initializes the job (injects resources, adjusts the request details);
@@ -18,7 +18,11 @@ Each `request` is handled by a one-off object called [job](https://github.com/do
 * executes it in the context of the job;
 * frees the resources used and signals the completion.
 
+## Logging
+
 The whole data processing is [transparently logged](https://github.com/do-/node-events-to-winston): each meaningful event related to a request is communicated to [winston](https://github.com/winstonjs/winston), tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix).
+
+## Time to live
 
 The job's time to live can be limited, and both ways. First, the maximum latency can be configured for any [job source](https://github.com/do-/node-doix/wiki/JobSource), to cause errors on expiration. On the other hand, the special source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), 
  lets implement a sequential single threaded request processing with a controlled throughput.
