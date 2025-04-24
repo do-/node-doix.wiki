@@ -4,6 +4,8 @@
 
 For a kick start, build a simple Web service with [doix-http](https://github.com/do-/node-doix-http/wiki).
 
+Probably, at some point you'll need database connectivity: then use [doix-db](https://github.com/do-/node-doix-db/wiki).
+
 # Rationale
 
 Unlike many similar pieces of software, `doix` is not at all Web centric. The point is to build systems that process requests by executing business methods using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way. Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the common workflow: from fetching request details to cleaning things up.
