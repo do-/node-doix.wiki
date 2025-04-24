@@ -12,17 +12,13 @@ Unlike many similar pieces of software, `doix` is not at all Web centric. The po
 
 ## More on the workflow
 
-Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which asynchronous [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the whole process: it
+Each `request` is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which asynchronous [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the whole process: it
 * initializes the job (injects resources, adjusts the request details);
 * selects the right business method from the [application](https://github.com/do-/node-doix/wiki/Application)'s [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions);
 * executes it in the context of the job;
 * frees the resources used and signals the completion.
 
-The main step is invoking a business method: one per job. All methods possibly called by a job belong to [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) of the hosting [application](https://github.com/do-/node-doix/wiki/Application). The exact method to call is determined by applying the [application](https://github.com/do-/node-doix/wiki/Application)'s [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) to the request content.
-
-Other than that, the job's lifecycle includes adjusting the request, validating / sanitating it, reporting the result obtained or the error caught, disposing all resources possibly used. As one [Job](https://github.com/do-/node-doix/wiki/Job) class serves all kinds of requests, all these tasks are subject to per instance configuration: it's set up by each specific job [source](https://github.com/do-/node-doix/wiki/JobSource). The point here is to isolate routine work: the application developer mostly implements the pure business logic as [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) code, all the rest being provided by the framework and its global configuration.
-
-For instance, in `doix`, the whole data processing is [transparently logged](https://github.com/do-/node-events-to-winston): each meaningful event related to a request is communicated to [winston](https://github.com/winstonjs/winston), tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix).
+The whole data processing is [transparently logged](https://github.com/do-/node-events-to-winston): each meaningful event related to a request is communicated to [winston](https://github.com/winstonjs/winston), tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix).
 
 The job's time to live can be limited, and both ways. First, the maximum latency can be configured for any [job source](https://github.com/do-/node-doix/wiki/JobSource), to cause errors on expiration. On the other hand, the special source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), 
  lets implement a sequential single threaded request processing with a controlled throughput.
