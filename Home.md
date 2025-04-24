@@ -6,11 +6,13 @@ For a kick start, build a simple Web service with [doix-http](https://github.com
 
 Probably, at some point you'll need database connectivity: then use [doix-db](https://github.com/do-/node-doix-db/wiki).
 
-# Rationale
+# Description
 
-Unlike many similar pieces of software, `doix` is not at all Web centric. The point is to build systems that process incoming requests by executing business methods using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way. 
+Unlike many similar pieces of software, `doix` is not at all Web centric. The point is to build systems that process incoming requests by executing business methods using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, workflow: from fetching request details to cleaning things up.
 
-Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the common workflow: from fetching request details to cleaning things up.
+# How it works
+
+Each request is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job) which [`job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) method implements the common workflow.
 
 The workflow's main step is invoking a business method: one per job. All methods possibly called by a job belong to [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) of the hosting [application](https://github.com/do-/node-doix/wiki/Application). The exact method to call is determined by applying the [application](https://github.com/do-/node-doix/wiki/Application)'s [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) to the request content.
 
