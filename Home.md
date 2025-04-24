@@ -24,11 +24,8 @@ The whole data processing is [transparently logged](https://github.com/do-/node-
 
 ## Throttling
 
-The number of jobs executed simultaneously can be limited at the level of [JobSource](https://github.com/do-/node-doix/wiki/JobSource) (e. g. a [WebService](https://github.com/do-/node-doix-http/wiki/WebService)).
+The number of jobs executed in parallel can be limited at the level of [JobSource](https://github.com/do-/node-doix/wiki/JobSource) (e. g. a [WebService](https://github.com/do-/node-doix-http/wiki/WebService)).
 
-The job's time to live can also be limited, and both ways. First, the maximum latency can be configured for any [JobSource](https://github.com/do-/node-doix/wiki/JobSource), to cause errors on expiration. On the other hand, the special source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), 
- lets implement a sequential single threaded request processing with a controlled throughput.
+The other option here is to limit the job's time to live, causing an error on expiration.
 
-Although `doix` is designed to work with HTTP as the prime source of incoming messages, its core is mostly abstract and protocol agnostic, but there is a series of specific companion modules, e. g. [`doix-http`](https://github.com/do-/node-doix-http) featuring the [WebService](https://github.com/do-/node-doix-http/wiki/WebService) class: a source of [jobs](https://github.com/do-/node-doix/wiki/Job) bound to an HTTP listener.
-
-Similarly, the base library contains no example of the aforementioned [resource pools](https://github.com/do-/node-doix/wiki/ResourcePool). They are basically supposed to be wrappers around database drivers, so, to avoid adding unnecessary dependencies, such pieces of code are maintained separately: for example, [`doix-db-postgresql`](https://github.com/do-/node-doix-db-postgresql).
+Moreover, the special source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), implements a sequential single threaded request processing with a controlled throughput.
