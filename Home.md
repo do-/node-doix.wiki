@@ -2,7 +2,7 @@
 
 # tl;dr
 
-For a kick start, you may build a simple Web service with [doix-http](https://github.com/do-/node-doix-http/wiki).
+For a kick start, you may play with a tiny Web service based on [doix-http](https://github.com/do-/node-doix-http/wiki).
 
 Probably, at some point you'll need database connectivity: then use [doix-db](https://github.com/do-/node-doix-db/wiki).
 
