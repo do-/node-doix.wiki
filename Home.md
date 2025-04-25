@@ -18,7 +18,7 @@ Unlike many frameworks, it is not at all Web centric. It's intended for processi
 # The workflow
 
 Each `request` is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job), specifically, which a single asynchronous call [`await job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) which:
-* performs some initialization (adjusts the request details, sets up default values etc.);
+* performs initialization (adjusts the request details, sets up default values etc.);
 * selects the right business method from the [application](https://github.com/do-/node-doix/wiki/Application)'s [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions);
 * executes it in the context of the job available as `this` variable;
 * frees the resources used and reports on the completion.
