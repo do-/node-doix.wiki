@@ -12,7 +12,7 @@ Probably, at some point you'll need database connectivity: then use [doix-db](ht
 
 Unlike many similar pieces of software, is is not at all Web centric. The point here is to process all kinds of incoming requests (not just HTTP* ones, but any object considered a "request") using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, lifecycle.
 
-## The workflow
+# The workflow
 
 Each `request` is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job), specifically, which a single asynchronous call [`await job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) which:
 * initializes the job (injects resources, adjusts the request details);
@@ -20,11 +20,11 @@ Each `request` is handled by a one-off object called [job](https://github.com/do
 * executes it with the job available as `this` variable;
 * frees the resources used and reports on the completion.
 
-## Logging
+# Logging
 
 The whole data processing is [transparently logged](https://github.com/do-/node-events-to-winston): each meaningful event related to a `request` is communicated to [winston](https://github.com/winstonjs/winston), tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix).
 
-## Throttling
+# Throttling
 
 The number of jobs executed in parallel can be limited at the level of [JobSource](https://github.com/do-/node-doix/wiki/JobSource) (e. g. a [WebService](https://github.com/do-/node-doix-http/wiki/WebService)).
 
