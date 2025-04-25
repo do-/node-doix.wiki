@@ -16,7 +16,7 @@ Each `request` is handled by a one-off object called [job](https://github.com/do
 * initializes the job (injects resources, adjusts the request details);
 * selects the right business method from the [application](https://github.com/do-/node-doix/wiki/Application)'s [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions);
 * executes it with the job available as `this` variable;
-* frees the resources used and signals the completion.
+* frees the resources used and reports on the completion.
 
 ## Logging
 
