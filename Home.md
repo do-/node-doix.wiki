@@ -1,4 +1,4 @@
-`doix` is (yet another) node.js middleware framework.
+`doix` is a middleware framework using [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) for routing.
 
 # tl;dr
 
@@ -8,7 +8,7 @@ Probably, at some point you'll need database connectivity: then use [doix-db](ht
 
 # Description
 
-`doix` is a general purpose request handler using [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) based routing. 
+`doix` is a general purpose request handler.
 
 Unlike many similar pieces of software, is is not at all Web centric. The point here is to process all kinds of incoming requests (not just HTTP* ones, but any object considered a "request") using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, [lifecycle](#the-workflow).
 
