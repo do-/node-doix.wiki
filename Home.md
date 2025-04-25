@@ -10,7 +10,7 @@ Probably, at some point you'll need database connectivity: then use [doix-db](ht
 
 `doix` is a general purpose request handler. 
 
-Unlike many similar pieces of software, is is not at all Web centric. The point here is to process all kinds of incoming requests (not just HTTP* ones, but any object considered a "request") using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, lifecycle.
+Unlike many similar pieces of software, is is not at all Web centric. The point here is to process all kinds of incoming requests (not just HTTP* ones, but any object considered a "request") using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, in a manageable and observable way, using a fixed, though very configurable, [lifecycle](#the-workflow).
 
 # The workflow
 
