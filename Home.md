@@ -12,7 +12,7 @@ In essence, `doix` is a general purpose request handler.
 
 Unlike many frameworks, it is not at all Web centric. It's intended for processing all kinds of incoming requests: HTTP* for sure, but also AMQP ones, the likes and, overall, any object considered a "request":
 * using [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) resources, 
-* in a manageable and observable way, 
+* in a transparently manageable and inherently observable way, 
 * with a fixed simple, clean, but totally configurable [lifecycle](#the-workflow).
 
 # The workflow
