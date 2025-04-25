@@ -24,9 +24,7 @@ Each `request` is handled by a one-off object called [job](https://github.com/do
 * frees the resources used and reports on the completion.
 
 # Extension points
-The core [Job](https://github.com/do-/node-doix/wiki/Job) class is meant to never be extended, though there are several ways to customize data processing.
-
-To implement regular business logic, one should use the are aforementioned [application](https://github.com/do-/node-doix/wiki/Application)'s [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap).
+The core [Job](https://github.com/do-/node-doix/wiki/Job) class is meant to never be extended, but each step of its lifecycle is customizable via [events](https://github.com/do-/node-doix/wiki/Job#events).
 
 # Logging
 
