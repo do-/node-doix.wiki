@@ -27,7 +27,7 @@ Each `request` is handled by a one-off object called [job](https://github.com/do
 
 In a viable project, you never name a procedure creating a shipping order, say, "f00B4r_BAZZ". It's always "ShippingOrder.create" or "create_shipping_order" or like. Every incoming request invoking such a procedure will probably carry some "create" mark, be it an HTTP verb, SOAP action header, payload fragment etc. And you never want your team mates to name "add" or "make" exactly the same action for the next entity. You need meaningful and consistent rules, just to save time by avoiding the mess.
 
-With such a discipline, the explicit request-to-procedure routing used in several frameworks looks redundant and even a bit error prone. On the other hand, using naming conventions as a part of application logic enforces the adopted coding rules automatically.
+With such a discipline, the explicit request-to-procedure routing used in several frameworks looks redundant and even a bit error prone. On the other hand, using naming conventions as a part of application logic not only makes your code cleaner, but enforces the adopted rules automatically. Two birds, one stone.
 
 # Extension points
 The core [Job](https://github.com/do-/node-doix/wiki/Job) class is meant to never be extended, but each step of its lifecycle is customizable via [events](https://github.com/do-/node-doix/wiki/Job#events).
