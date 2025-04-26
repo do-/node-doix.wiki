@@ -32,7 +32,7 @@ With such a discipline, the explicit request-to-procedure routing used in severa
 ## Extension Points
 The core [Job](https://github.com/do-/node-doix/wiki/Job) class implementing the simple and straightforward lifecycle is meant to never be extended. But it's completely [event](https://github.com/do-/node-doix/wiki/Job#events) driven, hence, deeply customizable at several levels.
 
-That customization is achieved by developing factory classes extending [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource). Every job comes from some source that performs complex initialization, including setting all necessary event handlers. For instance, the base [`WebService`](https://github.com/do-/node-doix-http/wiki/WebService) (like any protocol adapter in `doix`) is a direct [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) descendant. It tells each job created how to fetch request parameters and what to do with the future response or the error.
+That customization is achieved by developing factory classes extending [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource). Every job comes from some source that performs complex initialization, including setting all necessary event handlers. For instance, the base [`WebService`](https://github.com/do-/node-doix-http/wiki/WebService) (like any protocol adapter in `doix`) is a direct [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) descendant that tells each newly created job how to fetch request parameters and what to do with the future response / error.
 
 # Logging
 
