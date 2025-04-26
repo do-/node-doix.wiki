@@ -30,9 +30,11 @@ In a viable project, you never name a procedure creating a shipping order, say, 
 With such a discipline, the explicit request-to-procedure routing used in several frameworks looks redundant and even a bit error prone. On the other hand, using naming conventions as a part of application logic not only makes your code cleaner, but enforces the adopted rules automatically. Two birds, one stone.
 
 ## Extension Points
-The core [Job](https://github.com/do-/node-doix/wiki/Job) class implementing the simple and straightforward lifecycle is meant to never be extended. But it's completely [event](https://github.com/do-/node-doix/wiki/Job#events) driven, hence, deeply customizable at several levels.
+The core [`Job`](https://github.com/do-/node-doix/wiki/Job) class implementing the simple and straightforward lifecycle is meant to never be extended. But it's completely [event](https://github.com/do-/node-doix/wiki/Job#events) driven, hence, deeply customizable at several levels.
 
 That customization is achieved by developing factory classes extending [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource). Every job comes from some source that performs complex initialization, including setting all necessary event handlers. For instance, the base [`WebService`](https://github.com/do-/node-doix-http/wiki/WebService) (like any protocol adapter in `doix`) is a direct [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) descendant that tells each newly created job how to fetch request parameters and what to do with the future response / error.
+
+Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) is infinitely subclassable to implement not only transport level details, but business logic too. Custom security checks are typical example here.
 
 # Logging
 
