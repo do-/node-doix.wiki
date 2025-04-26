@@ -40,11 +40,12 @@ Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https:/
 
 # Logging
 
-In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de facto_ standard for logging platform so nearly every object in `doix`  have a corresponding property named `.logger`. For instance, in any business method, the developer may add a line
+In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de facto_ standard for logging platform so nearly every object in `doix`  have a corresponding property named `.logger`. For instance, in business methods, developers are free to add lines like
 
 ```js
 this.logger.log ({level, message})
 ```
+Whether it will be actually written and where exactly, depends on the [JobSource](https://github.com/do-/node-doix/wiki/JobSource), by default inheriting `.logger` from the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
 The whole data processing is [transparently logged](https://github.com/do-/node-events-to-winston): each meaningful event related to a `request` is communicated to [winston](https://github.com/winstonjs/winston), tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix).
 
