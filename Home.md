@@ -25,7 +25,7 @@ Each `request` is handled by a one-off object called [job](https://github.com/do
 
 ## Why Naming Conventions
 
-In a viable project, you name a procedure creating a shipping order not `f00b4r` but `ShippingOrder.create` or `create_shipping_order` or another meaningful and consistent way. And you never want your team mates to randomly call the same action `add`, `create` and `make`.
+In a viable project, you name a procedure creating a shipping order not `f00b4r` but `ShippingOrder.create` or `create_shipping_order` or another meaningful and consistent way. Any incoming request invoking such a procedure will carry some "create" mark, be it an HTTP verb, SOAP action header, payload fragment etc. And you never want your team mates to randomly call the same action `add`, `create` and `make`.
 
 # Extension points
 The core [Job](https://github.com/do-/node-doix/wiki/Job) class is meant to never be extended, but each step of its lifecycle is customizable via [events](https://github.com/do-/node-doix/wiki/Job#events).
