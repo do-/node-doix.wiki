@@ -33,6 +33,7 @@ super (app, options)
 # Properties
 | Name      | Type | Description
 | --------- | -- | -- |
+| `pending` | Set | created jobs still in progress
 | `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
 | [`[Tracker.LOGGING_ID]`](https://github.com/do-/node-events-to-winston) | String | computed as `name`
 
