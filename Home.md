@@ -34,7 +34,9 @@ The core [`Job`](https://github.com/do-/node-doix/wiki/Job) class implementing t
 
 That customization is achieved by developing factory classes extending [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource). Every job comes from some source that performs complex initialization, including setting all necessary event handlers. For instance, the base [`WebService`](https://github.com/do-/node-doix-http/wiki/WebService) (like any protocol adapter in `doix`) is a direct [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) descendant that tells each newly created job how to fetch request parameters and what to do with the future response / error.
 
-Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) is infinitely subclassable to implement not only transport level details, but business logic too. Custom security checks are typical example here.
+Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) is infinitely subclassable to implement not only transport level details, but business logic too. Custom security checks are typical example here. To massively impact the request processing, the [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) developer has two options:
+* to add [event](https://github.com/do-/node-doix/wiki/JobSource#events) handlers (which is flexible, but may cause some problems with the execution order);
+* to override [onJob*** methods](https://github.com/do-/node-doix/wiki/JobSource#onjobinit-job) (were the order is guaranteed).
 
 # Logging
 
