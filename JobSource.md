@@ -83,5 +83,5 @@ Returns the `[Tracker.LOGGING_DETAILS]` property for the `job`. In the base impl
 | `job-end` | When a job emits `end` | The job
 | `job-error` | When a job emits `error` | The job
 | `job-finish` | When a job emits `finish` | The job
-| `job-finished` | When a job emits `finished` | The job
+| `job-next` | When a job emits `next` | The job
 | `reset` | When `reset ()` is called | 
