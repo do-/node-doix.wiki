@@ -29,7 +29,7 @@ In a viable project, you never name a procedure creating a shipping order, say, 
 
 With such a discipline, the explicit request-to-procedure routing used in several frameworks looks redundant and even a bit error prone. On the other hand, using naming conventions as a part of application logic not only makes your code cleaner, but enforces the adopted rules automatically. Two birds, one stone.
 
-# Extension points
+## Extension points
 The core [Job](https://github.com/do-/node-doix/wiki/Job) class implementing the simple and straightforward lifecycle is meant to never be extended. But it's completely [event](https://github.com/do-/node-doix/wiki/Job#events) driven, hence, deeply customizable at several levels.
 
 # Logging
