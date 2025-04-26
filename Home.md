@@ -15,13 +15,17 @@ Unlike many frameworks, it is not at all Web centric. It's intended for processi
 * in a transparently manageable and inherently observable way, 
 * with a fixed simple, clean, but totally configurable [lifecycle](#the-workflow).
 
-# The workflow
+# The Workflow
 
 Each `request` is handled by a one-off object called [job](https://github.com/do-/node-doix/wiki/Job), specifically, which a single asynchronous call [`await job.outcome ()`](https://github.com/do-/node-doix/wiki/Job#outcome-) which:
 * performs initialization (adjusts the request details, sets up default values etc.);
 * selects the right business method from the [application](https://github.com/do-/node-doix/wiki/Application)'s [modules](https://github.com/do-/node-require-sliced/wiki/ModuleMap) according to its [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions);
 * executes it in the context of the job available as `this` variable;
 * frees the resources used and reports on the completion.
+
+## Why Naming Conventions
+
+In a viable project, you name a procedure creating a shipping order not `f00b4r` but `ShippingOrder.create` or `create_shipping_order` or you choose some other, but always meaningful name. And you never want your team mates to call the same action `add`, `create` and `make` randomly.
 
 # Extension points
 The core [Job](https://github.com/do-/node-doix/wiki/Job) class is meant to never be extended, but each step of its lifecycle is customizable via [events](https://github.com/do-/node-doix/wiki/Job#events).
