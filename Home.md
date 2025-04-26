@@ -47,7 +47,7 @@ this.logger.log ({level, message})
 ```
 Whether it will be actually written and where exactly, depends on the [JobSource](https://github.com/do-/node-doix/wiki/JobSource), by default inheriting `.logger` from the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
-But it's worth noting that, in most cases, no explicit logging is needed at all. The whole data processing is [tracked automatically](https://github.com/do-/node-events-to-winston): each meaningful event related to a `request` is reported, tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix). Finish events carry the time elapsed since the matching start, as a part of their payload.
+But it's worth noting that, in most cases, no explicit logging is needed at all. The whole data processing is [tracked automatically](https://github.com/do-/node-events-to-winston): each meaningful event related to a `request` is reported, tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix). Finish events produce info objects with the calculated time elapsed since the matching start.
 
 # Throttling
 
