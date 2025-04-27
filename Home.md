@@ -80,7 +80,7 @@ To this end, the grand project is split into multiple tiny `npm` modules. As of 
 * the [relational DB interface](https://github.com/do-/node-doix-db) with backends for 
   * [PostgreSQL](https://github.com/do-/node-doix-db-postgresql), 
   * [ClickHouse](https://github.com/do-/node-doix-db-clickhouse);
-* [HTTP](https://github.com/do-/node-doix-http) binding with authentication plugins using
+* [HTTP](https://github.com/do-/node-doix-http) binding with cookie based authentication plugins using
   * [JWT](https://github.com/do-/node-doix-http-cookie-jwt), 
   * [Redis](https://github.com/do-/node-doix-http-cookie-redis);
 * adapters for Web UI frameworks:
