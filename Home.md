@@ -38,6 +38,11 @@ Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https:/
 * to add [event](https://github.com/do-/node-doix/wiki/JobSource#events) handlers (which is flexible, but may cause some problems with the execution order);
 * to override [onJob*** methods](https://github.com/do-/node-doix/wiki/JobSource#onjobinit-job) (were the order is guaranteed).
 
+# Dependency injection
+
+`doix` relies heavily on the [DI](https://en.wikipedia.org/wiki/Dependency_injection) concept. Application module's developers operate on [`Job`](https://github.com/do-/node-doix/wiki/Job) instances available as `this`, with multiple properties injected during initialization: the hosting application as `this.app`, the parameters to process as `this.request`, the current actor as `this.user` and so on.
+
+
 # Logging
 
 In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de facto_ standard for logging platform so nearly every object in `doix`  have a corresponding property named `.logger`. For instance, in business methods, developers are free to add lines like
