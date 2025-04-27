@@ -76,13 +76,12 @@ Moreover, the special job source class, [`Queue`](https://github.com/do-/node-do
 One of the `doix`'s development goals is to avoid redundant dependencies. In `./node_modules`, your application should have nothing but the necessary minimum.
 
 To this end, the grand project is split into multiple tiny `npm` modules. As of this writing, the family consists of:
-
-* the [relational DB interface](https://github.com/do-/node-doix-db/wiki) with backends for 
-  * [PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki), 
-  * [ClickHouse](https://github.com/do-/node-doix-db-clickhouse/wiki);
 * the [Web services boilerplate](https://github.com/do-/node-doix-http/wiki) with cookie based authentication plugins using
   * [JWT](https://github.com/do-/node-doix-http-cookie-jwt/wiki), 
   * [Redis](https://github.com/do-/node-doix-http-cookie-redis/wiki);
+* the [relational DB interface](https://github.com/do-/node-doix-db/wiki) with backends for 
+  * [PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki), 
+  * [ClickHouse](https://github.com/do-/node-doix-db-clickhouse/wiki);
 * adapters for Web UI frameworks:
   * [DevExtreme](https://github.com/do-/node-doix-devextreme/wiki), 
   * [w2ui](https://github.com/do-/node-doix-w2ui/wiki).
