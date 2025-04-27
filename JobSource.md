@@ -1,4 +1,4 @@
-`JobSource` is an ancestor to factories producing [Job](`Job`)s bound to a given [Application](`Application`) and all having some common nature, for instance:
+`JobSource` is an ancestor to factories producing [`Job`](Job)s bound to a given [`Application`](Application) and all having some common nature, for instance:
 * [Queue](Queue)
 * [WebService](https://github.com/do-/node-doix-http/wiki/WebService)
 * [DbServicePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbServicePg)
