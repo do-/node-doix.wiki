@@ -40,7 +40,7 @@ Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https:/
 
 # Dependency injection
 
-`doix` relies heavily on the [DI](https://en.wikipedia.org/wiki/Dependency_injection) concept. Application module's developers operate on [`Job`](https://github.com/do-/node-doix/wiki/Job) instances available as `this`, with multiple properties injected during initialization: the hosting application as `this.app`, the parameters to process as `this.request`, the current actor as `this.user` and so on.
+`doix` relies heavily on the [DI](https://en.wikipedia.org/wiki/Dependency_injection) concept. Application module's developers operate on [`Job`](https://github.com/do-/node-doix/wiki/Job) instances available as `this`, with multiple properties injected during initialization: the hosting application as `this.app`, the parameters to process as `this.request`, the current actor as `this.user` and so on. The point is to have all necessary variables in hand and to avoid massive duplication of API method calls.
 
 
 # Logging
