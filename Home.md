@@ -85,6 +85,6 @@ To this end, the grand project is split into multiple tiny `npm` modules. As of 
   * [Redis](https://github.com/do-/node-doix-http-cookie-redis/wiki);
 * adapters for Web UI frameworks:
   * [DevExtreme](https://github.com/do-/node-doix-devextreme/wiki), 
-  * [w2ui](https://github.com/do-/node-doix-w2ui/wiki) Web UI libraries.
+  * [w2ui](https://github.com/do-/node-doix-w2ui/wiki).
 
 To avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies). So should do your application.
