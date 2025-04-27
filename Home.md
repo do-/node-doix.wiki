@@ -57,6 +57,6 @@ First of all, every [`JobSource`](https://github.com/do-/node-doix/wiki/JobSourc
 
 To avoid resource overflows at early stages, the `.pending` size is made easily limitable with the [`maxPending`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=event%2C%20in%20milliseconds-,maxPending,-Number) option.
 
-Another option, [`maxLatency`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=the%20finished%20event-,maxLatency,-Number), is a simple measure against operation hang-ups.
+Another option, [`maxLatency`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=the%20finished%20event-,maxLatency,-Number), is a simple measure against operation hang-ups. Finer tuning at per job level is available by calling [setMaxLatency ()](https://github.com/do-/node-doix/wiki/Job#setmaxlatency-ms) prior to executing the business method.
 
 Moreover, the special source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), implements a sequential single threaded request processing with a controlled throughput.
