@@ -51,7 +51,7 @@ But it's worth noting that, in most cases, no explicit logging is needed at all.
 
 # Bandwidth management
 
-Although fairly minimalistic, `doix` offers some tools for not just calling right methods for incoming requests, but to control their frequency and execution time.
+Although quite minimalistic, `doix` provides some tools for not only calling the right methods for incoming requests, but also for controlling their frequency and execution time.
 
 The number of jobs executed in parallel can be limited at the level of [JobSource](https://github.com/do-/node-doix/wiki/JobSource) (e. g. a [WebService](https://github.com/do-/node-doix-http/wiki/WebService)).
 
