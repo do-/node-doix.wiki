@@ -75,4 +75,4 @@ Moreover, the special job source class, [`Queue`](https://github.com/do-/node-do
 
 One of the `doix`'s development goals is to avoid redundant dependencies. In `./node_modules`, your application should have nothing but the necessary minimum.
 
-To this end, the grand project is split into multiple tiny `npm` modules. And to avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies).
+To this end, the grand project is split into multiple tiny `npm` modules. And to avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies). So should do your application.
