@@ -48,7 +48,7 @@ And, for sure, what is implicitly acquired, is guaranteed to be released the sam
 
 # Logging
 
-In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de facto_ standard for logging platform so nearly every object in `doix`  have a corresponding property named `.logger`. For instance, in business methods, developers are free to add lines like
+In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de facto_ standard logging platform. So `doix` uses it as such. Nearly every core object in `doix` have a corresponding property named `.logger`. For instance, it's one of the injected job's properties, so, in business methods, developers are free to add lines like
 
 ```js
 this.logger.log ({level, message})
