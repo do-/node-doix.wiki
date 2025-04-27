@@ -57,7 +57,7 @@ Whether it will be actually written and where exactly, depends on the [`JobSourc
 
 But it's worth noting that, in most cases, no explicit logging is needed at all. The whole data processing is [tracked automatically](https://github.com/do-/node-events-to-winston): each meaningful event related to a `request` is reported, tagged for later analysis. Related events have related tags, e. g. messages from jobs coming from the same source have IDs with a common prefix and messages from one job's resources have IDs prefixed by this job's ID.
 
-For finish events, the time elapsed since the matching start is calculated and stored into the `winston`'s _info object_.
+For each `'finish'` event, the time elapsed since the matching `'start'` is calculated and stored into the `winston`'s _info object_. So, with proper configuration, application logs contain hierarchical profiling data.
 
 # Bandwidth management
 
