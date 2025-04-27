@@ -70,3 +70,7 @@ To avoid resource overflows at early stages, the `.pending` size is made easily 
 Another [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource)'s option, [`maxLatency`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=the%20finished%20event-,maxLatency,-Number), is a simple measure against operation hang-ups. Finer tuning at per job level is available by calling [`setMaxLatency ()`](https://github.com/do-/node-doix/wiki/Job#setmaxlatency-ms) prior to executing the business method.
 
 Moreover, the special job source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), offers a flow control solution that guarantees the required time lag between sequential operations.
+
+# Modular Design
+
+One of the `doix`'s development goals is to minimize the application's number of dependencies. To this end, the project is split into multiple tiny npm modules. To avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies).
