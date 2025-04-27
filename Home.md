@@ -55,7 +55,7 @@ Although quite minimalistic, `doix` provides some tools for not only calling the
 
 First of all, every [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) exposes its set of `.pending` jobs letting count, list them and do whatever else developers need (e. g. forcibly close network connections).
 
-To avoid resource overflows at early stages, the `.pending` size is made easily limitable with the [`maxPending`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=event%2C%20in%20milliseconds-,maxPending,-Number) option.
+To avoid resource overflows at early stages, the `.pending` size is made easily limitable via the [`maxPending`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=event%2C%20in%20milliseconds-,maxPending,-Number) option.
 
 Another [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource)'s option, [`maxLatency`](https://github.com/do-/node-doix/wiki/JobSource#:~:text=the%20finished%20event-,maxLatency,-Number), is a simple measure against operation hang-ups. Finer tuning at per job level is available by calling [`setMaxLatency ()`](https://github.com/do-/node-doix/wiki/Job#setmaxlatency-ms) prior to executing the business method.
 
