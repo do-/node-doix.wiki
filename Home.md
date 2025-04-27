@@ -44,7 +44,7 @@ Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https:/
 
 Pooled resources, such as database connections, are too set preemptively, so you never need to acquire them explicitly. That could cause a performance issue, but injected values are in fact lazy proxy objects, so underlying resources are actually taken from pools only on demand.
 
-And, for sure, what is implicitly acquired, is guaranteed to be released the same way: `doix` takes care of the proper cleanup to prevent resource leakage.
+And, for sure, what is implicitly acquired, is released the same way. `doix` takes care of the proper cleanup to prevent resource leakage.
 
 # Logging
 
