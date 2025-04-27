@@ -42,7 +42,7 @@ Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https:/
 
 `doix` relies heavily on the [DI](https://en.wikipedia.org/wiki/Dependency_injection) concept. Application module's developers operate on [`Job`](https://github.com/do-/node-doix/wiki/Job) instances available as `this`, with multiple properties injected during initialization: `this.app` for the hosting application, `this.request` for the parameters to process, `this.user` for the current actor and so on. The point is to implement business logic having all necessary variables in hand without any extra code.
 
-Pooled resources, such as database connections, are too set preemptively, so you never need to explicitly acquire them. That could cause a performance issue, but injected values are in fact lazy proxy objects, so underlying resources are actually taken from pools only on demand.
+Pooled resources, such as database connections, are too set preemptively, so you never need to acquire them explicitly. That could cause a performance issue, but injected values are in fact lazy proxy objects, so underlying resources are actually taken from pools only on demand.
 
 And, for sure, what is implicitly acquired, is guaranteed to be released the same way: `doix` takes care of the proper cleanup to prevent resource leakage.
 
