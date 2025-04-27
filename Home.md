@@ -73,4 +73,6 @@ Moreover, the special job source class, [`Queue`](https://github.com/do-/node-do
 
 # Modular Design
 
-One of the `doix`'s development goals is to minimize the application's number of dependencies. To this end, the project is split into multiple tiny npm modules. To avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies).
+One of the `doix`'s development goals is to minimize the number of external dependencies. 
+
+To this end, the project is split into multiple tiny npm modules. And to avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies).
