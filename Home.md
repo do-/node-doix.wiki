@@ -44,6 +44,8 @@ Unlike [`Job`](https://github.com/do-/node-doix/wiki/Job), [`JobSource`](https:/
 
 Pooled resources, such as database connections, are too set preemptively, so you never need to explicitly acquire them. That could cause a performance issue, but injected values are in fact lazy proxy objects, so underlying resources are actually taken from pools only on demand.
 
+And, for sure, what is implicitly acquired, is guaranteed to be released the same way: `doix` takes care of the proper cleanup to prevent resource leakage.
+
 # Logging
 
 In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de facto_ standard for logging platform so nearly every object in `doix`  have a corresponding property named `.logger`. For instance, in business methods, developers are free to add lines like
