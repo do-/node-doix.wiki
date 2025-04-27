@@ -45,7 +45,7 @@ In node.js, [winston](https://github.com/winstonjs/winston) seems to be the _de 
 ```js
 this.logger.log ({level, message})
 ```
-Whether it will be actually written and where exactly, depends on the [JobSource](https://github.com/do-/node-doix/wiki/JobSource), by default inheriting `.logger` from the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
+Whether it will be actually written and where exactly, depends on the [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource), by default inheriting `.logger` from the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
 But it's worth noting that, in most cases, no explicit logging is needed at all. The whole data processing is [tracked automatically](https://github.com/do-/node-events-to-winston): each meaningful event related to a `request` is reported, tagged for later analysis. Related events have related tags (e. g. messages from jobs coming from the same source have IDs with a common prefix). Finish events produce info objects with the calculated time elapsed since the matching start.
 
@@ -54,6 +54,8 @@ But it's worth noting that, in most cases, no explicit logging is needed at all.
 Although quite minimalistic, `doix` provides some tools for not only calling the right methods for incoming requests, but also for controlling their frequency and execution time.
 
 The number of jobs executed in parallel can be limited at the level of [JobSource](https://github.com/do-/node-doix/wiki/JobSource) (e. g. a [WebService](https://github.com/do-/node-doix-http/wiki/WebService)).
+
+First of all, every [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) exposes its set of `.pending` jobs letting not only count and list them, but to operate interactively (e. g. forcibly close a database connection).
 
 The other option here is to limit the job's time to live, causing an error on expiration.
 
