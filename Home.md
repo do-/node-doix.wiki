@@ -11,7 +11,7 @@ Probably, at some point you'll need database connectivity: then use [doix-db](ht
 In essence, `doix` is a general purpose request handler.
 
 Unlike many frameworks, it is not at all Web centric. It's intended for processing all kinds of incoming requests: HTTP* for sure, but also AMQP ones, the likes and, overall, any object considered a "request":
-* using injected resources, including [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) ones, 
+* using [injected](#dependency-injection) resources, including [pooled](https://github.com/do-/node-doix/wiki/ResourcePool) ones, 
 * in an [observable](#logging) and [manageable](#bandwidth-management) way, 
 * with a fixed simple, clean, but totally [configurable](#extension-points) [lifecycle](#the-workflow).
 
