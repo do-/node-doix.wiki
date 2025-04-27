@@ -53,11 +53,10 @@ But it's worth noting that, in most cases, no explicit logging is needed at all.
 
 Although quite minimalistic, `doix` provides some tools for not only calling the right methods for incoming requests, but also for controlling their frequency and execution time.
 
-First of all, every [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) exposes its set of `.pending` jobs letting not only count and list them, but to operate interactively (e. g. forcibly close a database connection).
+First of all, every [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource) exposes its set of `.pending` jobs letting count, list them and do whatever else developers need (e. g. forcibly close network connections).
 
-To avoid resource overflows at early stages, the `.pending` size is made easily limitable (with the `maxPending` option).
+To avoid resource overflows at early stages, the `.pending` size is made easily limitable with the `maxPending` option.
 
-
-The other option here is to limit the job's time to live, causing an error on expiration.
+Another option, `maxLatency`, is a simple measure against operation hang-ups.
 
 Moreover, the special source class, [`Queue`](https://github.com/do-/node-doix/wiki/Queue), implements a sequential single threaded request processing with a controlled throughput.
