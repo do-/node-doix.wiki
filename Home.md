@@ -75,4 +75,16 @@ Moreover, the special job source class, [`Queue`](https://github.com/do-/node-do
 
 One of the `doix`'s development goals is to avoid redundant dependencies. In `./node_modules`, your application should have nothing but the necessary minimum.
 
-To this end, the grand project is split into multiple tiny `npm` modules. And to avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies). So should do your application.
+To this end, the grand project is split into multiple tiny `npm` modules. As of this writing, the family consists of:
+
+* the [relational DB interface](https://github.com/do-/node-doix-db) with backends for 
+  * [PostgreSQL](https://github.com/do-/node-doix-db-postgresql), 
+  * [ClickHouse](https://github.com/do-/node-doix-db-clickhouse);
+* [HTTP](https://github.com/do-/node-doix-http) binding with authentication plugins using
+  * [JWT](https://github.com/do-/node-doix-http-cookie-jwt), 
+  * [Redis](https://github.com/do-/node-doix-http-cookie-redis);
+* adapters for Web UI frameworks:
+  * [DevExtreme](https://github.com/do-/node-doix-devextreme), 
+  * [w2ui](https://github.com/do-/node-doix-w2ui) Web UI libraries.
+
+To avoid version collisions, they rely one on another as [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies). So should do your application.
