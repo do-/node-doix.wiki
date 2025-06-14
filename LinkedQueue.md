@@ -1,1 +1,5 @@
 `LinkedQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant implementing an in memory [Linked list](https://en.wikipedia.org/wiki/Linked_list) based queue.
+
+# Methods
+## `add (request)`
+This synchronous method adds the `request` the the queue and calls [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) which leads to the [Job](https://github.com/do-/node-doix/wiki/Job) creation as soon as the `capacity` allows it.
