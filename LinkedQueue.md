@@ -1,0 +1,1 @@
+`LinkedQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant implementing an in memory [Linked list](https://en.wikipedia.org/wiki/Linked_list) based queue.
