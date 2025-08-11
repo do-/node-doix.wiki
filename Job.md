@@ -40,7 +40,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | `[Tracker.LOGGING_DETAILS]` | computed via [`src.getJobLoggingDetails`](https://github.com/do-/node-doix/wiki/JobSource#getjobloggingdetails-job)
 | `[Tracker.LOGGING_ID]` | computed as `id`
 | `[Tracker.LOGGING_PARENT]` | computed as `src`
-| `[Tracker.LOGGING_EVENT]` | set from `app.globals` entry, adjusted with `src.globals`. See also [Application's default globals](https://github.com/do-/node-doix/wiki/Application#default-globals)
+| `[Tracker.LOGGING_EVENTS]` | set from `app.globals` entry, adjusted with `src.globals`. See also [Application's default globals](https://github.com/do-/node-doix/wiki/Application#default-globals)
 
 # Constructor
 Never to be called directly. `Job` instances must be produced only by calling the factory method [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-request--).
