@@ -5,6 +5,11 @@
 | ---- | -- | -- | -- |
 | `maxSize` | Number | Infinity | the maximum number of requests queued in memory
 
+### Properties
+| Name | Type | Description
+| ---- | -- | -- 
+| `size` | Number | the actual queue size, read only
+
 # Methods
 ## `add (request)`
 This synchronous method adds the `request` to the queue and calls [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) which leads to the [Job](https://github.com/do-/node-doix/wiki/Job) creation as soon as the `capacity` allows it.
