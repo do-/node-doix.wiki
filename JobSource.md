@@ -31,11 +31,11 @@ super (app, options)
 | `maxPending` | Number | Infinity | the maximum number of jobs pending in parallel
 
 # Properties
-| Name      | Type | Description
-| --------- | -- | -- |
+| Name      | Type | Description | Notes
+| --------- | -- | -- | -- |
 | `pending` | Set | created jobs still in progress
 | `capacity` | Number | computed as `maxPending - pending.size`: the number of jobs allowed to be created at once
-| `tracker` | [Tracker](https://github.com/do-/node-events-to-winston) | listening to the job's events and registering it with `logger`
+| `tracker` | [Tracker](https://github.com/do-/node-events-to-winston) | listening to the job's events and registering it with `logger` | In the base class, without `[Tracker.LOGGING_EVENTS]` defined, does nothing
 | [`[Tracker.LOGGING_ID]`](https://github.com/do-/node-events-to-winston) | String | computed as `name`
 
 
