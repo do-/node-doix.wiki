@@ -6,9 +6,9 @@
 | `maxSize` | Number | Infinity | the maximum number of requests queued in memory
 
 ### Properties
-| Name | Type | Description
+| Name | Type | Description | Note
 | ---- | -- | -- 
-| `size` | Number | the actual queue size, read only
+| `size` | Number | the actual queue size | Read only
 
 # Methods
 ## `add (request)`
