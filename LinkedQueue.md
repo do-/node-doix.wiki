@@ -7,7 +7,7 @@
 
 ### Properties
 | Name | Type | Description | Note
-| ---- | -- | -- 
+| ---- | -- | -- | -- 
 | `size` | Number | the actual queue size | Read only
 
 # Methods
