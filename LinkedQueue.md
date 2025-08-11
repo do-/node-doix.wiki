@@ -9,8 +9,8 @@
 | Name | Type | Description | Note
 | ---- | -- | -- | -- 
 | `size` | Number | the actual queue size | Read only
-| `[Tracker.LOGGING_DETAILS]` | | log payload | `{size, maxSize}`
-| `[Tracker.LOGGING_EVENTS]` | | logging `'+'` and `'-'` events
+| `[Tracker.LOGGING_DETAILS]` | Object | log payload | `{size, maxSize}`
+| `[Tracker.LOGGING_EVENTS]` | Object | logging `'+'` and `'-'` events
 
 
 # Methods
