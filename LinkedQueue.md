@@ -9,7 +9,7 @@
 | Name | Type | Description | Note
 | ---- | -- | -- | -- 
 | `size` | Number | the actual queue size | Read only
-| `[Tracker.LOGGING_DETAILS]` | Object | log payload | `{size, maxSize}`
+| `[Tracker.LOGGING_DETAILS]` | Object | log payload | `{size, maxSize, request}`
 | `[Tracker.LOGGING_EVENTS]` | Object | logging `'+'` and `'-'` events
 
 
@@ -18,7 +18,7 @@
 This synchronous method adds the `request` to the queue and calls [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) which leads to the [Job](https://github.com/do-/node-doix/wiki/Job) creation as soon as the `capacity` allows it.
 
 # Events
-| Name  | When emitted 
-| ------| -- | 
-| `+` | After the `size` is incremented | 
-| `-` | After the `size` is decremented |
+| Name | Payload | When emitted 
+| ------ | -- | -- | 
+| `+` | `request` | After the `size` is incremented | 
+| `-` | | After the `size` is decremented |
