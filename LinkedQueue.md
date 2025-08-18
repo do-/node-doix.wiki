@@ -20,5 +20,5 @@ This synchronous method adds the `request` to the queue and calls [check ()](htt
 # Events
 | Name | Payload | When emitted 
 | ------ | -- | -- | 
-| `+` | `request` | After the `size` is incremented | 
-| `-` | | After the `size` is decremented |
+| `+` | the `request` being added | After the `size` is incremented | 
+| `-` | the `request` to be fetched next | After the `size` is decremented |
