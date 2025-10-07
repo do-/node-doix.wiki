@@ -8,7 +8,7 @@ As a result, the business method called by the `Job` can operate on resources se
 
 # Constructor
 
-...is absent here. This is a totally abstract class.
+This is an abstract class. The constructor sets `logger` from the incoming bag of options, if present.
 
 # Properties
 
@@ -17,8 +17,9 @@ As a result, the business method called by the `Job` can operate on resources se
 | `app` | the [Application](Application) instance this resource belongs to
 | `name` | the name with which this resource is registered in `app.pools`
 | `wrapper` | This property must be set by each descendant constructor to the wrapper [Class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) which instances are injected into `Job`s by this pool. Such class must implement the asynchronous method `release ()`.
-| `logger` | [winston](https://github.com/winstonjs/winston) Logger
+| `logger` | [winston](https://github.com/winstonjs/winston) Logger, copied from `app` unless set in the constructor.
 | `shared` | a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of properties to be copied in each resource from `this` pool. For function valued properties, this works like using mixins. `['logger']` by default.
+| `tracker` | the [`events-to-winston` Tracker](https://github.com/do-/node-events-to-winston) instance observing this object.
 
 # Methods
 ## Application level
