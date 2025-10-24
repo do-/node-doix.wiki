@@ -14,6 +14,7 @@ For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it 
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
 | `cron` | String | `undefined` | A [`cron`](https://en.wikipedia.org/wiki/Cron) like pattern, argument to create a [croner](https://www.npmjs.com/package/croner) instance
+| `interval` | Number | `undefined` | The [setInterval()](https://nodejs.org/docs/latest/api/timers.html#setintervalcallback-delay-args) argument
 | `isStopped` | Boolean | `false` | Set to `true` by `stop ()`
 
 # Methods
