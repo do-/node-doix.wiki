@@ -35,3 +35,10 @@ The same Object must be returned by `peek ()` repeatedly unless properly handled
 The `job` parameter is available to the `peek` method to provide it with the `job`'s context: mostly, resources, such as database connections. `peek ()` should not alter the `job`'s state. The `request` property is updated by `onJobInit`.
 
 In the base implementation, returns `null`.
+
+## `stop ()`
+
+This synchronous method:
+* stops the `cron` instance (if present);
+* removes this queue from the parent Application's `jobSources`;
+* sets `isStopped` to `true`
