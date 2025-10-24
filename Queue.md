@@ -10,9 +10,9 @@ Two (mutually exclusive) options are provided for calling `check ()` periodicall
 
 Alternatively, some other means must be used to decide when to invoke `check ()`: for instance, notifications on appending content to the queue. 
 
-`croner` related timers are cleaned up on the [Application](https://github.com/do-/node-doix/wiki/Application)'s `'finish'` event.
-
 For a `Queue`, `maxPending` is `1` by default and it is recommended to leave it so in general: otherwise, one need some additional locking to prevent [Job](Job) duplication. Unlike the generic [JobSource](JobSource)'s `createJob`, `Queue`'s `check` never throws `JobSource.OverflowError`: while existing job(s) are in progress, subsequent `check ()` calls are just no-ops. In case of `JobSource.LockedError`, it will be rethrown though.
+
+The `stop ()` method performs the necessary cleanup: cancels all kinds of timers preventing the queue from making new requests and unregisters it from the hosting application. It's called  [Application](https://github.com/do-/node-doix/wiki/Application)'s `'finish'` event.
 
 # Options
 [JobSource's options](https://github.com/do-/node-doix/wiki/JobSource#options)
