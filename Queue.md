@@ -41,4 +41,4 @@ In the base implementation, returns `null`.
 This synchronous method:
 * stops the `cron` instance (if present);
 * removes this queue from the parent Application's `jobSources`;
-* sets `isStopped` to `true`
+* sets `isStopped` to `true`.
