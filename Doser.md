@@ -2,4 +2,6 @@
 
 Those batches (portions, packs) can be limited:
 * by size (with the `maxSize` option);
-* by time (`interval`).
+* by creation time (`interval`).
+
+In general, each new batch contain data received during last `interval` ms, but no more than `maxSize` pieces.
