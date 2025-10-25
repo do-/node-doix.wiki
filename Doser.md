@@ -8,4 +8,4 @@ In general, each new batch contain data received during last `interval` ms, but 
 
 `Doser` is presumed to supply batches to a [LinkedQueue](https://github.com/do-/node-doix/wiki/LinkedQueue) instance: the `.pipe ()` method is provided to facilitate this.
 
-But, in general, `Doser` is completely unaware of its output destination. Being an [EventEmitter](https://nodejs.org/docs/latest/api/events.html), it just publishes `{data:[...]}` objects as payload for `'data'` events.
+But, in general, `Doser` is completely unaware of its output destination(s). Being an [EventEmitter](https://nodejs.org/docs/latest/api/events.html), it just publishes `{data:[...]}` objects as payload for `'data'` events.
