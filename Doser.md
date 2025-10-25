@@ -31,6 +31,6 @@ myDoser.pipe (new LinkedQueue (app, {
 
 app.myDoser.push ({id: 1})
 
-//
+// {type: 'batch', action: 'process', data: [...{id: 1}, ...]} will be processed
 
 ```
