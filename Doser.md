@@ -1,1 +1,1 @@
-`Doser` is a 
+`Doser` is an intermediary helper object designed for assembling series of incoming objects into arrays for following batch processing.
