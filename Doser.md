@@ -10,14 +10,27 @@ In general, each new batch contain data received during last `interval` ms, but 
 
 But, in general, `Doser` is completely unaware of its output destination(s). Being an [EventEmitter](https://nodejs.org/docs/latest/api/events.html), it just publishes `{data:[...]}` objects as payload for `'data'` events.
 
-# Constructor
+# Usage
 
 ```js
-const {Doser} = require ('doix')
+// App Init:
+const {Doser, LinkedQueue} = require ('doix')
 
-const myDoser = new Doser (myApplication, {
+app.myDoser = new Doser (app, {
     name: 'myDoser',
 //  maxSize:  ... ,
 //  interval: ... // ms
 })
+
+myDoser.pipe (new LinkedQueue (app, {
+  name: 'q',
+  request: {type: 'batch', action: 'process'},
+}))
+
+// Some Request Handler:
+
+app.myDoser.push ({id: 1})
+
+//
+
 ```
