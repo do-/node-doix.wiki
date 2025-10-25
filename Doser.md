@@ -16,6 +16,8 @@ But, in general, `Doser` is completely unaware of its output destination(s). Bei
 const {Doser} = require ('doix')
 
 const myDoser = new Doser (myApplication, {
+    name: 'myDoser',
+//  maxSize:  ... ,
+//  interval: ... // ms
 })
-
 ```
