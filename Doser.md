@@ -6,7 +6,7 @@ Those batches (portions, packs) can be limited:
 
 In general, each new batch contain no more than `maxSize` data items, all of them not older than `interval` ms. However, the total number of items received during that `interval` may be much larger than `maxSize`, leading to multiple batches created. `Doser` doesn't try to limit the rate here. To control the bandwidth, it is presumed to feed batches to a [LinkedQueue](https://github.com/do-/node-doix/wiki/LinkedQueue) instance: the `.pipe ()` method is provided to facilitate this.
 
-Though, in general, `Doser` is completely unaware of its output destination(s). Being an [EventEmitter](https://nodejs.org/docs/latest/api/events.html), it just publishes `{data:[...]}` objects as payload for `'data'` events, so you can pass it for further processing with, say, IPC or whatever. In this case, it's up to developer to care about proper error handling and assuring performance.
+Though, in general, `Doser` is completely unaware of its output destination(s). Being an [EventEmitter](https://nodejs.org/docs/latest/api/events.html), it just publishes `{data:[...]}` objects as payload for `'data'` events, so you can pass it for further processing with, say, IPC or whatever. In this case, it's up to API users to care about proper error handling and assuring performance.
 
 # Usage
 
