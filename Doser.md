@@ -62,3 +62,5 @@ new Doser (app, options)
 | Name      | Type | Description | Notes
 | --------- | -- | -- | -- |
 | `app` | [Application](Application) | the parent application
+| `maxSize` | Number | copy of the `maxSize` option
+| `size` | Number | number of items accumulated so far
