@@ -83,3 +83,12 @@ It's automatically called:
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
 
 And, if this makes it `maxSize` long, calls `flush ()`.
+
+## `stop ()`
+This synchronous method 
+* stops the internal timer (if any);
+* makes the `Doser` instance unusable (next calls to `push ()` throw errors);
+* performs the ultimate `flush ()` call;
+* emits the `'finish'` event.
+
+Automatically called on `app`'s `'finish'`.
