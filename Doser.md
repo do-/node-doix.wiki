@@ -77,7 +77,7 @@ Otherwise,
 
 It's automatically called:
 * by `push ()`, when `maxSize` is reached;
-* every `interval` ms, if scheduled.
+* by the internal timer every `interval` ms, if configured.
 
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
