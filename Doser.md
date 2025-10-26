@@ -64,3 +64,9 @@ new Doser (app, options)
 | `app` | [Application](Application) | parent application
 | `maxSize` | Number | copy of the maxSize option
 | `size` | Number | number of items accumulated so far
+
+# Methods
+## `push (request)`
+This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
+
+If it makes it `maxSize` long, `flush ()` is called.
