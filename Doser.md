@@ -69,11 +69,15 @@ new Doser (app, options)
 ## `flush ()`
 This synchronous method publishes the content accumulated so far.
 
-If called when the buffer is empty, does nothing.
+If called when the buffer is empty, exits immediately without doing anything.
 
-Otherwise, 
+Otherwise,
 * emits a `'data'` event with `{data:[...]}`payload;
 * recreates the internal buffer.
+
+It's automatically called:
+* by `push ()`, when `maxSize` is reached;
+* every `interval` ms, if scheduled.
 
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
