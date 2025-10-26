@@ -67,7 +67,8 @@ new Doser (app, options)
 
 # Methods
 ## `flush ()`
-This synchronous method recreates the internal buffer and emits the `'data'` event with its old content.
+This synchronous method publishes the current content accumulated so far as the `'data'` event payload, and recreates the internal buffer.
+
 
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
