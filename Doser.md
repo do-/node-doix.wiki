@@ -6,7 +6,7 @@ Those batches (portions, packs) can be limited:
 
 plus, explicit calls to `.flush ()` let you implement any additional slicing modes. Normally, both options are set, so each batch published contains at least one but no more than `maxSize` data items, all of them not older than `interval` ms. 
 
-However, the number of items received during this `interval` may exceed `maxSize`, leading to multiple batches created, `Doser` doesn't limit this rate. To control the bandwidth, it is presumed to feed batches to a [LinkedQueue](https://github.com/do-/node-doix/wiki/LinkedQueue) instance: the `.pipe ()` method is provided to facilitate this.
+However, the number of items received during this `interval` may exceed `maxSize`, leading to multiple batches created, `Doser` doesn't limit this rate. To control the bandwidth, it is presumed to feed batches to a [`LinkedQueue`](https://github.com/do-/node-doix/wiki/LinkedQueue) instance: the `.pipe ()` method is provided to facilitate this.
 
 Though, in general, `Doser` is completely unaware of its output destination(s). Being an [EventEmitter](https://nodejs.org/docs/latest/api/events.html), it just publishes `{data:[...]}` objects as payload for `'data'` events, so you can pass it for further processing with, say, IPC or whatever. In this case, it's up to API users to care about proper error routing and to avoid hanging event handlers.
 
@@ -78,6 +78,9 @@ Otherwise,
 It's automatically called:
 * by `push ()`, when `maxSize` is reached;
 * by the internal timer every `interval` ms, if configured.
+
+## `pipe (linkedQueue)`
+This synchronous method subscribes `linkedQueue` to this instance's `'data'` event the way that each batch published by the `Doser` become the [`LinkedQueue`](https://github.com/do-/node-doix/wiki/LinkedQueue)'s incoming request.
 
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
