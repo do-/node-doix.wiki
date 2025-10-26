@@ -28,7 +28,8 @@ myDoser.pipe (new LinkedQueue (app, {
 // Some Request Handler:
 
 app.myDoser.push ({id: 1})
+app.myDoser.push ({id: 2})
 
-// {type: 'batch', action: 'process', data: [...{id: 1}, ...]} will be processed
+// {type: 'batch', action: 'process', data: [...{id: 1}, {id: 2}, ...]} will be processed
 
 ```
