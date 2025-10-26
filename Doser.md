@@ -60,7 +60,7 @@ new Doser (app, options)
 
 # Properties
 | Name      | Type | Description 
-| --------- | -- | -- | -- |
+| --------- | -- | -- | 
 | `app` | [Application](Application) 
 | `maxSize` | Number 
 | `size` | Number 
