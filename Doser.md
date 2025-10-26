@@ -80,7 +80,7 @@ It's automatically called:
 * by the internal timer every `interval` ms, if configured.
 
 ## `pipe (linkedQueue)`
-This synchronous method subscribes `linkedQueue` to this instance's `'data'` event the way that each batch published by the `Doser` become the [`LinkedQueue`](https://github.com/do-/node-doix/wiki/LinkedQueue)'s incoming request.
+This synchronous method subscribes `linkedQueue` to this instance's `'data'` event the way that each batch published by the `Doser` is mapped into a corresponding [`LinkedQueue`](https://github.com/do-/node-doix/wiki/LinkedQueue)'s `{data: [...], ...}` incoming request.
 
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
