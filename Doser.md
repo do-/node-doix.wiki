@@ -72,4 +72,4 @@ new Doser (app, options)
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
 
-If this makes it `maxSize` long, `flush ()` is called.
+And, if this makes it `maxSize` long, calls `flush ()`.
