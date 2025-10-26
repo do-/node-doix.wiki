@@ -57,3 +57,8 @@ new Doser (app, options)
 | `name` | String | | The symbolic name of the instance, seen in logs
 | `interval` | Number | | The interval, ms, for automatic `flush ()`
 | `maxSize` | Number | `Infinity` | The maximum batch size, before automatic `flush ()`
+
+# Properties
+| Name      | Type | Description | Notes
+| --------- | -- | -- | -- |
+| `app` | [Application](Application) | the parent application
