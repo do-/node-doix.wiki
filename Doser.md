@@ -54,4 +54,5 @@ new Doser (app, options)
 ### Options
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
-| `name` | String | | The unique name 
+| `name` | String | | The symbolic name of the instance, seen in logs
+| `interval` | Number | | The interval, ms, for automatic `flush ()`
