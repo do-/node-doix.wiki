@@ -30,6 +30,10 @@ myDoser.pipe (new LinkedQueue (app, {
 app.myDoser.push ({id: 1})
 app.myDoser.push ({id: 2})
 
-// {type: 'batch', action: 'process', data: [{id: 1}, {id: 2}, ...]} will be processed
+app.myDoser.flush () // not needed with `maxSize` and/or `interval` set
 
+// {type: 'batch', action: 'process', data: [{id: 1}, {id: 2}]} will be processed
+
+// App Stop:
+app.myDoser.stop ()
 ```
