@@ -39,3 +39,19 @@ app.myDoser.flush () // not needed with `maxSize` and/or `interval` set
 // App Stop:
 app.myDoser.stop ()
 ```
+
+# Constructor
+This class is considered abstract parent, so the constructor should be only called through `super`:
+```js
+new Doser (app, options)
+```
+## Parameters
+| Name      | Description
+| --------- | -- |
+| `app`     | an [Application](Application) instance.
+| `options` | a bag of options (see below)
+
+### Options
+| Name | Type | Default | Description
+| ---- | -- | -- | -- |
+| `name` | String | | The unique name 
