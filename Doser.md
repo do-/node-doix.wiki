@@ -66,6 +66,9 @@ new Doser (app, options)
 | `size` | Number | number of items accumulated so far
 
 # Methods
+## `flush ()`
+
+
 ## `push (request)`
 This synchronous method [push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)es the `request` into the buffer.
 
