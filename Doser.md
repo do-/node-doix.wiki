@@ -59,8 +59,8 @@ new Doser (app, options)
 | `maxSize` | Number | `Infinity` | The maximum batch size, before automatic `flush ()`
 
 # Properties
-| Name      | Type | Description | Notes
+| Name      | Type | Description 
 | --------- | -- | -- | -- |
-| `app` | [Application](Application) | parent application
-| `maxSize` | Number | copy of the `maxSize` option
-| `size` | Number | number of items accumulated so far
+| `app` | [Application](Application) 
+| `maxSize` | Number 
+| `size` | Number 
