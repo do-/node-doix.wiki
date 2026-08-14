@@ -11,4 +11,4 @@ This synchronous method is called by `peek ()` for each `dirent.name` supplied b
 
 If `test (name)` returns `true` (wich is the default) or any other [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value, `{...this.requesst, id: name}` request is invoked.
 
-Otherwise, the file is skipped.
+Otherwise (including cases where errors are thrown from `test (name)`), the file is skipped and the scanning goes on.
