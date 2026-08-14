@@ -1,5 +1,7 @@
 `FileDirectoryQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant.
 
+For storage means, it uses a directory of underlying file system.
+
 # Options
 | Name | Type | Description
 | ---- | -- | -- |
