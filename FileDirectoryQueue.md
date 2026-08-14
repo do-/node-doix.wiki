@@ -7,4 +7,4 @@
 
 # Methods
 ## `test (name)`
-This synchronous method is called by `peek ()` for each `dirent.name` (local, but with extension included) supplied by [`fs.Dir`](https://nodejs.org/docs/latest/api/fs.html#class-fsdir).
+This synchronous method is called by `peek ()` for each `dirent.name` supplied by [`fs.Dir`](https://nodejs.org/docs/latest/api/fs.html#class-fsdir).
