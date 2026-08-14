@@ -1,1 +1,1 @@
-`FileDirectoryQueue`
+`FileDirectoryQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant.
