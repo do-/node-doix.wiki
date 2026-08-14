@@ -1,4 +1,8 @@
-`FileDirectoryQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant which uses a directory of underlying file system for storage means.
+`FileDirectoryQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant which uses a single directory of the file system for storage means.
+
+The directory is considered flat, no nested catalogs are ever used.
+
+Each file appearing in the directory (filtered with the `test (name)` method)
 
 # Options
 | Name | Type | Description
