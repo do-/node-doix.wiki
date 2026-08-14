@@ -8,3 +8,7 @@
 # Methods
 ## `test (name)`
 This synchronous method is called by `peek ()` for each `dirent.name` supplied by [`fs.Dir`](https://nodejs.org/docs/latest/api/fs.html#class-fsdir).
+
+If `test (name)` returns `true` (wich is the default), `{...this.requesst, id: name}` request is invoked.
+
+Otherwise, the file is skipped.
