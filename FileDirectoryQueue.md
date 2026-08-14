@@ -8,6 +8,8 @@ Each file found in the directory is to create a [Job](Job) where the `request.id
 
 The sequence of requests is determined by [`fs.Dir`](https://nodejs.org/docs/latest/api/fs.html#class-fsdir). Normally, file names come in alphabetical order.
 
+It's presumed that each job launched from this queue must remove the original file somewhere out of the directory. Otherwise, copied requests will come in an infinite loop. Again, it's to the application developer's responsibility to implement adequate error handling.
+
 # Options
 | Name | Type | Description
 | ---- | -- | -- |
