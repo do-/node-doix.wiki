@@ -4,7 +4,7 @@ The directory is considered flat, no nested catalogs are ever used.
 
 Each file found in the directory is to create a [Job](Job) where the `request.id` parameter is set to the local file name. To limit the scope, `test ()` method can be implemented in a subclass.
 
-`FileDirectoryQueue` doesn't subscribes to any file system related events, it's up do the subclasses developers to invoke `check ()` in right moments. Files created and then deleted between to sequential `check ()` invocations, will stay unnoticed.
+`FileDirectoryQueue` doesn't subscribes to any file system notifications, it's up do the subclasses developers to invoke `check ()` in right moments. Files created and then deleted between to sequential `check ()` invocations, will stay unnoticed.
 
 # Options
 | Name | Type | Description
