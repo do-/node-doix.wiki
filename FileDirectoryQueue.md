@@ -2,7 +2,7 @@
 
 The directory is considered flat, no nested catalogs are ever used.
 
-Each file appearing in the directory (filtered with the `test (name)` method)
+Each file found in the directory (filtered with the `test (name)` method) is to generate a request where the `id` parameter is set to the local file name.
 
 # Options
 | Name | Type | Description
