@@ -6,5 +6,5 @@
 | `dirname` | String | The underlying directory's absolute path
 
 # Methods
-## `test (fileName)`
-This synchronous method is called by `peek ()` for each `fileName` (local, but with extension included)
+## `test (name)`
+This synchronous method is called by `peek ()` for each `dirent.name` (local, but with extension included) supplied by [`fs.Dir`|https://nodejs.org/docs/latest/api/fs.html#class-fsdir].
