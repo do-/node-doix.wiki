@@ -2,7 +2,9 @@
 
 The directory is considered flat, no nested catalogs are ever used.
 
-Each file found in the directory (filtered with the `test (name)` method) is to generate a request where the `id` parameter is set to the local file name.
+Each file found in the directory (filtered with the `test (name)` method) is to create a [Job](Job) where the `request.id` parameter is set to the local file name.
+
+`FileDirectoryQueue` isn't subscribed to any file system related events, it's up do the subclasses developers to invoke `check ()` in right moments.
 
 # Options
 | Name | Type | Description
