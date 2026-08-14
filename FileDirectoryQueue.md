@@ -6,6 +6,8 @@ Each file found in the directory is to create a [Job](Job) where the `request.id
 
 `FileDirectoryQueue` doesn't subscribes to any file system notifications, it's up do the subclasses developers to invoke `check ()` in right moments. Files created and then deleted between to sequential `check ()` invocations, will stay unnoticed.
 
+The sequence of requests is determined by [`fs.Dir`](https://nodejs.org/docs/latest/api/fs.html#class-fsdir). Normally, file names come in alphabetical order.
+
 # Options
 | Name | Type | Description
 | ---- | -- | -- |
