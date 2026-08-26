@@ -76,6 +76,12 @@ app: this,
     }
 }
 ```
+
+## Properties
+| Name | Default value
+| ------------- | ------------- 
+| `defaultJobSource` | The first `JobSource` created with the reference to this application instance
+
 # Methods
 ## `getMethod (request)`
 Uses `namingConventions` to derive `moduleName` and `methodName` from the given `request`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
