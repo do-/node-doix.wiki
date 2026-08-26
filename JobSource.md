@@ -19,6 +19,7 @@ super (app, options)
 ### Options
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
+| `jobClass` | constructor function | `app.jobClass` | [`Job`](Job) subclass which instances are produced by this source
 | `name` | String | | The unique name with which this JobSource is registered in the hosting [Application](https://github.com/do-/node-doix/wiki/Application)
 | `globals` | Object | `{...app.globals, src: this, logger: this.logger}` | an object of properties to be injected in each new job as is. For function valued properies, this works like using mixins.
 | `generators` | Object | `{...app.generators}` | an object of functions to calculate properties (called without any parameters) injected in each new job
