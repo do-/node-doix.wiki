@@ -59,6 +59,9 @@ At each step but the last one, `outcome ()` calls `broadcast ()` with the corres
 
 Each event handler defined as a (not arrow) `function` sees the `Job` instance as `this` and can modify its content. The execution order is fixed, so for each event subsequent handlers see the job state modified by previous ones. In particular, if the business method throws something, the `error` property may be rewritten by `error` handlers and if finally it gets `undefined`, `outcome ()` returns `undefined` instead of throwing anything.
 
+### `run ()`
+This synchronous method launches `this.outcome ()` and exits immediately. Whenever and however the underlying Promise ends, the application will not crash because both resolving and rejecting callbacks are no-ops.
+
 ### `raise (message, payload = {})`
 This method, designed to be called from business methods, throws a `Job.CustomError` instance with the given `message` and an extra `[Job.PAYLOAD]` property. Moreover, if the `payload` is a non `null`, object all of its properties are copied into the error instance.
 
