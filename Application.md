@@ -58,6 +58,7 @@ The only parameter here is a bag of options (see below).
 | `modules` |  | a [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap) options object.
 | `namingConventions` | `new NamingConventions ()` | a [NamingConventions](NamingConventions) descendant instance
 | `logger` | | A [winston](https://github.com/winstonjs/winston) Logger
+| `jobClass` | `Job` | Default `jobClass` value for all [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource)s in this application
 
 ### Default `globals`
 ```js
