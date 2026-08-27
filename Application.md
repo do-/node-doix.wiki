@@ -81,6 +81,7 @@ app: this,
 | Name | Default value
 | ------------- | ------------- 
 | `defaultJobSource` | The first `JobSource` created with the reference to this application instance
+| `jobSources` | The Map of all `JobSource`s registered with tis Application, indexed by `name`
 
 # Methods
 
