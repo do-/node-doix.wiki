@@ -62,6 +62,12 @@ Each event handler defined as a (not arrow) `function` sees the `Job` instance a
 ### `run ()`
 This synchronous method launches `this.outcome ()` and exits immediately. Whenever and however the underlying Promise ends, the application will not crash because both resolving and rejecting callbacks are no-ops. All kinds of results are processed with event handlers. At very least, any error thrown is logged.
 
+### `exec (request = {}, options = {})`
+This asynchronous method creates a child [`Job`](https://github.com/do-/node-doix/wiki/Job) instance (referring to `this` Job as `.parent`), awaits its [outcome](https://github.com/do-/node-doix/wiki/Job#outcome-) and returns the value obtained or rethrows the error occured.
+
+### `spawn (request = {}, options = {})`
+This asynchronous method creates a child [`Job`](https://github.com/do-/node-doix/wiki/Job) instance (referring to `this` Job as `.parent`), makes it `.run ()` and exits immediately.
+
 ### `raise (message, payload = {})`
 This method, designed to be called from business methods, throws a `Job.CustomError` instance with the given `message` and an extra `[Job.PAYLOAD]` property. Moreover, if the `payload` is a non `null`, object all of its properties are copied into the error instance.
 
