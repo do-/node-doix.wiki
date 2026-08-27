@@ -83,5 +83,16 @@ app: this,
 | `defaultJobSource` | The first `JobSource` created with the reference to this application instance
 
 # Methods
-## `getMethod (request)`
+
+## Public
+
+### `exec (request = {}, options = {})`
+This asynchronous method creates a [`Job`](https://github.com/do-/node-doix/wiki/Job) instance, awaits its [outcome](https://github.com/do-/node-doix/wiki/Job#outcome-) and returns the value obtained or rethrows the error occured. Shortcut to [`defaultJobSource.exec`](https://github.com/do-/node-doix/wiki/JobSource#exec-request---options--).
+
+### `spawn (request = {}, options = {})`
+This synchronous method creates a [`Job`](https://github.com/do-/node-doix/wiki/Job) instance, launches its workflow and exits immediately. Shortcut to [`defaultJobSource.spawn`](https://github.com/do-/node-doix/wiki/JobSource#spawn-request---options--).
+
+## Internal
+
+### `getMethod (request)`
 Uses `namingConventions` to derive `moduleName` and `methodName` from the given `request`, then calls [modules.getMethod (moduleName, methodName)](https://github.com/do-/node-require-sliced/wiki/ModuleMap#getmethod-modulename-methodname)
