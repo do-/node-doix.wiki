@@ -10,8 +10,6 @@ This class implements the basic workflow:
 
 Every step is transparently [tracked](https://github.com/do-/node-events-to-winston) down. The execution time can be limited.
 
-`Job` is presumed to never be inherited from. Its instances are configured by parent [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s.
-
 # Properties
 ## Private
 | Name  | Description
