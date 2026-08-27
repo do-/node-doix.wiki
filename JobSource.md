@@ -49,6 +49,12 @@ If `maxPending` is exhausted by `pending.size`, throws a `JobSource.OverflowErro
 
 If the numeric value of `lag` is infinite (which normally means that the [Lag](Lag) instance observed the maximum consecutive errors allowed), throws a `JobSource.LockedError`.
 
+## `exec (request = {}, options = {})`
+This asynchronous method invokes `createJob (request, options)`, awaits the result's [outcome](https://github.com/do-/node-doix/wiki/Job#outcome-) and returns it.
+
+## `spawn (request = {}, options = {})`
+This synchronous method invokes `createJob (request, options)` and exits immediately having let the job [run](https://github.com/do-/node-doix/wiki/Job#run-).
+
 ## `onJobInit (job)`
 This asynchronous method is executed prior to `init` for every [Job](Job) created.
 
