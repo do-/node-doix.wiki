@@ -9,7 +9,7 @@
 ### Properties
 | Name | Type | Description | Note
 | ---- | -- | -- | -- 
-| `doser` | [`Doser`](https://github.com/do-/node-doix/wiki/Doser) |  | 
+| `doser` | [`Doser`](https://github.com/do-/node-doix/wiki/Doser) | Preliminary buffer | Created and `.pipe()`d if the `doser` option is provieded
 | `size` | Number | the actual queue size | Read only
 | `[Tracker.LOGGING_DETAILS]` | Object | log payload | `{size, maxSize, request}`
 | `[Tracker.LOGGING_EVENTS]` | Object | logging `'+'` and `'-'` events
