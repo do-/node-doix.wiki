@@ -1,5 +1,7 @@
 `LinkedQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant implementing an in memory [Linked list](https://en.wikipedia.org/wiki/Linked_list) based queue.
 
+Can be extended with a [`Doser`](https://github.com/do-/node-doix/wiki/Doser) instance for incoming items batching.
+
 ### Options
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
