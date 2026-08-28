@@ -3,11 +3,13 @@
 ### Options
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
-| `maxSize` | Number | Infinity | the maximum number of requests queued in memory
+| `doser` | `Object` | `undefined` | bag of options for [`Doser`](https://github.com/do-/node-doix/wiki/Doser)
+| `maxSize` | `Number` | `Infinity` | the maximum number of requests queued in memory
 
 ### Properties
 | Name | Type | Description | Note
 | ---- | -- | -- | -- 
+| `doser` | [`Doser`](https://github.com/do-/node-doix/wiki/Doser) |  | 
 | `size` | Number | the actual queue size | Read only
 | `[Tracker.LOGGING_DETAILS]` | Object | log payload | `{size, maxSize, request}`
 | `[Tracker.LOGGING_EVENTS]` | Object | logging `'+'` and `'-'` events
