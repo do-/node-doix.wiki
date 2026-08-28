@@ -118,4 +118,5 @@ This asynchronous method implements a single step of the job's lifecycle:
 | `error` | The `error` is caught and set as a property  | Rewriting `error`, reporting it
 | `finish` | Guaranteed to be emitted after all `end` / `error` handlers are done working | Cleaning up, logging
 | `next` | After asynchronous `finish` handlers, but not earlier than `Symbol('minLatency')` ms from job creation| Scheduling chained jobs. Only synchronous functions allowed
-
+| `info` | Never | Custom logging
+| `warning` | Never | Custom logging at the `'warn'` level
