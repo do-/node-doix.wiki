@@ -21,7 +21,6 @@ The `stop ()` method performs the necessary cleanup: cancels all kinds of timers
 | ---- | -- | -- | -- |
 | `cron` | String | `undefined` | A [`cron`](https://en.wikipedia.org/wiki/Cron) like pattern, argument to create a [croner](https://www.npmjs.com/package/croner) instance
 | `interval` | Number | `undefined` | The [setInterval()](https://nodejs.org/docs/latest/api/timers.html#setintervalcallback-delay-args) argument
-| `isStopped` | Boolean | `false` | Set to `true` by `stop ()`
 
 # Methods
 ## `check ()`
