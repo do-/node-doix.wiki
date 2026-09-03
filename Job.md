@@ -86,6 +86,10 @@ This is a wrapper around `waitFor` that postpones a Promise immediately rejectin
 
 This asynchronous method waits for all other jobs of the same application to be finished. It's designed to implement graceful shutdown procedures: first, one need to close all JobSources, then `await ensureLastJob ()` and finally, disconnect all resource pools.
 
+### `terminate ()`
+
+This asynchronous method waits for the `'finish'` event and prevent `'next'` from being emitted. Should be called during the shutdown process. Used by `ensureLastJob ()` internally.
+
 ## Internal
 
 ### `callMethod (func)`
