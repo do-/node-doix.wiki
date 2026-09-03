@@ -26,6 +26,7 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | `app` | the [Application](Application) instance this job belongs to
 | `error` | the error thrown by the business method and to be thrown by `outcome ()`, with `[Job.INSTANCE]` set to the originated `job`
 | `id` | the unique identifier of this job to use in logs etc. Empty by default, it SHOULD be set either in a derived constructor or via `generators`
+| `isPending` | whether `this` is contained in `this.src.pending`
 | `logger` | A [winston](https://github.com/winstonjs/winston) Logger
 | `method` | the business method to be executed, with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set
 | `module` | the module containing the business method to be executed: fetched from `method [ModuleMap.MODULE]`
