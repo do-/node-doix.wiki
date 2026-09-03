@@ -46,7 +46,4 @@ In the base implementation, returns `null`.
 
 ## `stop ()`
 
-This synchronous method:
-* stops the `cron` instance (if present);
-* removes this queue from the parent Application's `jobSources`;
-* sets `isStopped` to `true`.
+Prior to calling `super.stop ()`, this synchronous method stops stops the `cron` instance or the `interval` timer (if any of them is present).
