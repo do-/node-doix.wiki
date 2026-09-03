@@ -72,6 +72,7 @@ This synchronous method:
 * sets `maxPending` to `0` which ensures no new [Job](Job)s will be created;
 * removes this queue from the parent Application's `jobSources`;
 * sets `isStopped` to `true`.
+
 Overloaded versions call this base method in the end, having closed all known incoming event sources (timers etc.)
 
 ## Internal
