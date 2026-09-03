@@ -67,6 +67,13 @@ This asynchronous method is executed just after handling the `error` event for e
 ## `reset ()`
 Emits the `reset` event. Makes sense to notify `lag` if it's a [Lag](Lag) instance.
 
+## `stop ()`
+This synchronous method:
+* sets `maxPending` to `0` which ensures no new [Job](Job)s will be created;
+* removes this queue from the parent Application's `jobSources`;
+* sets `isStopped` to `true`.
+Overloaded versions call this base method in the end, having shut down all possible 
+
 ## Internal
 ### `addHandler (event, handler)`
 Adds an event handler to an internal collection.
