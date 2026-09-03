@@ -82,13 +82,13 @@ This synchronous method registers the given promise to be awaited for before `ou
 
 This is a wrapper around `waitFor` that postpones a Promise immediately rejecting with the given error. 
 
-### `ensureLastJob ()`
-
-This asynchronous method waits for all other jobs of the same application to be finished. It's designed to implement graceful shutdown procedures: first, one need to close all JobSources, then `await ensureLastJob ()` and finally, disconnect all resource pools.
-
 ### `terminate ()`
 
 This asynchronous method waits for the `'finish'` event and prevent `'next'` from being emitted. Should be called during the shutdown process. Used by `ensureLastJob ()` internally.
+
+### `terminateAllOtherJobs ()`
+
+This asynchronous method waits for all other jobs of the same application to be finished after their sources are stopped. It's designed to implement graceful shutdown procedures: after this call, it's safe to disconnect all resource pools.
 
 ## Internal
 
