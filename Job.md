@@ -24,16 +24,16 @@ Every step is transparently [tracked](https://github.com/do-/node-events-to-wins
 | Name  | Description
 | ------| -- |
 | `app` | the [Application](Application) instance this job belongs to
-| `src` | the [JobSource](JobSource) this job comes from (if any)
-| `parent` | absent by default, by convention this property should be set to `this` by a job creating another job.
+| `error` | the error thrown by the business method and to be thrown by `outcome ()`, with `[Job.INSTANCE]` set to the originated `job`
 | `id` | the unique identifier of this job to use in logs etc. Empty by default, it SHOULD be set either in a derived constructor or via `generators`
-| `request` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization.
-| `user` | By convention, this property must represent the system's actor performing the actual `Job`: for security checks, logging etc. Missing by default.
+| `logger` | A [winston](https://github.com/winstonjs/winston) Logger
 | `method` | the business method to be executed, with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set
 | `module` | the module containing the business method to be executed: fetched from `method [ModuleMap.MODULE]`
+| `parent` | absent by default, by convention this property should be set to `this` by a job creating another job.
+| `request` | request parameters, an an Object. Think PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php) generalization.
 | `result` | the result returned by the business method and to be returned by `outcome ()`
-| `error` | the error thrown by the business method and to be thrown by `outcome ()`, with `[Job.INSTANCE]` set to the originated `job`
-| `logger` | A [winston](https://github.com/winstonjs/winston) Logger
+| `src` | the [JobSource](JobSource) this job comes from (if any)
+| `user` | By convention, this property must represent the system's actor performing the actual `Job`: for security checks, logging etc. Missing by default.
 | `tracker` | the [Tracker](https://github.com/do-/node-events-to-winston) listening to the job's events and registering it with `logger`
 | `[Tracker.LOGGING_DETAILS]` | computed via [`src.getJobLoggingDetails`](https://github.com/do-/node-doix/wiki/JobSource#getjobloggingdetails-job)
 | `[Tracker.LOGGING_ID]` | computed as `id`
